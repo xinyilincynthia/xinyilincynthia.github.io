@@ -142,6 +142,12 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .pill { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); }
 .pill.note { border-color: var(--rule); color: var(--muted); background: transparent; }
 .pub.has-img { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
+.vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.vid { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.vid figcaption b { color: var(--ink); margin-right: 4px; }
+.vid figcaption .vtag { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 .thumb { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
 .thumb img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
 .pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
@@ -194,6 +200,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#news">News</a>
+      <a class="opt" href="#videos">Videos</a>
       <a href="#publications">Publications</a>
       <a class="opt" href="#talks">Talks</a>
       <a class="opt" href="#honors">Honors</a>
@@ -315,8 +322,32 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <button class="more" id="news-more" type="button" aria-expanded="false">Show 7 more ↓</button>
     </section>
 
+    <section id="videos">
+      <div class="sec-head"><span class="num">02</span><h2>Videos</h2></div>
+      <div class="vids">
+        <figure class="vid">
+          <video muted loop playsinline controls preload="none" poster="videos/flexisoft-behavior.jpg" aria-label="A head-fixed mouse licking a spout during a cued behavioural task, with trial information on the left">
+            <source src="videos/flexisoft-behavior.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording.</figcaption>
+        </figure>
+        <figure class="vid">
+          <video muted loop playsinline controls preload="none" poster="videos/aide-stretch.jpg" aria-label="A gold serpentine interconnect being stretched between two clamps, with force and resistance plotted live">
+            <source src="videos/aide-stretch.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="vtag">Design</span><b>AIDE</b> A serpentine interconnect designed by AIDE keeps conducting as it is stretched (6× speed).</figcaption>
+        </figure>
+        <figure class="vid">
+          <video muted loop playsinline controls preload="none" poster="videos/apex-cleanroom.jpg" aria-label="First-person cleanroom view through mixed-reality goggles with AI annotations over a microscope screen">
+            <source src="videos/apex-cleanroom.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="vtag">Fabricate</span><b>APEX</b> Through mixed-reality goggles, APEX inspects a wafer in real time and traces defects to their cause.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="publications">
-      <div class="sec-head"><span class="num">02</span><h2>Publications &amp; Preprints</h2></div>
+      <div class="sec-head"><span class="num">03</span><h2>Publications &amp; Preprints</h2></div>
       <div class="filters" id="filters" role="group" aria-label="Filter publications by topic"></div>
       <p class="filter-desc" id="filter-desc" aria-live="polite"></p>
       <div class="pubs" id="pubs"></div>
@@ -324,7 +355,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     </section>
 
     <section id="talks">
-      <div class="sec-head"><span class="num">03</span><h2>Talks</h2></div>
+      <div class="sec-head"><span class="num">04</span><h2>Talks</h2></div>
       <dl class="rows">
         <dt>Dec 2026</dt><dd>Human–AI Co-Embodied Intelligence for Scientific Experimentation and Manufacturing<span>Oral, Symposium MT01 (MT01.03.10), MRS Fall Meeting, Boston</span></dd>
         <dt>Dec 2026</dt><dd>Graduate Student Award talk<span>MRS Fall Meeting, Boston</span></dd>
@@ -334,7 +365,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     </section>
 
     <section id="honors">
-      <div class="sec-head"><span class="num">04</span><h2>Honors, Education &amp; Teaching</h2></div>
+      <div class="sec-head"><span class="num">05</span><h2>Honors, Education &amp; Teaching</h2></div>
       <h3 class="subhead">Honors and awards</h3>
       <dl class="rows">
         <dt>2026</dt><dd>Graduate Student Award<span>Materials Research Society (MRS) Fall Meeting</span></dd>
@@ -679,6 +710,12 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const still = () => drawLoop(6700); still(); addEventListener("resize", still);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(still);
 } else { const tick = now => { drawLoop(now); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+
+// Videos play only while on screen, and not at all when reduced motion is requested.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.5 });
+  document.querySelectorAll(".vid video").forEach(v => vio.observe(v));
+}
 </script>
 </body>
 </html>
