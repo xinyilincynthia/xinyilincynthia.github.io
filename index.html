@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xinyi Lin</title>
+<meta name="claude:search" content="Academic personal homepage of Xinyi Lin, a Harvard PhD candidate in materials science working on physical AI for science and flexible brain-computer interfaces. A sidebar holds the photo, email and links; the main column has a short bio, a four-step research loop with a small animation for each step, news, a filterable list of publication cards, talks, honors, education and teaching. A researcher site with a light and dark theme.">
+<meta name="description" content="Xinyi Lin, PhD candidate in Materials Science and Engineering at Harvard University. Physical AI for science and flexible brain-computer interfaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a sticky identity sidebar (photo, contact, links) beside one reading column: bio, a live APEX schematic, then numbered sections of news, publication cards and plain rows. */
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #17201f;
+  --muted: #5d6b69;
+  --rule: #d3dcda;
+  --accent: #0b6b62;
+  --accent-soft: #dcebe8;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111716; --surface: #182020; --ink: #e6ecea; --muted: #94a3a0;
+    --rule: #2b3634; --accent: #63c7ba; --accent-soft: #1b3431;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111716; --surface: #182020; --ink: #e6ecea; --muted: #94a3a0;
+  --rule: #2b3634; --accent: #63c7ba; --accent-soft: #1b3431;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+img { max-width: 100%; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 54px; }
+.brand { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--ink); }
+.brand:hover { text-decoration: none; color: var(--accent); }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a { font-size: 14px; color: var(--muted); padding: 5px 11px; border-radius: 7px; }
+.nav a:hover { color: var(--ink); text-decoration: none; }
+.nav a.on { background: var(--accent-soft); color: var(--accent); }
+#theme-toggle { margin-left: 8px; width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 13px; line-height: 1; padding: 0; }
+#theme-toggle:hover { border-color: var(--accent); }
+
+/* page grid */
+.page { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-top: 40px; }
+.side { align-self: start; display: flex; flex-direction: column; gap: 16px; }
+.side img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 12px; border: 1px solid var(--rule); display: block; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 4px 0 0; letter-spacing: -.01em; }
+.role { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+.mail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#copy { font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); color: var(--muted); cursor: pointer; }
+#copy:hover { border-color: var(--accent); color: var(--accent); }
+.links { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 7px; }
+.links a { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 9px; align-items: center; }
+.links a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+.links a:hover { color: var(--accent); text-decoration: none; }
+
+/* bio */
+.bio p { margin: 0 0 16px; max-width: 66ch; font-size: 16.5px; }
+.bio a { font-weight: 500; }
+.figure { margin: 28px 0 0; }
+.stages { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); grid-template-rows: auto 34px auto; }
+.stage { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--rule); }
+.stage .cap { padding: 12px 14px 14px; }
+.stage .lk { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.stage h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 3px 0 2px; }
+.stage p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: none; line-height: 1.45; }
+.futures { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.futures li { font-size: 13.5px; line-height: 1.4; color: var(--muted); padding-left: 14px; position: relative; }
+.futures li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.futures b { color: var(--ink); font-weight: 600; }
+.stage.s4 { border-style: dashed; border-color: var(--accent); }
+.s1 { grid-area: 1 / 1; } .s2 { grid-area: 1 / 3; } .s3 { grid-area: 3 / 3; } .s4 { grid-area: 3 / 1; }
+.arr { display: grid; place-items: center; color: var(--accent); font-size: 18px; line-height: 1; }
+.arr.fut { opacity: .55; }
+.a12 { grid-area: 1 / 2; } .a23 { grid-area: 2 / 3; } .a34 { grid-area: 3 / 2; } .a41 { grid-area: 2 / 1; }
+.a12::before { content: "→"; } .a23::before { content: "↓"; } .a34::before { content: "←"; } .a41::before { content: "↑"; }
+@media (max-width: 620px) {
+  .stages { grid-template-columns: 1fr; grid-template-rows: none; }
+  .stages > * { grid-area: auto; }
+  .arr { height: 30px; }
+  .a12::before, .a23::before, .a34::before { content: "↓"; }
+  .a41::before { content: "↺ back to design"; font-family: var(--font-mono); font-size: 12px; }
+}
+#probe { display: block; width: 100%; aspect-ratio: 16 / 8; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+.loop { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 14px 8px; }
+.loop .lt { font-family: var(--font-display); font-weight: 600; font-size: 17px; fill: var(--ink); }
+.loop .ld { font-family: var(--font-body); font-size: 13px; fill: var(--muted); }
+.loop .lk { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; fill: var(--accent); }
+.loop .lc { font-family: var(--font-display); font-weight: 600; font-size: 16px; fill: var(--accent); }
+.figure figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 66ch; }
+.figure figcaption b { color: var(--ink); font-weight: 600; }
+
+/* sections */
+section { padding-top: 52px; scroll-margin-top: 54px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 22px; }
+.sec-head .num { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 0; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+/* news */
+.news { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
+.news li { position: relative; }
+.news li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.news .line { display: flex; gap: 10px; align-items: center; margin-bottom: 3px; }
+.news p { margin: 0; max-width: 64ch; }
+.news-photo { display: block; width: 100%; max-width: 440px; height: auto; border-radius: 10px; border: 1px solid var(--rule); margin-top: 12px; }
+.news li.extra { display: none; }
+.news.open li.extra { display: block; }
+.more { margin-top: 20px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
+.more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* publications */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filters button { font-family: var(--font-mono); font-size: 12px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button:hover { border-color: var(--accent); color: var(--accent); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.filter-desc { margin: 0 0 20px; max-width: 72ch; font-size: 16px; }
+.pubs { display: flex; flex-direction: column; gap: 14px; }
+.pub { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pill { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); }
+.pill.note { border-color: var(--rule); color: var(--muted); background: transparent; }
+.pub.has-img { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
+.thumb { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
+.thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
+.pub .authors { margin: 0; font-size: 14.5px; color: var(--muted); }
+.pub .authors b { color: var(--ink); font-weight: 600; }
+.pub .foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--rule); color: var(--ink); background: var(--bg); }
+.chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pub details { margin-top: 10px; }
+.pub summary { font-family: var(--font-mono); font-size: 12px; color: var(--accent); cursor: pointer; list-style: none; width: fit-content; }
+.pub summary::-webkit-details-marker { display: none; }
+.pub summary::after { content: " +"; }
+.pub details[open] summary::after { content: " \2212"; }
+.pub details p { margin: 6px 0 0; font-size: 14.5px; max-width: 66ch; }
+.legend { margin-top: 18px; }
+
+/* plain rows */
+.rest .news p, .rest .rows dd { max-width: 78ch; }
+.rows { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px 20px; margin: 0; }
+.rows dt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.rows dd { margin: 0; }
+.rows dd span { display: block; color: var(--muted); font-size: 14.5px; }
+.subhead { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 14px; }
+.subhead:first-of-type { margin-top: 0; }
+
+footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .page { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  .side { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 20px; align-items: start; }
+  .side img { grid-row: span 4; }
+  .links { border-top: 0; padding-top: 4px; }
+  .nav a.opt { display: none; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .rows { grid-template-columns: 1fr; gap: 2px; }
+  .rows dd { margin-bottom: 12px; }
+  .pub.has-img { grid-template-columns: 1fr; }
+  .thumb { max-width: 320px; }
+  .nav a { padding: 5px 7px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Xinyi Lin</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a class="opt" href="#talks">Talks</a>
+      <a class="opt" href="#honors">Honors</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap page" id="top">
+
+  <aside class="side">
+    <img src="photo.jpg" alt="Portrait of Xinyi Lin" width="640" height="640">
+    <div>
+      <h1>Xinyi Lin</h1>
+      <p class="role">Ph.D. Candidate, Materials Science and Engineering<br>Harvard University</p>
+    </div>
+    <div class="mail mono"><span id="mail-text">xinyi_lin [at] g.harvard.edu</span><button id="copy" type="button">Copy</button></div>
+    <ul class="links">
+      <li><a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/xinyi-lin-760a91259/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <!-- Add more, e.g.:
+      <li><a href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">ORCID</a></li>
+      <li><a href="cv.pdf" target="_blank" rel="noopener">CV</a></li>
+      -->
+    </ul>
+  </aside>
+
+  <main>
+    <div class="bio" id="about">
+      <p>I am a PhD candidate in Materials Science and Engineering at Harvard University, where I work with Prof. Jia Liu, Prof. Na Li and Prof. David Mooney. I received my M.S. in Material Physics and Chemistry (2022) and my B.S. in Material Physics (2019) from Fudan University, where I worked with Prof. Yongfeng Mei, Prof. Jizhai Cui and Dr. Denys Makarov.</p>
+      <p>My research runs as a closed loop. <b>AI agents design the device</b>, AI and researchers <b>fabricate it in real time</b>, and the resulting <b>flexible brain–computer interface records neural signals</b>. The step I am working toward closes the loop: <b>AI that decodes those signals and guides action in the physical world</b>.</p>
+      <p>Recently, I received the Graduate Student Award at the 2026 MRS Fall Meeting.</p>
+
+      <figure class="figure">
+        <div class="stages">
+          <div class="stage s1">
+            <canvas id="c-design" role="img" aria-label="Animation: candidate serpentine interconnects change shape over ten iterations and converge on one design that meets the target."></canvas>
+            <div class="cap"><span class="lk">01</span><h3>Design</h3><p>AI agents turn a requirement into a device design.</p></div>
+          </div>
+          <div class="arr a12" aria-hidden="true"></div>
+          <div class="stage s2">
+            <canvas id="c-fab" role="img" aria-label="Animation: a wafer steps through spin-coating, exposure, development, deposition and lift-off, die by die, until the device is ready."></canvas>
+            <div class="cap"><span class="lk">02</span><h3>Fabricate</h3><p>Physical AI guides the build in real time.</p></div>
+          </div>
+          <div class="arr a23" aria-hidden="true"></div>
+          <div class="stage s3">
+            <canvas id="c-record" role="img" aria-label="Animation: a flexible probe curves through neurons, and two channels draw spike traces as the neurons next to the electrodes fire."></canvas>
+            <div class="cap"><span class="lk">03</span><h3>Record</h3><p>FlexiSoft is an order of magnitude more robust and more flexible than conventional flexible probes. It reaches centimetre depths, takes curved paths and is retrieved safely after a year.</p></div>
+          </div>
+          <div class="arr a34 fut" aria-hidden="true"></div>
+          <div class="stage s4">
+            <canvas id="c-decode" role="img" aria-label="Animation: neural signals flow into an AI decoder; the output panel cycles through thought control of a cursor, a learning curve that rises faster with AI, and a burst of activity that is detected and quieted."></canvas>
+            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>Flexible BCIs meet physical AI: neural signals guide machines in the real world, and AI reads a diseased brain and treats it in a closed loop.</p></div>
+          </div>
+          <div class="arr a41 fut" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </div>
+  </main>
+</div>
+
+<div class="wrap rest">
+    <section id="news">
+      <div class="sec-head"><span class="num">01</span><h2>News</h2></div>
+      <ul class="news" id="news-list">
+        <li>
+          <div class="line"><span class="mono">Dec 2026</span><span class="tag">Award</span></div>
+          <p>Received the <b>MRS Graduate Student Award</b> at the 2026 MRS Fall Meeting!</p>
+          <img class="news-photo" src="mrs-award-2026.jpg" alt="Xinyi Lin holding the Graduate Student Award certificate at the MRS Awards ceremony" width="1200" height="800" loading="lazy">
+        </li>
+        <li>
+          <div class="line"><span class="mono">Dec 2026</span><span class="tag">Talk</span></div>
+          <p>Gave an oral talk on human–AI co-embodied intelligence at the MRS Fall Meeting (Symposium MT01).</p>
+        </li>
+        <li>
+          <div class="line"><span class="mono">Dec 2026</span><span class="tag">Preprint</span></div>
+          <p><a href="https://arxiv.org/abs/2612.25217" target="_blank" rel="noopener">AIDE</a> is on arXiv!</p>
+        </li>
+        <li>
+          <div class="line"><span class="mono">2026</span><span class="tag">Paper</span></div>
+          <p>My first paper as a corresponding author was accepted at <b>Advanced Functional Materials</b>!</p>
+        </li>
+        <li>
+          <div class="line"><span class="mono">2026</span><span class="tag">Award</span></div>
+          <p>Received the <b>Simmons Award</b> from the Harvard Center for Biological Imaging!</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">2026</span><span class="tag">Paper</span></div>
+          <p>Our spike source localization benchmark is out in <b>PLOS Computational Biology</b>.</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">2026</span><span class="tag">Poster</span></div>
+          <p>Presented FlexiSoft at Harvard MRSEC.</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">Nov 2025</span><span class="tag">Preprint</span></div>
+          <p><a href="https://arxiv.org/abs/2511.02071" target="_blank" rel="noopener">APEX</a> is on arXiv!</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">2025</span><span class="tag">Award</span></div>
+          <p>Won the <b>Grand Prize</b> at the Harvard CNS poster competition!</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">2025</span><span class="tag">Paper</span></div>
+          <p>Two papers out, in <b>Advanced Materials</b> and <b>JMPS</b>!</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">Apr 2025</span><span class="tag">Preprint</span></div>
+          <p><a href="https://doi.org/10.1101/2025.04.29.651325" target="_blank" rel="noopener">FlexiSoft</a> is on bioRxiv!</p>
+        </li>
+        <li class="extra">
+          <div class="line"><span class="mono">2025</span><span class="tag">Talk</span></div>
+          <p>Gave a guest lecture in the microfabrication course at Harvard SEAS.</p>
+        </li>
+      </ul>
+      <button class="more" id="news-more" type="button" aria-expanded="false">Show 7 more ↓</button>
+    </section>
+
+    <section id="publications">
+      <div class="sec-head"><span class="num">02</span><h2>Publications &amp; Preprints</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter publications by topic"></div>
+      <p class="filter-desc" id="filter-desc" aria-live="polite"></p>
+      <div class="pubs" id="pubs"></div>
+      <p class="mono legend">† equal contribution · * corresponding author · <a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar →</a></p>
+    </section>
+
+    <section id="talks">
+      <div class="sec-head"><span class="num">03</span><h2>Talks</h2></div>
+      <dl class="rows">
+        <dt>Dec 2026</dt><dd>Human–AI Co-Embodied Intelligence for Scientific Experimentation and Manufacturing<span>Oral, Symposium MT01 (MT01.03.10), MRS Fall Meeting, Boston</span></dd>
+        <dt>Dec 2026</dt><dd>Graduate Student Award talk<span>MRS Fall Meeting, Boston</span></dd>
+        <dt>Spring 2025</dt><dd>Guest lecture, Microfabrication course<span>Harvard SEAS · Prof. Kiyoul Yang</span></dd>
+        <dt>2019</dt><dd>Functional Hydrogel-Based Janus Micromotors<span>Oral, Young Talents Summit, Chinese Academy of Sciences</span></dd>
+      </dl>
+    </section>
+
+    <section id="honors">
+      <div class="sec-head"><span class="num">04</span><h2>Honors, Education &amp; Teaching</h2></div>
+      <h3 class="subhead">Honors and awards</h3>
+      <dl class="rows">
+        <dt>2026</dt><dd>Graduate Student Award<span>Materials Research Society (MRS) Fall Meeting</span></dd>
+        <dt>2025–2026</dt><dd>Simmons Award<span>Harvard Center for Biological Imaging</span></dd>
+        <dt>2025</dt><dd>Grand Prize, Poster Competition<span>Harvard Center for Nanoscale Systems</span></dd>
+        <dt>2020, 2021</dt><dd>Dr. Luk Chung Lam Award<span>Fudan University · highest honor for female researchers, 1 of 290</span></dd>
+        <dt>2020, 2021</dt><dd>First Prize Scholarship for Outstanding Students<span>Fudan University · top 5%</span></dd>
+        <dt>2020</dt><dd>Top 1%, Shanghai “Challenge Cup” Entrepreneurship Competition<span>Team leader</span></dd>
+        <dt>2020</dt><dd>First Prize, Shanghai Innovation Competition for New Materials<span>Team leader</span></dd>
+      </dl>
+      <h3 class="subhead">Education</h3>
+      <dl class="rows">
+        <dt>2022–2027</dt><dd>Ph.D., Materials Science and Engineering<span>Harvard University · expected May 2027</span></dd>
+        <dt>2022</dt><dd>M.S., Material Physics and Chemistry<span>Fudan University</span></dd>
+        <dt>2019</dt><dd>B.S., Material Physics<span>Fudan University · minor in English–Chinese Translation</span></dd>
+        <dt>2017</dt><dd>Exchange Student, Materials Science and Engineering<span>National University of Singapore</span></dd>
+      </dl>
+      <h3 class="subhead">Teaching and mentoring</h3>
+      <dl class="rows">
+        <dt>Spring 2026</dt><dd>Teaching Fellow, Bioelectronics (ES 129)<span>Harvard University · Prof. Jia Liu</span></dd>
+        <dt>Fall 2024</dt><dd>Teaching Fellow, Neuroengineering<span>Harvard University · Prof. Jia Liu</span></dd>
+        <dt>2023–now</dt><dd>Research mentor<span>Seven undergraduate and master’s researchers, all co-authors on our papers</span></dd>
+      </dl>
+    </section>
+
+    <footer>© 2026 Xinyi Lin</footer>
+</div>
+
+<script>
+// ---- Publications: edit this list to add or change entries ----
+// tags: "Agentic AI", "Flexible BCIs", "Mechanics", "Microrobots", "Review"
+const PUBS = [
+  { title: "Plastic–Elastomer Heterostructure for Robust Flexible Brain–Computer Interfaces",
+    authors: "X. Lin, X. Zhang, Z. Wang, H. Yang, J. Lee, J. Chen, A. Remy, H. Shen, Y. He, H. Zhao, X. Zhang, L. Gu, A. J. Lee, W. Wang, A. Aljović, J. J. Vlassak, N. Lu, J. Liu*",
+    venue: "bioRxiv 2025", note: "Under review", tags: ["Flexible BCIs"], featured: true, img: "figs/flexisoft.jpg", alt: "Figure from the paper: comparison of flexible, soft and FlexiSoft heterostructure electronics and their implantation in the brain",
+    links: { bioRxiv: "https://doi.org/10.1101/2025.04.29.651325" },
+    tldr: "FlexiSoft, a plastic–elastomer heterostructure, overcomes the robustness–flexibility trade-off of tissue-level flexible BCIs (about 10× improvement). It allows safe retrieval after more than a year, centimetre-deep implantation and customized curved implantation paths." },
+  { title: "Human–AI Co-Embodied Intelligence for MEMS Scientific Experimentation and Manufacturing",
+    authors: "X. Lin†, Y. Zhang†, Y. Gan, C. Meneghetti, L. Li, Z. Yuan, S. Wang, C. Wang, R. Zhang, I. Van Hulle, N. Li*, J. Liu*",
+    venue: "arXiv 2025", note: "Under review", tags: ["Agentic AI"], featured: true, img: "figs/apex.jpg", alt: "Figure from the paper: a researcher with mixed-reality goggles guided by AI agents through cleanroom fabrication steps",
+    links: { arXiv: "https://arxiv.org/abs/2511.02071" },
+    tldr: "APEX links agentic AI, mixed-reality wearables and a human researcher in the cleanroom. It turns months of expert MEMS fabrication training into real-time AI-guided mentoring, and enables rapid fabrication of ultra-soft neural probes from materials that were previously incompatible with microfabrication." },
+  { title: "AIDE: End-to-End Agentic AI for Inverse Structural Design of Stretchable Electronics",
+    authors: "X. Lin†, Z. Wang†, L. Gu†, Y. Zhang, H. Yang, A. V. Papazov, X. Feng, Y. Xu, S. Qiu, N. Li, J. Liu*, N. Lu*",
+    venue: "arXiv 2026", note: "Under review", tags: ["Agentic AI", "Mechanics"], featured: true, img: "figs/aide.jpg", alt: "Figure 1 of the paper: application scenarios, design and performance spaces, and the AIDE workflow from problem definition to post-processing",
+    links: { arXiv: "https://arxiv.org/abs/2612.25217" },
+    tldr: "A multi-agent LLM and VLM framework couples finite-element simulation with active learning to design stretchable electronics from an application requirement, shrinking days of effort into a few minutes." },
+  { title: "An Automated Robotic System for Geometric Control of Flexible Neural Probe Implantation",
+    authors: "A. Remy†, X. Lin†*, J. Chen, W. Wang, J. Liu*",
+    venue: "Advanced Functional Materials 2026", note: "Accepted", tags: ["Flexible BCIs"], featured: true, img: "figs/robot.jpg", alt: "Graphical abstract: a joystick-controlled three-axis robot with a flat stainless-steel shuttle for alignment, insertion and retraction" },
+  { title: "Material Selection and Device Design of Scalable Flexible Brain–Computer Interfaces: A Balance Between Electrical and Mechanical Performance",
+    authors: "X. Lin, X. Zhang, J. Chen, J. Liu*",
+    venue: "Advanced Materials 2025", tags: ["Flexible BCIs", "Review"], featured: true, img: "figs/advmater.jpg", alt: "Figure from the paper: electrical and mechanical material properties for future flexible brain–computer interfaces" },
+  { title: "Multiyear Tracking of Activity from the Same Neurons Throughout Brain Development and Aging",
+    authors: "H. Shen, J. Zeng, Y. Cen, W. Wang, S. Zhao, S. Jiang, X. Lin, J. Liu*",
+    venue: "Preprint 2026", note: "Under review", tags: ["Flexible BCIs"] },
+  { title: "Benchmarking Spike Source Localization Algorithms in High-Density Probes",
+    authors: "H. Zhao, X. Zhang, A. Marin-Llobet, X. Lin, J. Liu*",
+    venue: "PLOS Computational Biology 2026", tags: ["Flexible BCIs"] },
+  { title: "Shear-Lag Model of Laminated Films with Alternating Stiff and Soft Layers Wrinkling on Soft Substrates",
+    authors: "Z. Wang†, X. Lin†, J. Liu*, N. Lu*",
+    venue: "J. Mech. Phys. Solids 2025", tags: ["Mechanics"] },
+  { title: "Materials for Flexible and Soft Brain–Computer Interfaces: A Review",
+    authors: "A. Remy†, X. Lin†, J. Liu*",
+    venue: "MRS Communications 2024", tags: ["Flexible BCIs", "Review"] },
+  { title: "A Shear-Lag Model for Laminated Beams with Extreme Modulus Mismatch Between Layers",
+    authors: "Z. Wang, H. Sheng, X. Lin, Y. Rao, J. Liu*, N. Lu*",
+    venue: "Mechanics of Materials 2024", tags: ["Mechanics"] },
+  { title: "Nanomembranes Technology for Microrobots: From Origami to 4D Construction",
+    authors: "X. Lin, C. Qu, J. Cui*, Y. Mei*",
+    venue: "Book chapter 2022", note: "Nanomembranes: Materials, Properties, and Applications, Wiley-VCH", tags: ["Microrobots", "Review"] },
+  { title: "Flying Squirrel-Inspired Motion Control of a Light-Deformed Pt-PAzoMA Micromotor Through Drag Force Manipulation",
+    authors: "X. Lin, B. Xu, Z. Zhao, X. Yang, Y. Xing, C. You, Y. Kong, J. Cui, L. Zhu, S. Lin*, Y. Mei*",
+    venue: "ACS Appl. Mater. Interfaces 2021", tags: ["Microrobots"] },
+  { title: "Magnetically Propelled Soft Microrobot Navigating Through Constricted Microchannels",
+    authors: "J. Liu, S. Yu, B. Xu, Z. Tian, H. Zhang, K. Liu, X. Shi, Z. Zhao, C. Liu, X. Lin, G. Huang, A. A. Solovev, J. Cui*, T. Li*, Y. Mei",
+    venue: "Applied Materials Today 2021", tags: ["Microrobots"] },
+  { title: "Hydrogel-Based Janus Micromotors Capped with Functional Nanoparticles for Environmental Applications",
+    authors: "X. Lin, H. Zhu, Z. Zhao, C. You, Y. Kong, Y. Zhao, J. Liu, H. Chen, X. Shi, D. Makarov*, Y. Mei*",
+    venue: "Adv. Mater. Technol. 2020", note: "Frontispiece · Best of 2020", tags: ["Microrobots"] },
+  { title: "Versatile Rolling Origami to Fabricate Functional and Smart Materials",
+    authors: "B. Xu†, X. Lin†, Y. Mei*",
+    venue: "Cell Reports Physical Science 2020", tags: ["Microrobots", "Review"] },
+  { title: "Requirement and Development of Hydrogel Micromotors Towards Biomedical Applications",
+    authors: "X. Lin, B. Xu, H. Zhu, J. Liu, A. A. Solovev*, Y. Mei*",
+    venue: "Research 2020", tags: ["Microrobots", "Review"] },
+  { title: "Oxide Nanomembrane Induced Assembly of a Functional Smart Fiber Composite for an Ultra-Sensitive Flexible Glucose Sensor",
+    authors: "Z. Zhao, Y. Kong, X. Lin, C. Liu, J. Liu, Y. He, L. Yang, G. Huang*, Y. Mei*",
+    venue: "J. Mater. Chem. A 2020", tags: ["Microrobots"] },
+  { title: "Graphene Micro-Robot Based on Nano Magnetic Editing",
+    authors: "J. Cui, X. Lin, Y. Mei",
+    venue: "Patent", note: "CN 116281828B · granted 2025", tags: ["Microrobots"] },
+  { title: "Fantastic World of Nano-/Micro-robots",
+    authors: "X. Lin, Y. Yu, Y. Mei*",
+    venue: "Book chapter 2019", note: "Approaching Frontiers of New Materials 1, Press of USTC · in Chinese", tags: ["Microrobots"] }
+];
+// one line under the buttons that says what the selected category covers
+const ABOUT = {
+  "Featured": "A selection from across the loop: designing, fabricating and using flexible brain–computer interfaces.",
+  "All": "All papers, preprints, book chapters and patents.",
+  "Agentic AI": "I build AI agents that design and fabricate bioelectronics. AIDE turns an application requirement into an optimized stretchable design, and APEX works beside the researcher in the cleanroom, guiding each fabrication step in real time.",
+  "Flexible BCIs": "I develop brain–computer interfaces that are both robust and tissue-soft. FlexiSoft, a plastic–elastomer heterostructure, reaches centimetre depths, takes curved paths and tracks the same neurons through months of learning.",
+  "Mechanics": "I model how laminated stiff and soft layers bend and wrinkle: the mechanics behind making thin devices both flexible and tough.",
+  "Microrobots": "At Fudan, I built micro- and nanorobots from nanomembranes and hydrogels: shape-morphing magnetic graphene microrobots, and Janus hydrogel micromotors steered by drag force.",
+  "Review": "Reviews and perspectives on materials and device design for flexible brain–computer interfaces, and on micro- and nanorobots."
+};
+const FILTERS = ["Featured", "All", "Agentic AI", "Flexible BCIs", "Mechanics", "Microrobots", "Review"];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pubsEl = document.getElementById("pubs"), filtersEl = document.getElementById("filters");
+function renderPubs(filter) {
+  const list = PUBS.filter(p => filter === "All" || (filter === "Featured" ? p.featured : p.tags.includes(filter)));
+  pubsEl.innerHTML = list.map(p => {
+    const authors = esc(p.authors).replace(/X\. Lin([†*]*)/g, "<b>X. Lin$1</b>");
+    const links = Object.entries(p.links || {}).map(([k, v]) => `<a class="chip" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
+    return `<article class="pub${p.img ? " has-img" : ""}">
+      ${p.img ? `<a class="thumb" href="${esc(p.img)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></a><div>` : ""}
+      <div class="pills"><span class="pill">${esc(p.venue)}</span>${p.note ? `<span class="pill note">${esc(p.note)}</span>` : ""}</div>
+      <h3>${esc(p.title)}</h3>
+      <p class="authors">${authors}</p>
+      ${links ? `<div class="foot">${links}</div>` : ""}
+      ${p.tldr ? `<details><summary>More</summary><p>${esc(p.tldr)}</p></details>` : ""}
+      ${p.img ? "</div>" : ""}
+    </article>`;
+  }).join("");
+  filtersEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+  document.getElementById("filter-desc").textContent = ABOUT[filter] || "";
+}
+filtersEl.innerHTML = FILTERS.map(f => `<button type="button" data-f="${f}">${f}</button>`).join("");
+filtersEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) renderPubs(b.dataset.f); });
+renderPubs("Featured");
+
+// ---- news expand ----
+const newsList = document.getElementById("news-list"), newsMore = document.getElementById("news-more");
+const extraCount = newsList.querySelectorAll(".extra").length;
+newsMore.textContent = `Show ${extraCount} more ↓`;
+newsMore.addEventListener("click", () => {
+  const open = newsList.classList.toggle("open");
+  newsMore.textContent = open ? "Show fewer ↑" : `Show ${extraCount} more ↓`;
+  newsMore.setAttribute("aria-expanded", String(open));
+});
+
+// ---- theme toggle (remembers the choice in this browser) ----
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") root.setAttribute("data-theme", t); } catch (e) {}
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  readColors();
+});
+
+// ---- active nav ----
+const navLinks = [...document.querySelectorAll(".nav a")];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+function onScroll() {
+  let cur = 0;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// ---- copy email ----
+document.getElementById("copy").addEventListener("click", async e => {
+  const addr = ["xinyi_lin", "g.harvard.edu"].join("@");
+  try { await navigator.clipboard.writeText(addr); e.target.textContent = "Copied"; }
+  catch (err) { document.getElementById("mail-text").textContent = addr; e.target.textContent = "Shown"; }
+  setTimeout(() => { e.target.textContent = "Copy"; }, 1600);
+});
+
+// ---- research loop: four small animations, one per stage ----
+let C = {};
+function readColors() {
+  const s = getComputedStyle(root);
+  for (const k of ["bg", "surface", "ink", "muted", "rule", "accent", "accent-soft"]) C[k] = s.getPropertyValue("--" + k).trim();
+}
+const MONO = "9.5px 'IBM Plex Mono', monospace";
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0);
+  c.clearRect(0, 0, r.width, r.height); c.fillStyle = C.surface; c.fillRect(0, 0, r.width, r.height);
+  c.font = MONO; c.textAlign = "left"; c.lineCap = "round"; c.lineJoin = "round";
+  return [c, r.width, r.height];
+}
+const ease = x => x * x * (3 - 2 * x);
+// spike waveform for a channel that fires every `period` ms
+function spike(t, period, off) {
+  const dt = (((t + off) % period) + period) % period;
+  return dt < 30 ? -dt / 30 : dt < 50 ? -1 + (dt - 30) / 12 : dt < 90 ? .66 * (1 - (dt - 50) / 40) : 0;
+}
+function trace(c, x0, x1, y, amp, now, period, off, color) {
+  c.beginPath();
+  for (let x = x0; x <= x1; x += 1.5) {
+    const t = now - 3000 + ((x - x0) / (x1 - x0)) * 3000;
+    const v = Math.sin(t * .013 + off) * .7 + Math.sin(t * .031 + off * 2) * .4 - spike(t, period, off) * amp;
+    x === x0 ? c.moveTo(x, y + v) : c.lineTo(x, y + v);
+  }
+  c.strokeStyle = color; c.lineWidth = 1; c.stroke();
+}
+
+// 01 · AI agents design the device: candidate serpentines converge on one design
+function drawDesign(cv, now) {
+  const [c, W, H] = fit(cv), N = 10, k = Math.min(N - 1, Math.floor((now % 7200) / 600)), done = k === N - 1;
+  const amp = i => H * (.16 + .12 * Math.cos(i * 2.4) * (1 - i / (N - 1)));
+  const lam = i => W * (.15 + .07 * Math.sin(i * 1.7) * (1 - i / (N - 1)));
+  const path = i => { c.beginPath(); for (let x = W * .07; x <= W * .93; x += 2) { const y = H * .4 + amp(i) * Math.sin((x - W * .07) / lam(i) * Math.PI * 2); x === W * .07 ? c.moveTo(x, y) : c.lineTo(x, y); } };
+  for (let i = Math.max(0, k - 3); i < k; i++) { path(i); c.globalAlpha = .25 + .15 * (i - k + 3); c.strokeStyle = C.muted; c.lineWidth = 1; c.stroke(); }
+  c.globalAlpha = 1; path(k); c.strokeStyle = done ? C.accent : C.ink; c.lineWidth = done ? 3 : 1.6; c.stroke();
+  // objective per iteration
+  const bx = W * .07, by = H * .9, bw = W * .5, bh = H * .16;
+  c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(bx, by - bh); c.lineTo(bx, by); c.lineTo(bx + bw, by); c.stroke();
+  for (let i = 0; i <= k; i++) {
+    const s = 1 - Math.exp(-i / 2.6) + .05 * Math.sin(i * 5);
+    c.beginPath(); c.arc(bx + 8 + i * (bw - 14) / (N - 1), by - 4 - s * (bh - 8), i === k ? 3 : 2, 0, 7);
+    c.fillStyle = i === k ? C.accent : C.muted; c.fill();
+  }
+  c.fillStyle = done ? C.accent : C.muted; c.textAlign = "right";
+  c.fillText(done ? "✓ MEETS TARGET" : "ITERATION " + String(k + 1).padStart(2, "0"), W * .93, by - 2);
+}
+
+// 02 · real-time fabrication: a wafer steps through the process, die by die
+const FAB = ["SPIN-COAT", "EXPOSE", "DEVELOP", "DEPOSIT", "LIFT-OFF"];
+function drawFab(cv, now) {
+  const [c, W, H] = fit(cv), pos = (now / 1500) % (FAB.length + 1), step = Math.floor(pos), frac = pos - step;
+  const cx = W / 2, cy = H * .43, R = Math.min(W * .3, H * .36);
+  c.save(); c.beginPath(); c.arc(cx, cy, R, Math.PI * .62, Math.PI * .38); c.closePath();
+  c.fillStyle = C.bg; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.stroke(); c.clip();
+  if (step < 4) { c.globalAlpha = step === 0 ? frac * .6 : .6; c.fillStyle = C["accent-soft"]; c.fillRect(cx - R, cy - R, 2 * R, 2 * R); c.globalAlpha = 1; }
+  const n = 3, g = R * 1.36 / n, o = -g * n / 2; let k = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++, k++) {
+    const x = cx + o + j * g + g * .14, y = cy + o + i * g + g * .14, w = g * .72;
+    c.strokeStyle = C.rule; c.lineWidth = 1; c.strokeRect(x, y, w, w);
+    const local = Math.max(0, Math.min(1, frac * 11 - k)), at = s => step > s ? 1 : step === s ? local : 0;
+    if (at(1) > 0) {
+      c.beginPath();
+      for (let q = 0; q < 4; q++) { const yy = y + w * (.2 + .2 * q); c.moveTo(x + w * .15, yy); c.lineTo(x + w * .85, yy); if (q < 3) c.lineTo(x + w * (q % 2 ? .15 : .85), yy + w * .2); }
+      c.globalAlpha = at(1); c.lineWidth = at(3) > 0 ? 2 : 1.1; c.strokeStyle = at(3) > 0 ? C.accent : at(2) > 0 ? C.ink : C.muted; c.stroke(); c.globalAlpha = 1;
+    }
+  }
+  c.restore();
+  const label = step < FAB.length ? "STEP " + (step + 1) + "/" + FAB.length + " · " + FAB[step] : "✓ DEVICE READY";
+  const tw = c.measureText(label).width + 14;
+  c.fillStyle = C.accent; c.fillRect(cx - tw / 2, H * .86 - 11, tw, 16);
+  c.fillStyle = C.surface; c.textAlign = "center"; c.fillText(label, cx, H * .86);
+}
+
+// 03 · flexible BCI records neural signals
+const CELLS = [[.1, .2, 7], [.22, .52, 9], [.33, .16, 6], [.4, .46, 8], [.52, .22, 9], [.6, .56, 7], [.7, .2, 8], [.8, .5, 9], [.9, .24, 6], [.14, .6, 6], [.47, .64, 6], [.92, .6, 7], [.28, .34, 5], [.66, .38, 5]];
+const TRACK = [[1, 2100, 0], [5, 2900, 700]];   // [cell index, firing period, offset]
+function drawRecord(cv, now) {
+  const [c, W, H] = fit(cv), top = H * .68;
+  const curve = t => [W * (.04 + .92 * t), top * (.36 + .12 * t + .1 * Math.sin(t * Math.PI * 2))];
+  CELLS.forEach(([x, y, r], i) => {
+    const tr = TRACK.some(q => q[0] === i);
+    c.beginPath(); c.arc(x * W, y * top, r, 0, 7); c.fillStyle = tr ? C["accent-soft"] : C.bg; c.fill();
+    c.strokeStyle = tr ? C.accent : C.rule; c.lineWidth = 1; c.stroke();
+  });
+  c.beginPath(); for (let t = 0; t <= 1.001; t += .02) { const [x, y] = curve(t); t ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.strokeStyle = C.ink; c.lineWidth = 6; c.stroke(); c.strokeStyle = C.surface; c.lineWidth = 3.8; c.stroke(); c.strokeStyle = C.ink; c.lineWidth = .7; c.stroke();
+  TRACK.forEach(([ci, period, off], i) => {
+    const [x, y, r] = CELLS[ci], dt = (now + off) % period, [px, py] = curve(i ? .6 : .22);
+    if (dt < 800) { c.beginPath(); c.arc(x * W, y * top, r + dt / 800 * 14, 0, 7); c.globalAlpha = 1 - dt / 800; c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1; }
+    c.fillStyle = C.ink; c.fillRect(px - 4, py - 4, 8, 8); c.fillStyle = C.surface; c.fillRect(px - 1.5, py - 1.5, 3, 3);
+  });
+  c.fillStyle = C.bg; c.fillRect(0, top, W, H - top); c.strokeStyle = C.rule; c.beginPath(); c.moveTo(0, top + .5); c.lineTo(W, top + .5); c.stroke();
+  TRACK.forEach(([, period, off], i) => {
+    const y = top + (H - top) * (i ? .72 : .34);
+    c.fillStyle = C.muted; c.textAlign = "left"; c.fillText("CH " + (i + 1), 10, y + 3);
+    trace(c, 44, W - 10, y, (H - top) * .2, now, period, off, i ? C.ink : C.accent);
+  });
+}
+
+// 04 · future: AI decodes the signals and guides action in the physical world
+const GOALS = [[.73, .6], [.9, .3], [.76, .28], [.91, .62]];
+function drawDecode(cv, now) {
+  const [c, W, H] = fit(cv), cy = H * .44;
+  trace(c, W * .05, W * .33, cy - H * .12, H * .09, now, 2100, 0, C.accent);
+  trace(c, W * .05, W * .33, cy + H * .12, H * .09, now, 2900, 700, C.ink);
+  // decoder node
+  const nx = W * .5, pulse = (now % 1600) / 1600;
+  c.beginPath(); c.arc(nx, cy, 17 + pulse * 12, 0, 7); c.globalAlpha = 1 - pulse; c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1;
+  c.beginPath(); c.arc(nx, cy, 17, 0, 7); c.fillStyle = C.accent; c.fill();
+  c.fillStyle = C.surface; c.textAlign = "center"; c.font = "500 11px 'IBM Plex Mono', monospace"; c.fillText("AI", nx, cy + 4); c.font = MONO;
+  // flow arrows
+  c.strokeStyle = C.muted; c.lineWidth = 1; c.setLineDash([3, 4]); c.lineDashOffset = -now / 60;
+  c.beginPath(); c.moveTo(W * .35, cy); c.lineTo(nx - 24, cy); c.moveTo(nx + 24, cy); c.lineTo(W * .66, cy); c.stroke(); c.setLineDash([]);
+  // right-hand panel cycles through three futures
+  const MODE = 4200, mode = Math.floor(now / MODE) % 3, m = (now % MODE) / MODE;
+  const bx = W * .68, by = H * .16, bw = W * .28, bh = H * .56;
+  c.strokeStyle = C.rule; c.lineWidth = 1; c.strokeRect(bx, by, bw, bh);
+  c.save(); c.beginPath(); c.rect(bx, by, bw, bh); c.clip();
+  if (mode === 0) {            // thought control: a cursor steered to targets
+    const seg = MODE / 3, i = Math.min(2, Math.floor(m * 3)), f = ease(Math.min(1, ((now % MODE) % seg) / (seg * .7)));
+    const a = GOALS[i], b = GOALS[i + 1];
+    const x = (a[0] + (b[0] - a[0]) * f) * W, y = (a[1] + (b[1] - a[1]) * f) * H;
+    c.beginPath(); c.arc(b[0] * W, b[1] * H, 6, 0, 7); c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke();
+    c.beginPath(); c.moveTo(a[0] * W, a[1] * H); c.lineTo(x, y); c.strokeStyle = C.muted; c.lineWidth = 1; c.stroke();
+    c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = C.ink; c.fill();
+  } else if (mode === 1) {     // augmented learning: the curve with AI rises faster
+    const x0 = bx + bw * .14, x1 = bx + bw * .9, y0 = by + bh * .84, y1 = by + bh * .16, end = Math.min(1, m * 1.4);
+    c.strokeStyle = C.rule; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+    [[2.2, C.muted, 1], [7, C.accent, 2]].forEach(([k, col, lw]) => {
+      c.beginPath();
+      for (let u = 0; u <= end; u += .02) { const y = y0 - (1 - Math.exp(-k * u)) * (y0 - y1) * .95; u ? c.lineTo(x0 + u * (x1 - x0), y) : c.moveTo(x0, y); }
+      c.strokeStyle = col; c.lineWidth = lw; c.stroke();
+    });
+  } else {                     // closed-loop therapy: a burst is detected and quieted
+    const x0 = bx + bw * .06, x1 = bx + bw * .94, ym = by + bh * .5, stim = .55, end = Math.min(1, m * 1.3);
+    c.beginPath();
+    for (let u = 0; u <= end; u += .004) {
+      const grow = u < stim ? Math.max(0, (u - .15) / (stim - .15)) : Math.exp(-(u - stim) * 22);
+      const y = ym + Math.sin(u * 60) * 1.2 + Math.sin(u * 240) * grow * bh * .3;
+      u ? c.lineTo(x0 + u * (x1 - x0), y) : c.moveTo(x0, y);
+    }
+    c.strokeStyle = C.ink; c.lineWidth = 1; c.stroke();
+    if (end > stim) { const xs = x0 + stim * (x1 - x0); c.strokeStyle = C.accent; c.lineWidth = 1.5; c.beginPath(); c.moveTo(xs, by + bh * .12); c.lineTo(xs, by + bh * .88); c.stroke(); }
+  }
+  c.restore();
+  c.fillStyle = C.muted; c.textAlign = "center";
+  c.fillText("NEURAL SIGNALS", W * .19, H * .9); c.fillText("DECODE", nx, H * .9);
+  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(["THOUGHT CONTROL", "AUGMENTED LEARNING", "CLOSED-LOOP THERAPY"][mode], W * .97, H * .9);
+}
+
+const LOOP = [["c-design", drawDesign], ["c-fab", drawFab], ["c-record", drawRecord], ["c-decode", drawDecode]].map(([id, f]) => [document.getElementById(id), f]);
+const drawLoop = now => LOOP.forEach(([cv, f]) => f(cv, now));
+readColors();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const still = () => drawLoop(6700); still(); addEventListener("resize", still);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(still);
+} else { const tick = now => { drawLoop(now); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+</script>
+</body>
+</html>
