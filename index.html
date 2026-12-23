@@ -143,6 +143,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .pub.has-img { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
 .thumb { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
 .thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.thumb img.fit { object-fit: contain; object-position: center; }
 .pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
 .pub .authors { margin: 0; font-size: 14.5px; color: var(--muted); }
 .pub .authors b { color: var(--ink); font-weight: 600; }
@@ -223,7 +224,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
 
   <main>
     <div class="bio" id="about">
-      <p>I am a PhD candidate in Materials Science and Engineering at Harvard University, where I work with Prof. Jia Liu, Prof. Na Li and Prof. David Mooney. I received my M.S. in Material Physics and Chemistry (2022) and my B.S. in Material Physics (2019) from Fudan University, where I worked with Prof. Yongfeng Mei, Prof. Jizhai Cui and Dr. Denys Makarov.</p>
+      <p>I am a PhD candidate in Materials Science and Engineering at Harvard University, where I work with Prof. Jia Liu, Prof. Na Li and Prof. David Mooney. I also collaborate with Prof. Nanshu Lu and Prof. Jessica Whited. I received my M.S. in Material Physics and Chemistry (2022) and my B.S. in Material Physics (2019) from Fudan University, where I worked with Prof. Yongfeng Mei, Prof. Jizhai Cui and Dr. Denys Makarov.</p>
       <p>My research runs as a closed loop. <b>AI agents design the device</b>, AI and researchers <b>fabricate it in real time</b>, and the resulting <b>flexible brain–computer interface records neural signals</b>. The step I am working toward closes the loop: <b>AI that decodes those signals and guides action in the physical world</b>.</p>
       <p>Recently, I received the Graduate Student Award at the 2026 MRS Fall Meeting.</p>
 
@@ -390,40 +391,50 @@ const PUBS = [
     venue: "Preprint 2026", note: "Under review", tags: ["Flexible BCIs"] },
   { title: "Benchmarking Spike Source Localization Algorithms in High-Density Probes",
     authors: "H. Zhao, X. Zhang, A. Marin-Llobet, X. Lin, J. Liu*",
-    venue: "PLOS Computational Biology 2026", tags: ["Flexible BCIs"] },
+    venue: "PLOS Computational Biology 2026", tags: ["Flexible BCIs"], img: "figs/spike.jpg", fit: "contain", alt: "Figure 1 of the paper: three spike localization algorithms compared on a toy grid and on simulated recordings",
+    links: { DOI: "https://doi.org/10.1371/journal.pcbi.1014059" } },
   { title: "Shear-Lag Model of Laminated Films with Alternating Stiff and Soft Layers Wrinkling on Soft Substrates",
     authors: "Z. Wang†, X. Lin†, J. Liu*, N. Lu*",
-    venue: "J. Mech. Phys. Solids 2025", tags: ["Mechanics"] },
+    venue: "J. Mech. Phys. Solids 2025", tags: ["Mechanics"], img: "figs/wrinkle.jpg", fit: "contain", alt: "Figure 1 of the paper: multilayer films and soft neural probes that motivate the wrinkling model" },
   { title: "Materials for Flexible and Soft Brain–Computer Interfaces: A Review",
     authors: "A. Remy†, X. Lin†, J. Liu*",
-    venue: "MRS Communications 2024", tags: ["Flexible BCIs", "Review"] },
+    venue: "MRS Communications 2024", tags: ["Flexible BCIs", "Review"], img: "figs/mrscomm.jpg", fit: "contain", alt: "Graphical abstract: applications, challenges, materials and future directions of flexible and soft brain–computer interfaces",
+    links: { DOI: "https://doi.org/10.1557/s43579-024-00617-5" } },
   { title: "A Shear-Lag Model for Laminated Beams with Extreme Modulus Mismatch Between Layers",
     authors: "Z. Wang, H. Sheng, X. Lin, Y. Rao, J. Liu*, N. Lu*",
-    venue: "Mechanics of Materials 2024", tags: ["Mechanics"] },
+    venue: "Mechanics of Materials 2024", tags: ["Mechanics"], img: "figs/beam.jpg", fit: "contain", alt: "Figure 1 of the paper: laminated flexible devices with stiff and soft layers",
+    links: { DOI: "https://doi.org/10.1016/j.mechmat.2023.104844" } },
   { title: "Nanomembranes Technology for Microrobots: From Origami to 4D Construction",
     authors: "X. Lin, C. Qu, J. Cui*, Y. Mei*",
-    venue: "Book chapter 2022", note: "Nanomembranes: Materials, Properties, and Applications, Wiley-VCH", tags: ["Microrobots", "Review"] },
+    venue: "Book chapter 2022", note: "Nanomembranes: Materials, Properties, and Applications, Wiley-VCH", tags: ["Microrobots", "Review"], img: "figs/nanomembranes.jpg", fit: "contain", alt: "Cover of the book Nanomembranes: Materials, Properties, and Applications",
+    links: { DOI: "https://doi.org/10.1002/9783527813933.ch10" } },
   { title: "Flying Squirrel-Inspired Motion Control of a Light-Deformed Pt-PAzoMA Micromotor Through Drag Force Manipulation",
     authors: "X. Lin, B. Xu, Z. Zhao, X. Yang, Y. Xing, C. You, Y. Kong, J. Cui, L. Zhu, S. Lin*, Y. Mei*",
-    venue: "ACS Appl. Mater. Interfaces 2021", tags: ["Microrobots"] },
+    venue: "ACS Appl. Mater. Interfaces 2021", tags: ["Microrobots"], img: "figs/squirrel.jpg", fit: "contain", alt: "Graphical abstract: a micromotor changes shape under light, like a flying squirrel, which changes its drag and motion",
+    links: { DOI: "https://doi.org/10.1021/acsami.1c07569" } },
   { title: "Magnetically Propelled Soft Microrobot Navigating Through Constricted Microchannels",
     authors: "J. Liu, S. Yu, B. Xu, Z. Tian, H. Zhang, K. Liu, X. Shi, Z. Zhao, C. Liu, X. Lin, G. Huang, A. A. Solovev, J. Cui*, T. Li*, Y. Mei",
-    venue: "Applied Materials Today 2021", tags: ["Microrobots"] },
+    venue: "Applied Materials Today 2021", tags: ["Microrobots"], img: "figs/microchannel.jpg", fit: "contain", alt: "Graphical abstract: a magnetically propelled soft microrobot passing through narrow microchannels",
+    links: { DOI: "https://doi.org/10.1016/j.apmt.2021.101237" } },
   { title: "Hydrogel-Based Janus Micromotors Capped with Functional Nanoparticles for Environmental Applications",
     authors: "X. Lin, H. Zhu, Z. Zhao, C. You, Y. Kong, Y. Zhao, J. Liu, H. Chen, X. Shi, D. Makarov*, Y. Mei*",
-    venue: "Adv. Mater. Technol. 2020", note: "Frontispiece · Best of 2020", tags: ["Microrobots"] },
+    venue: "Adv. Mater. Technol. 2020", note: "Frontispiece · Best of 2020", tags: ["Microrobots"], img: "figs/janus.jpg", fit: "contain", alt: "Figure 1 of the paper: microfluidic fabrication of hydrogel microspheres of different sizes",
+    links: { DOI: "https://doi.org/10.1002/admt.202000279" } },
   { title: "Versatile Rolling Origami to Fabricate Functional and Smart Materials",
     authors: "B. Xu†, X. Lin†, Y. Mei*",
-    venue: "Cell Reports Physical Science 2020", tags: ["Microrobots", "Review"] },
+    venue: "Cell Reports Physical Science 2020", tags: ["Microrobots", "Review"], img: "figs/origami.jpg", fit: "contain", alt: "Graphical abstract: rolled-up nanomembranes of 2D materials, semiconductors, metals and oxides",
+    links: { DOI: "https://doi.org/10.1016/j.xcrp.2020.100244" } },
   { title: "Requirement and Development of Hydrogel Micromotors Towards Biomedical Applications",
     authors: "X. Lin, B. Xu, H. Zhu, J. Liu, A. A. Solovev*, Y. Mei*",
-    venue: "Research 2020", tags: ["Microrobots", "Review"] },
+    venue: "Research 2020", tags: ["Microrobots", "Review"], img: "figs/research.jpg", fit: "contain", alt: "Figure 1 of the paper: microfluidic fabrication of hydrogel micromotors",
+    links: { DOI: "https://doi.org/10.34133/2020/7659749" } },
   { title: "Oxide Nanomembrane Induced Assembly of a Functional Smart Fiber Composite for an Ultra-Sensitive Flexible Glucose Sensor",
     authors: "Z. Zhao, Y. Kong, X. Lin, C. Liu, J. Liu, Y. He, L. Yang, G. Huang*, Y. Mei*",
-    venue: "J. Mater. Chem. A 2020", tags: ["Microrobots"] },
+    venue: "J. Mater. Chem. A 2020", tags: ["Microrobots"], img: "figs/glucose.jpg", fit: "contain", alt: "Graphical abstract: a carbon-fibre composite glucose sensor and its current response",
+    links: { DOI: "https://doi.org/10.1039/d0ta09211h" } },
   { title: "Graphene Micro-Robot Based on Nano Magnetic Editing",
     authors: "J. Cui, X. Lin, Y. Mei",
-    venue: "Patent", note: "CN 116281828B · granted 2025", tags: ["Microrobots"] },
+    venue: "Patent", note: "CN 116281828B · granted 2025", tags: ["Microrobots"], img: "figs/patent.jpg", fit: "contain", alt: "Patent drawing: two magnetic panels joined by a graphene hinge" },
   { title: "Fantastic World of Nano-/Micro-robots",
     authors: "X. Lin, Y. Yu, Y. Mei*",
     venue: "Book chapter 2019", note: "Approaching Frontiers of New Materials 1, Press of USTC · in Chinese", tags: ["Microrobots"] }
@@ -448,7 +459,7 @@ function renderPubs(filter) {
     const authors = esc(p.authors).replace(/X\. Lin([†*]*)/g, "<b>X. Lin$1</b>");
     const links = Object.entries(p.links || {}).map(([k, v]) => `<a class="chip" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
     return `<article class="pub${p.img ? " has-img" : ""}">
-      ${p.img ? `<a class="thumb" href="${esc(p.img)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></a><div>` : ""}
+      ${p.img ? `<a class="thumb" href="${esc(p.img)}" target="_blank" rel="noopener"><img${p.fit ? ` class="fit"` : ""} src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></a><div>` : ""}
       <div class="pills"><span class="pill">${esc(p.venue)}</span>${p.note ? `<span class="pill note">${esc(p.note)}</span>` : ""}</div>
       <h3>${esc(p.title)}</h3>
       <p class="authors">${authors}</p>
