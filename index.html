@@ -148,6 +148,26 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .vid figcaption b { color: var(--ink); margin-right: 4px; }
 .vid figcaption .vtag { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.feature { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px 16px; margin-top: 18px; }
+.feature[hidden] { display: none; }
+.feature-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.feature-head h3 { margin: 0; }
+.feature-head .vtag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px; }
+.deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.slide { margin: 0; display: none; }
+.slide.on { display: block; }
+.slide .frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; max-height: 460px; width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.slide .frame.dark { background: #000; }
+.slide .frame a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.slide .frame img, .slide .frame video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.slide .frame video { width: 100%; height: 100%; object-fit: contain; }
+.slide figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; padding: 10px 2px 0; max-width: 78ch; }
+.slide figcaption b { color: var(--ink); margin-right: 4px; }
+.deck-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.deck-nav button { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+.deck-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.deck-nav button:disabled { opacity: .35; cursor: default; }
+.deck-nav .mono { margin-left: 2px; }
 .thumb { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
 .thumb img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
 .pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
@@ -344,6 +364,40 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           <figcaption><span class="vtag">Fabricate</span><b>APEX</b> Through mixed-reality goggles, APEX inspects a wafer in real time and traces defects to their cause.</figcaption>
         </figure>
       </div>
+    <section class="feature" id="feature-graphene" aria-label="Shape-morphing graphene microrobots">
+      <div class="feature-head">
+        <div><span class="vtag">M.S. thesis · Fudan University</span><h3>Shape-morphing graphene microrobots</h3></div>
+      </div>
+      <div class="deck" id="deck" tabindex="0">
+        <figure class="slide on">
+          <div class="frame dark"><video muted loop playsinline controls preload="none" poster="videos/graphene-microrobot.jpg" aria-label="Microscope videos of a two-panel graphene microrobot and a micro Miura-ori folding under a magnetic field">
+            <source src="videos/graphene-microrobot.mp4" type="video/mp4">
+          </video></div>
+          <figcaption><b>In motion.</b> A two-panel microrobot changes shape in a magnetic field, and a four-panel sheet folds as a micro Miura-ori.</figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="frame"><a href="figs/graphene/graphene-1-concept.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-1-concept.jpg" loading="lazy" alt="Schematic: nanomagnet arrays are fabricated on graphene, the graphene is patterned, the substrate is etched and single microrobots are released"></a></div>
+          <figcaption><b>Idea.</b> At the micrometre scale graphene bends like paper, so it serves as the body and hinges. Arrays of single-domain nanomagnets, an approach from Cui et al., Nature 2019, act as the muscles and carry the shape program.</figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="frame"><a href="figs/graphene/graphene-2-fabrication.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-2-fabrication.jpg" loading="lazy" alt="Optical and electron micrographs of the nanomagnet arrays, patterned graphene, etched substrate and release of a single microrobot"></a></div>
+          <figcaption><b>Fabrication.</b> Nanomagnet arrays are grown on graphene on germanium, the graphene is patterned into the robot outline, and each robot is released into liquid by dry etching and micromanipulation.</figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="frame"><a href="figs/graphene/graphene-3-encoding.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-3-encoding.jpg" loading="lazy" alt="Two types of nanomagnet array with different aspect ratios, the two-step field sequence that magnetizes them, and their measured hysteresis loops"></a></div>
+          <figcaption><b>Encoding.</b> Two arrays of nanomagnets with different aspect ratios switch at different fields, so a two-step field sequence magnetizes each panel in its own direction and writes the shape in.</figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="frame"><a href="figs/graphene/graphene-4-miura.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-4-miura.jpg" loading="lazy" alt="Miura-ori mountain and valley creases, the magnetization sequence for four panels, an electron micrograph of the four-panel robot and frames of it folding"></a></div>
+          <figcaption><b>Micro Miura-ori.</b> Graphene replaces the creases of a Miura-ori unit, and the magnetization of four panels decides which crease becomes a mountain and which a valley.</figcaption>
+        </figure>
+      </div>
+      <div class="deck-nav">
+        <button type="button" id="deck-prev" aria-label="Previous slide">←</button>
+        <button type="button" id="deck-next" aria-label="Next slide">→</button>
+        <span class="mono" id="deck-count" aria-live="polite">1 / 5</span>
+      </div>
+    </section>
     </section>
 
     <section id="publications">
@@ -504,6 +558,21 @@ function renderPubs(filter) {
   filtersEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
   document.getElementById("filter-desc").textContent = ABOUT[filter] || "";
 }
+// ---- graphene microrobot slides ----
+const deck = document.getElementById("deck"), deckPrev = document.getElementById("deck-prev"), deckNext = document.getElementById("deck-next");
+const deckSlides = [...deck.children];
+let deckI = 0;
+function deckGo(d) {
+  deckI = Math.min(deckSlides.length - 1, Math.max(0, deckI + d));
+  deckSlides.forEach((el, k) => el.classList.toggle("on", k === deckI));
+  document.getElementById("deck-count").textContent = `${deckI + 1} / ${deckSlides.length}`;
+  deckPrev.disabled = deckI === 0; deckNext.disabled = deckI === deckSlides.length - 1;
+  if (deckI !== 0) deck.querySelector("video").pause();
+}
+deckPrev.addEventListener("click", () => deckGo(-1));
+deckNext.addEventListener("click", () => deckGo(1));
+deck.addEventListener("keydown", e => { if (e.key === "ArrowRight") deckGo(1); else if (e.key === "ArrowLeft") deckGo(-1); });
+deckGo(0);
 filtersEl.innerHTML = FILTERS.map(f => `<button type="button" data-f="${f}">${f}</button>`).join("");
 filtersEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) renderPubs(b.dataset.f); });
 renderPubs("Featured");
@@ -714,7 +783,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // Videos play only while on screen, and not at all when reduced motion is requested.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.5 });
-  document.querySelectorAll(".vid video").forEach(v => vio.observe(v));
+  document.querySelectorAll(".vid video, .slide video").forEach(v => vio.observe(v));
 }
 </script>
 </body>
