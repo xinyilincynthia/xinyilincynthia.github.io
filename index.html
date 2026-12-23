@@ -142,8 +142,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .pill.note { border-color: var(--rule); color: var(--muted); background: transparent; }
 .pub.has-img { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
 .thumb { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
-.thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
-.thumb img.fit { object-fit: contain; object-position: center; }
+.thumb img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
 .pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
 .pub .authors { margin: 0; font-size: 14.5px; color: var(--muted); }
 .pub .authors b { color: var(--ink); font-weight: 600; }
