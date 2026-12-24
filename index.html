@@ -144,7 +144,8 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .pill { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); }
 .pill.note { border-color: var(--rule); color: var(--muted); background: transparent; }
 .pub.has-img { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
-.vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 560px) { .vids { grid-template-columns: 1fr; } }
 .vid { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
@@ -377,6 +378,12 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </video>
           <figcaption><span class="vtag">Fabricate</span><b>APEX</b> Through mixed-reality goggles, APEX inspects a wafer in real time and traces defects to their cause.</figcaption>
         </figure>
+        <figure class="vid">
+          <video muted loop playsinline controls preload="none" poster="videos/graphene-microrobot.jpg" aria-label="Microscope videos of a two-panel graphene microrobot and a micro Miura-ori folding under a magnetic field">
+            <source src="videos/graphene-microrobot.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="vtag">Microrobots</span><b>Graphene microrobots</b> A two-panel microrobot changes shape in a magnetic field, and a four-panel sheet folds as a micro Miura-ori.</figcaption>
+        </figure>
       </div>
     <section class="feature" id="feature-graphene" aria-label="Shape-morphing graphene microrobots">
       <div class="feature-head">
@@ -384,12 +391,6 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       </div>
       <div class="deck" id="deck" tabindex="0">
         <figure class="slide on">
-          <div class="frame dark"><video muted loop playsinline controls preload="none" poster="videos/graphene-microrobot.jpg" aria-label="Microscope videos of a two-panel graphene microrobot and a micro Miura-ori folding under a magnetic field">
-            <source src="videos/graphene-microrobot.mp4" type="video/mp4">
-          </video></div>
-          <figcaption><b>In motion.</b> A two-panel microrobot changes shape in a magnetic field, and a four-panel sheet folds as a micro Miura-ori.</figcaption>
-        </figure>
-        <figure class="slide">
           <div class="frame"><a href="figs/graphene/graphene-1-concept.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-1-concept.jpg" loading="lazy" alt="Schematic: nanomagnet arrays are fabricated on graphene, the graphene is patterned, the substrate is etched and single microrobots are released"></a></div>
           <figcaption><b>Idea.</b> At the micrometre scale graphene bends like paper, so it serves as the body and hinges. Arrays of single-domain nanomagnets, an approach from Cui et al., Nature 2019, act as the muscles and carry the shape program.</figcaption>
         </figure>
@@ -409,7 +410,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <div class="deck-nav">
         <button type="button" id="deck-prev" aria-label="Previous slide">←</button>
         <button type="button" id="deck-next" aria-label="Next slide">→</button>
-        <span class="mono" id="deck-count" aria-live="polite">1 / 5</span>
+        <span class="mono" id="deck-count" aria-live="polite">1 / 4</span>
       </div>
     </section>
     </section>
@@ -583,7 +584,6 @@ function deckGo(d) {
   deckSlides.forEach((el, k) => el.classList.toggle("on", k === deckI));
   document.getElementById("deck-count").textContent = `${deckI + 1} / ${deckSlides.length}`;
   deckPrev.disabled = deckI === 0; deckNext.disabled = deckI === deckSlides.length - 1;
-  if (deckI !== 0) deck.querySelector("video").pause();
 }
 deckPrev.addEventListener("click", () => deckGo(-1));
 deckNext.addEventListener("click", () => deckGo(1));
