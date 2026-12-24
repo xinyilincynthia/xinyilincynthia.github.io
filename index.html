@@ -552,7 +552,7 @@ const ABOUT = {
   "Microrobots": "At Fudan, I built micro- and nanorobots from nanomembranes and hydrogels: shape-morphing magnetic graphene microrobots, and Janus hydrogel micromotors steered by drag force.",
   "Review": "Reviews and perspectives on materials and device design for flexible brain–computer interfaces, and on micro- and nanorobots."
 };
-const FILTERS = ["Featured", "All", "Agentic AI", "Flexible BCIs", "Mechanics", "Microrobots", "Review"];
+const FILTERS = ["All", "Featured", "Agentic AI", "Flexible BCIs", "Mechanics", "Microrobots", "Review"];
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pubsEl = document.getElementById("pubs"), filtersEl = document.getElementById("filters");
@@ -591,7 +591,7 @@ deck.addEventListener("keydown", e => { if (e.key === "ArrowRight") deckGo(1); e
 deckGo(0);
 filtersEl.innerHTML = FILTERS.map(f => `<button type="button" data-f="${f}">${f}</button>`).join("");
 filtersEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) renderPubs(b.dataset.f); });
-renderPubs("Featured");
+renderPubs("All");
 
 // ---- news expand ----
 const newsList = document.getElementById("news-list"), newsMore = document.getElementById("news-more");
