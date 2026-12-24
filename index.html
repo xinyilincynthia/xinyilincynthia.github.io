@@ -75,9 +75,11 @@ img { max-width: 100%; }
 .side img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 12px; border: 1px solid var(--rule); display: block; }
 h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 4px 0 0; letter-spacing: -.01em; }
 .role { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+.contact { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px; }
+.contact-lead { margin: 0 0 18px; padding-left: 12px; border-left: 3px solid var(--accent); max-width: none; }
 .mail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-#copy { font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); color: var(--muted); cursor: pointer; }
-#copy:hover { border-color: var(--accent); color: var(--accent); }
+.mail .copy { font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); color: var(--muted); cursor: pointer; }
+.mail .copy:hover { border-color: var(--accent); color: var(--accent); }
 .links { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 7px; }
 .links a { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 9px; align-items: center; }
 .links a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
@@ -267,6 +269,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <a class="opt" href="#talks">Talks</a>
       <a class="opt" href="#education">Education</a>
       <a class="opt" href="#mentoring">Mentoring</a>
+      <a class="opt" href="#contact">Contact</a>
       <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">◐</button>
     </nav>
   </div>
@@ -281,7 +284,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <p class="role">Ph.D. Candidate, Materials Science and Engineering<br>Harvard University</p>
       <p class="seeking"><b>Applying for postdoctoral positions starting in 2027.</b> Ph.D. expected May 2027.</p>
     </div>
-    <div class="mail mono"><span id="mail-text">xinyi_lin [at] g.harvard.edu</span><button id="copy" type="button">Copy</button></div>
+    <div class="mail mono"><span class="mail-text">xinyi_lin [at] g.harvard.edu</span><button class="copy" type="button">Copy</button></div>
     <ul class="links">
       <li><a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
       <li><a href="https://www.linkedin.com/in/xinyi-lin-760a91259/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -529,6 +532,18 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       </ul>
     </section>
 
+    <section id="contact">
+      <div class="sec-head"><span class="num">06</span><h2>Contact</h2></div>
+      <div class="contact">
+        <p class="contact-lead"><b>I am applying for postdoctoral positions starting in 2027</b> and would be glad to hear from you.</p>
+        <dl class="rows">
+          <dt>Email</dt><dd><div class="mail mono"><span class="mail-text">xinyi_lin [at] g.harvard.edu</span><button class="copy" type="button">Copy</button></div></dd>
+          <dt>Affiliation</dt><dd>Xinyi Lin<span>Ph.D. Candidate, Materials Science and Engineering</span><span>John A. Paulson School of Engineering and Applied Sciences, Harvard University</span></dd>
+          <dt>Elsewhere</dt><dd><a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/xinyi-lin-760a91259/" target="_blank" rel="noopener">LinkedIn ↗</a></dd>
+        </dl>
+      </div>
+    </section>
+
     <footer>© 2026 Xinyi Lin · Last updated December 2026</footer>
 </div>
 
@@ -696,12 +711,12 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 // ---- copy email ----
-document.getElementById("copy").addEventListener("click", async e => {
+document.querySelectorAll(".mail .copy").forEach(btn => btn.addEventListener("click", async e => {
   const addr = ["xinyi_lin", "g.harvard.edu"].join("@");
   try { await navigator.clipboard.writeText(addr); e.target.textContent = "Copied"; }
-  catch (err) { document.getElementById("mail-text").textContent = addr; e.target.textContent = "Shown"; }
+  catch (err) { btn.parentNode.querySelector(".mail-text").textContent = addr; e.target.textContent = "Shown"; }
   setTimeout(() => { e.target.textContent = "Copy"; }, 1600);
-});
+}));
 
 // ---- research loop: four small animations, one per stage ----
 let C = {};
