@@ -315,7 +315,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
-            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes next to one neuron; each time the neuron fires, all eight channels show the same spike, and a counter shows the same neuron followed over months; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
+            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
             <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>with the brain and the body</p></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
@@ -873,22 +873,27 @@ function drawBot(c, W, H, top, p) {
   c.beginPath(); c.arc(x, y0 - b * sc, 2.5, 0, 7); c.fillStyle = C.accent; c.fill();
   c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(f > .5 ? "FOLDED" : "FLAT", W - 10, top + (H - top) * .55);
 }
+// three neurons around the electrode cluster: [position along the head, side, distance, colour, spike width, rebound, firing period, offset]
+const UNITS = [[.2, 1, 25, null, .07, .35, 1900, 0], [.62, -1, 23, "#b0762a", .11, .15, 2500, 600], [.95, 1, 24, "#6b5bb5", .05, .6, 3100, 1300]];
 function drawProbe(c, W, H, top0, now) {
-  // FlexiSoft-style probe: a thin ribbon that ends in a tetrode-like cluster of eight electrodes around one neuron
-  const top = H * .58, PERIOD = 2100, dt = now % PERIOD;
-  const curve = t => [W * (.03 + .8 * t), top * (.34 + .16 * t + .1 * Math.sin(t * Math.PI * 1.7))];
+  // FlexiSoft-style probe: a thin ribbon that ends in a tetrode-like cluster of eight electrodes.
+  // Each nearby neuron reaches the eight electrodes with a different set of amplitudes: its fingerprint.
+  const top = H * .56, tt = now % (REC_BCI + REC_BOT), month = Math.min(9, 1 + Math.floor(tt / (REC_BCI / 9)));
+  const curve = t => [W * (.03 + .8 * t), top * (.46 + .14 * t + .09 * Math.sin(t * Math.PI * 1.7))];
   const frame = t => { const [x, y] = curve(t), [x2, y2] = curve(t + .01), l = Math.hypot(x2 - x, y2 - y); return [x, y, -(y2 - y) / l, (x2 - x) / l]; };
   const side = (t, o) => { const [x, y, nx, ny] = frame(t); return [x + nx * o, y + ny * o]; };
-  const T0 = .66, T1 = .93, HEAD = 9, NECK = 2.6, sites = [];
+  const T0 = .64, T1 = .93, HEAD = 9, NECK = 2.6, sites = [];
   for (let k = 0; k < 4; k++) for (const o of [-4.2, 4.2]) sites.push(side(T0 + .035 + k * (T1 - T0 - .07) / 3, o));
-  const [fx, fy, fnx, fny] = frame((T0 + T1) / 2), sg = fny > 0 ? 1 : -1, nrn = [fx + fnx * sg * 27, fy + fny * sg * 27];
-  // untracked neurons in the background
-  CELLS.forEach(([x, y, r]) => {
+  const units = UNITS.map(([u, sd, d, col, w, reb, period, off]) => {
+    const [x, y, nx, ny] = frame(T0 + u * (T1 - T0)), pos = [x + nx * sd * d, y + ny * sd * d], dt = (now + off) % period;
+    return { pos, col: col || C.accent, w, reb, fire: dt < 650 ? 1 - dt / 650 : 0, amp: sites.map(([ex, ey]) => 1 / (1 + ((Math.hypot(ex - pos[0], ey - pos[1]) - 14) / 13) ** 2)) };
+  });
+  const [fx, fy] = curve((T0 + T1) / 2);
+  CELLS.forEach(([x, y, r]) => {   // untracked neurons in the background
     const px = x * W, py = y * top / .64;
-    if (py > top - r - 2 || Math.hypot(px - nrn[0], py - nrn[1]) < 30 || Math.hypot(px - fx, py - fy) < 26) return;
+    if (py > top - r - 2 || py < 20 || Math.hypot(px - fx, py - fy) < 46) return;
     c.beginPath(); c.arc(px, py, r, 0, 7); c.fillStyle = C.bg; c.fill(); c.strokeStyle = C.rule; c.lineWidth = 1; c.stroke();
   });
-  // ribbon and head
   const hwAt = t => t < T0 - .05 ? NECK : t < T0 ? NECK + (HEAD - NECK) * ease((t - (T0 - .05)) / .05) : HEAD;
   c.beginPath();
   for (let t = -.05; t <= T1; t += .01) c.lineTo(...side(t, -hwAt(t)));
@@ -896,22 +901,33 @@ function drawProbe(c, W, H, top0, now) {
   for (let t = T1; t >= -.05; t -= .01) c.lineTo(...side(t, hwAt(t)));
   c.closePath(); c.fillStyle = C.surface; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.stroke();
   c.beginPath(); for (let t = -.05; t <= T0; t += .01) c.lineTo(...curve(t)); c.strokeStyle = C.muted; c.lineWidth = .7; c.stroke();
-  // the tracked neuron: every electrode of the cluster picks up the same spike
-  const fire = dt < 700 ? 1 - dt / 700 : 0;
-  if (fire) { c.strokeStyle = C.accent; c.lineWidth = .8; c.globalAlpha = fire * .8; sites.forEach(([x, y]) => { c.beginPath(); c.moveTo(nrn[0], nrn[1]); c.lineTo(x, y); c.stroke(); }); c.globalAlpha = 1; }
-  if (fire) { c.beginPath(); c.arc(nrn[0], nrn[1], 10 + (1 - fire) * 13, 0, 7); c.globalAlpha = fire; c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1; }
-  c.beginPath(); c.arc(nrn[0], nrn[1], 10, 0, 7); c.fillStyle = C["accent-soft"]; c.fill(); c.strokeStyle = C.accent; c.lineWidth = 1.4; c.stroke();
-  sites.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fillStyle = fire > .5 ? C.accent : C.ink; c.fill(); });
-  // month counter: the same neuron is followed over months
-  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("SAME NEURON · MONTH " + (1 + Math.floor(now / PERIOD) % 9), W - 10, 13);
-  // eight channels, one spike on all of them at once; amplitude falls with distance from the neuron
+  // a firing neuron reaches every electrode; nearer electrodes get a stronger link
+  units.forEach(u => {
+    if (u.fire) {
+      c.strokeStyle = u.col; sites.forEach(([x, y], k) => { c.globalAlpha = u.fire * (.2 + .8 * u.amp[k]); c.lineWidth = .5 + u.amp[k]; c.beginPath(); c.moveTo(u.pos[0], u.pos[1]); c.lineTo(x, y); c.stroke(); });
+      c.beginPath(); c.arc(u.pos[0], u.pos[1], 8 + (1 - u.fire) * 11, 0, 7); c.globalAlpha = u.fire; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1;
+    }
+    c.beginPath(); c.arc(u.pos[0], u.pos[1], 8, 0, 7); c.fillStyle = C.surface; c.fill(); c.globalAlpha = .22; c.fillStyle = u.col; c.fill(); c.globalAlpha = 1; c.strokeStyle = u.col; c.lineWidth = 1.5; c.stroke();
+  });
+  sites.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fillStyle = C.ink; c.fill(); });
+  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("SAME NEURONS · MONTH " + month, W - 10, 13);
+  // fingerprints: for each neuron, its spike on the eight electrodes (laid out like the cluster).
+  // The thick pale line is month 1; the thin coloured line is the current month.
   c.fillStyle = C.bg; c.fillRect(0, top, W, H - top); c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(0, top + .5); c.lineTo(W, top + .5); c.stroke();
-  const rowH = (H - top) / 4.6, colW = W / 2;
-  sites.forEach(([x, y], k) => {
-    const col = k % 2, row = Math.floor(k / 2), yy = top + rowH * (row + .8), x0 = col * colW + 34, x1 = (col + 1) * colW - 10;
-    const amp = rowH * 1.25 / (1 + Math.hypot(x - nrn[0], y - nrn[1]) / 22);
-    c.fillStyle = C.muted; c.textAlign = "left"; c.fillText("E" + (k + 1), col * colW + 10, yy + 3);
-    trace(c, x0, x1, yy, amp, now, PERIOD, 0, k % 3 ? C.ink : C.accent);
+  const bw = W / 3, sh = H - top, cw = (bw - 34) / 4, rh = sh * .4;
+  units.forEach((u, n) => {
+    const bx = n * bw;
+    if (n) { c.strokeStyle = C.rule; c.beginPath(); c.moveTo(bx + .5, top + 6); c.lineTo(bx + .5, H - 6); c.stroke(); }
+    c.fillStyle = u.col; c.textAlign = "left"; c.fillText("N" + (n + 1), bx + 8, top + sh * .55);
+    if (u.fire) { c.globalAlpha = u.fire * .12; c.fillRect(bx + 1, top + 1, bw - 1, sh - 1); c.globalAlpha = 1; }
+    sites.forEach((_, k) => {
+      const x0 = bx + 28 + Math.floor(k / 2) * cw, y0 = top + sh * (k % 2 ? .66 : .24), A = u.amp[k] * rh * .95;
+      const wf = (q, jit) => A * (1 + jit) * (Math.exp(-(((q - .38) / u.w) ** 2)) - u.reb * Math.exp(-(((q - .38 - u.w * 2.4) / (u.w * 2)) ** 2)));
+      for (const [lw, col, jit] of [[3, C.rule, 0], [1.1, u.col, .05 * Math.sin(month * 2.3 + k * 1.9 + n)]]) {
+        c.beginPath(); for (let q = 0; q <= 1.001; q += .04) { const x = x0 + q * (cw - 3), y = y0 + wf(q, jit); q ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.strokeStyle = col; c.lineWidth = lw; c.stroke();
+      }
+    });
   });
 }
 
