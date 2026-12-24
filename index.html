@@ -199,6 +199,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .rows dd span { display: block; color: var(--muted); font-size: 14.5px; }
 .subhead { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 14px; }
 .subhead:first-of-type { margin-top: 0; }
+#mentoring { scroll-margin-top: 78px; }
 .seeking { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
 .yr .mo .nt { display: block; margin-top: 6px; font-style: normal; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
 .yr .mo .nt-award { color: #b3261e; }
@@ -219,7 +220,11 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
   .side { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 20px; align-items: start; }
   .side img { grid-row: span 4; }
   .links { border-top: 0; padding-top: 4px; }
-  .nav a.opt { display: none; }
+  .top .wrap { gap: 10px; }
+  .brand { flex: none; }
+  .nav { min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a, .nav button { flex: none; white-space: nowrap; }
 }
 @media (max-width: 520px) {
   .wrap { padding: 0 16px; }
@@ -243,6 +248,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <a href="#publications">Publications</a>
       <a class="opt" href="#talks">Talks</a>
       <a class="opt" href="#honors">Honors</a>
+      <a class="opt" href="#mentoring">Mentoring</a>
       <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">◐</button>
     </nav>
   </div>
@@ -479,7 +485,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
         <dt>Spring 2026</dt><dd>Teaching Fellow, Bioelectronics (ES 129)<span>Harvard University · Prof. Jia Liu</span></dd>
         <dt>Fall 2024</dt><dd>Teaching Fellow, Neuroengineering<span>Harvard University · Prof. Jia Liu</span></dd>
       </dl>
-      <h3 class="subhead">Mentoring</h3>
+      <h3 class="subhead" id="mentoring">Mentoring</h3>
       <p class="mentor-note">Since 2023 I have mentored seven undergraduate and master’s researchers. All of them are co-authors on our papers.</p>
       <ul class="mentees">
         <li><img src="mentees/antoine-remy.jpg" alt="Portrait of Antoine Remy" width="240" height="240" loading="lazy"><b>Antoine Remy</b><span>M.S. thesis, EPFL</span><span class="now">→ Ph.D. student, MIT &amp; Harvard</span></li>
@@ -650,6 +656,8 @@ function onScroll() {
   let cur = 0;
   secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
   navLinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+  const nav = navLinks[cur].parentElement, a = navLinks[cur];   // keep the active link visible when the bar scrolls sideways
+  if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
 }
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
