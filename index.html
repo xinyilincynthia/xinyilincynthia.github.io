@@ -131,9 +131,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .news .yr.extra { display: none; }
 .news.open .yr.extra { display: block; }
 .more { margin-top: 20px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
-#honors-early { margin-top: 12px; }
 .rows[hidden] { display: none; }
-#honors-more { margin-top: 14px; }
 .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* publications */
@@ -251,7 +249,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <a class="opt" href="#videos">Videos</a>
       <a href="#publications">Publications</a>
       <a class="opt" href="#talks">Talks</a>
-      <a class="opt" href="#honors">Honors</a>
+      <a class="opt" href="#education">Education</a>
       <a class="opt" href="#mentoring">Mentoring</a>
       <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">◐</button>
     </nav>
@@ -481,26 +479,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       </dl>
     </section>
 
-    <section id="honors">
-      <div class="sec-head"><span class="num">05</span><h2>Honors, Education, Teaching &amp; Mentoring</h2></div>
-      <h3 class="subhead">Honors and awards</h3>
-      <dl class="rows">
-        <dt>2026</dt><dd>Graduate Student Award<span>Materials Research Society (MRS) Fall Meeting</span></dd>
-        <dt>2025–2026</dt><dd>Simmons Award<span>Harvard Center for Biological Imaging</span></dd>
-        <dt>2025</dt><dd>Grand Prize, Poster Competition<span>Harvard Center for Nanoscale Systems</span></dd>
-        <dt>2022</dt><dd>Shanghai Outstanding Graduate Student Award<span>Shanghai Municipal Education Commission · state-level award for graduating students with outstanding academic and overall achievement · limited to 5% of the graduating class</span></dd>
-        <dt>2020, 2021</dt><dd>Dr. Luk Chung Lam Award<span>Fudan University · highest honor for female researchers, 1 of 290</span></dd>
-        <dt>2020, 2021</dt><dd>First Prize Fellowship for Outstanding Students<span>Fudan University · top 5%</span></dd>
-      </dl>
-      <dl class="rows" id="honors-early" hidden>
-        <dt>2020</dt><dd>Top 1%, Shanghai “Challenge Cup” Entrepreneurship Competition<span>Team leader</span></dd>
-        <dt>2020</dt><dd>First Prize, Shanghai Innovation Competition for New Materials<span>Team leader</span></dd>
-        <dt>2020</dt><dd>Excellent Student Award<span>Fudan University · 4 of 66</span></dd>
-        <dt>2017</dt><dd>Overseas Exchange Fellowship<span>Santander Funds · top 5%</span></dd>
-        <dt>2017</dt><dd>Xinpu Gengdu Fellowship (信璞耕读)<span>Fudan University · awarded to students devoted to reading, 20 of 300</span></dd>
-        <dt>2017</dt><dd>First Prize Fellowship for Outstanding Students<span>Fudan University · 1 of 67</span></dd>
-      </dl>
-      <button class="more" id="honors-more" type="button" aria-expanded="false" aria-controls="honors-early">More +</button>
+    <section id="education">
+      <div class="sec-head"><span class="num">05</span><h2>Education, Teaching &amp; Mentoring</h2></div>
       <h3 class="subhead">Education</h3>
       <dl class="rows">
         <dt>2022–2027</dt><dd>Ph.D., Materials Science and Engineering<span>Harvard University · expected May 2027</span></dd>
@@ -662,11 +642,6 @@ filtersEl.addEventListener("click", e => { const b = e.target.closest("button");
 renderPubs("All");
 
 // ---- news expand ----
-const honorsEarly = document.getElementById("honors-early"), honorsMore = document.getElementById("honors-more");
-honorsMore.addEventListener("click", () => {
-  const open = honorsEarly.hidden; honorsEarly.hidden = !open;
-  honorsMore.setAttribute("aria-expanded", open); honorsMore.textContent = open ? "Less −" : "More +";
-});
 const newsList = document.getElementById("news-list"), newsMore = document.getElementById("news-more");
 newsMore.addEventListener("click", () => {
   const open = newsList.classList.toggle("open");
