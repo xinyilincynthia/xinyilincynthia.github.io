@@ -314,17 +314,17 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           <div class="stage s3">
             <canvas id="c-record" role="img" aria-label="Animation: a flexible probe curves through neurons, and two channels draw spike traces as the neurons next to the electrodes fire; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
             <div class="cap"><span class="lk">03</span><h3>Interface</h3><ul>
-              <li><b>Flexible BCIs</b> are as soft as brain tissue, so they stay next to the same neurons and exchange electrical signals with them: recording out, stimulation in. FlexiSoft is an order of magnitude more robust and flexible, reaches centimetre depths and is retrievable after a year.</li>
-              <li><b>Graphene origami microrobots</b> are small enough to travel through vessels, and a magnetic field from outside the body steers and folds them. They are aimed at targeted drug delivery and clearing blocked vessels.</li>
+              <li><b>Flexible BCIs</b> read and write neural activity</li>
+              <li><b>Graphene microrobots</b> fold and navigate inside the body</li>
             </ul></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
             <canvas id="c-decode" role="img" aria-label="Animation: neural signals flow into an AI decoder; the output panel cycles through thought control of a cursor, a learning curve that rises faster with AI, a burst of activity that is detected and quieted, and a microrobot steered along a vessel to a target."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><ul>
-              <li><b>AI</b> is the translator: it decodes neural signals into intent in real time and decides what to do next.</li>
-              <li><b>Flexible BCIs</b> give AI a two-way link to the brain. Decoded intent drives machines in the physical world, and stimulation treats a diseased brain in a closed loop.</li>
-              <li><b>Microrobots</b> give AI hands inside the body: it steers them to deliver drugs and clear blocked vessels.</li>
+              <li><b>AI</b> decodes neural signals into intent</li>
+              <li><b>Flexible BCIs</b> drive machines and stimulate the brain</li>
+              <li><b>Microrobots</b> deliver drugs and clear vessels</li>
             </ul></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -764,7 +764,7 @@ function drawDesign(cv, now) {
     c.fillStyle = i === k ? C.accent : C.muted; c.fillRect(bx + gap + i * (bw + gap), by - v, bw, v);
   }
   c.fillStyle = done ? C.accent : C.muted; c.textAlign = "right";
-  c.fillText(done ? "✓ " + STRETCH[k] + "% STRETCH · MEETS TARGET" : "ITERATION " + String(k + 1).padStart(2, "0") + " · STRETCH " + Math.round(STRETCH[k] * s) + "%", W * .94, by - 2);
+  c.fillText(done ? "✓ " + STRETCH[k] + "% STRETCH" + (W >= 280 ? " · MEETS TARGET" : "") : (W >= 280 ? "ITERATION " + String(k + 1).padStart(2, "0") + " · " : "") + "STRETCH " + Math.round(STRETCH[k] * s) + "%", W * .94, by - 2);
 }
 
 // 02 · real-time fabrication: a wafer steps through the process, die by die
@@ -940,7 +940,7 @@ function drawDecode(cv, now) {
   }
   c.restore();
   c.fillStyle = C.muted; c.textAlign = "center";
-  c.fillText("NEURAL SIGNALS", W * .19, H * .9); c.fillText("DECODE", nx, H * .9);
+  if (W >= 280) { c.fillText("NEURAL SIGNALS", W * .19, H * .9); c.fillText("DECODE", nx, H * .9); } else c.fillText("SIGNALS", W * .16, H * .9);
   c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(["THOUGHT CONTROL", "AUGMENTED LEARNING", "CLOSED-LOOP THERAPY", "MICROROBOT THERAPY"][mode], W * .97, H * .9);
 }
 
