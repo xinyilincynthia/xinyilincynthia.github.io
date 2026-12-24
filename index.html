@@ -316,7 +316,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
-            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
+            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
             <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>with the brain and the body</p></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
@@ -818,12 +818,12 @@ function drawFab(cv, now) {
 // 03 · devices interface with the body: a flexible BCI records neural signals, a microrobot moves through narrow channels
 const CELLS = [[.1, .2, 7], [.22, .52, 9], [.33, .16, 6], [.4, .64, 8], [.52, .22, 9], [.6, .56, 7], [.7, .2, 8], [.8, .5, 9], [.9, .24, 6], [.14, .6, 6], [.47, .64, 6], [.92, .6, 7], [.28, .34, 5], [.66, .38, 5]];
 const TRACK = [[3, 2100, 0], [5, 2900, 700]];   // [cell index, firing period, offset]
-const REC_BCI = 7000, REC_BOT = 4500;   // the flexible BCI scene plays first and longer, then the microrobot scene
+const REC_BCI = 8800, REC_BOT = 4500, REC_MONTHS = 6300;   // the flexible BCI scene plays first and longer, then the microrobot scene
 function drawRecord(cv, now) {
   const [c, W, H] = fit(cv), top = H * .68, t = now % (REC_BCI + REC_BOT), bot = t >= REC_BCI;
   const tt = bot ? t - REC_BCI : t, dur = bot ? REC_BOT : REC_BCI;
   if (bot) drawBot(c, W, H, top, tt / dur); else drawProbe(c, W, H, top, now);
-  c.fillStyle = C.muted; c.textAlign = "left"; c.fillText(bot ? "GRAPHENE MICROROBOT" : "FLEXIBLE BCI", 10, 13);
+  c.fillStyle = C.muted; c.textAlign = "left"; c.fillText(bot ? (W >= 280 ? "GRAPHENE MICROROBOT" : "MICROROBOT") : (W >= 280 ? "ROBUST FLEXIBLE BCI" : "ROBUST BCI"), 10, 13);
   const fade = Math.min(1, tt / 350, (dur - tt) / 350);
   if (fade < 1) { c.globalAlpha = 1 - fade; c.fillStyle = C.surface; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 }
@@ -879,15 +879,18 @@ const UNITS = [[.2, 1, 25, null, .07, .35, 1900, 0], [.62, -1, 23, "#b0762a", .1
 function drawProbe(c, W, H, top0, now) {
   // FlexiSoft-style probe: a thin ribbon that ends in a tetrode-like cluster of eight electrodes.
   // Each nearby neuron reaches the eight electrodes with a different set of amplitudes: its fingerprint.
-  const top = H * .56, tt = now % (REC_BCI + REC_BOT), MDUR = REC_BCI / 9, month = Math.min(9, 1 + Math.floor(tt / MDUR)), slide = ease(Math.min(1, (tt - (month - 1) * MDUR) / (MDUR * .45)));
+  const top = H * .56, tt = now % (REC_BCI + REC_BOT), MDUR = REC_MONTHS / 9, month = Math.min(9, 1 + Math.floor(tt / MDUR)), slide = ease(Math.min(1, (tt - (month - 1) * MDUR) / (MDUR * .45)));
+  // after the last month the probe is pulled back out along its own path, in one piece
+  const R = tt > REC_MONTHS ? 1.08 * ease(Math.min(1, (tt - REC_MONTHS - 250) / (REC_BCI - REC_MONTHS - 900))) : 0, out = tt > REC_MONTHS + 250;
   const curve = t => [W * (.03 + .8 * t), top * (.46 + .14 * t + .09 * Math.sin(t * Math.PI * 1.7))];
   const frame = t => { const [x, y] = curve(t), [x2, y2] = curve(t + .01), l = Math.hypot(x2 - x, y2 - y); return [x, y, -(y2 - y) / l, (x2 - x) / l]; };
-  const side = (t, o) => { const [x, y, nx, ny] = frame(t); return [x + nx * o, y + ny * o]; };
+  const side = (t, o) => { const [x, y, nx, ny] = frame(t - R); return [x + nx * o, y + ny * o]; };
   const T0 = .64, T1 = .93, HEAD = 9, NECK = 2.6, sites = [];
   for (let k = 0; k < 4; k++) for (const o of [-4.2, 4.2]) sites.push(side(T0 + .035 + k * (T1 - T0 - .07) / 3, o));
+  const sites0 = []; for (let k = 0; k < 4; k++) for (const o of [-4.2, 4.2]) { const [x, y, nx, ny] = frame(T0 + .035 + k * (T1 - T0 - .07) / 3); sites0.push([x + nx * o, y + ny * o]); }
   const units = UNITS.map(([u, sd, d, col, w, reb, period, off]) => {
     const [x, y, nx, ny] = frame(T0 + u * (T1 - T0)), pos = [x + nx * sd * d, y + ny * sd * d], dt = (now + off) % period;
-    return { pos, col: col || C.accent, w, reb, fire: dt < 650 ? 1 - dt / 650 : 0, amp: sites.map(([ex, ey]) => 1 / (1 + ((Math.hypot(ex - pos[0], ey - pos[1]) - 14) / 13) ** 2)) };
+    return { pos, col: col || C.accent, w, reb, fire: !out && dt < 650 ? 1 - dt / 650 : 0, amp: sites0.map(([ex, ey]) => 1 / (1 + ((Math.hypot(ex - pos[0], ey - pos[1]) - 14) / 13) ** 2)) };
   });
   const [fx, fy] = curve((T0 + T1) / 2);
   CELLS.forEach(([x, y, r]) => {   // untracked neurons in the background
@@ -897,11 +900,11 @@ function drawProbe(c, W, H, top0, now) {
   });
   const hwAt = t => t < T0 - .05 ? NECK : t < T0 ? NECK + (HEAD - NECK) * ease((t - (T0 - .05)) / .05) : HEAD;
   c.beginPath();
-  for (let t = -.05; t <= T1; t += .01) c.lineTo(...side(t, -hwAt(t)));
-  c.lineTo(...side(T1 + .02, -HEAD * .55)); c.lineTo(...side(T1 + .02, HEAD * .55));
-  for (let t = T1; t >= -.05; t -= .01) c.lineTo(...side(t, hwAt(t)));
+  for (let t = R - .05; t <= T1; t += .01) c.lineTo(...side(t, -hwAt(t)));
+  c.lineTo(...side(T1 + .085, 0));   // the leading end tapers to a point; the trailing end stays a thin ribbon
+  for (let t = T1; t >= R - .05; t -= .01) c.lineTo(...side(t, hwAt(t)));
   c.closePath(); c.fillStyle = C.surface; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.stroke();
-  c.beginPath(); for (let t = -.05; t <= T0; t += .01) c.lineTo(...curve(t)); c.strokeStyle = C.muted; c.lineWidth = .7; c.stroke();
+  c.beginPath(); for (let t = R - .05; t <= T0; t += .01) c.lineTo(...side(t, 0)); c.strokeStyle = C.muted; c.lineWidth = .7; c.stroke();
   // a firing neuron reaches every electrode; nearer electrodes get a stronger link
   units.forEach(u => {
     if (u.fire) {
@@ -911,7 +914,7 @@ function drawProbe(c, W, H, top0, now) {
     c.beginPath(); c.arc(u.pos[0], u.pos[1], 8, 0, 7); c.fillStyle = C.surface; c.fill(); c.globalAlpha = .22; c.fillStyle = u.col; c.fill(); c.globalAlpha = 1; c.strokeStyle = u.col; c.lineWidth = 1.5; c.stroke();
   });
   sites.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fillStyle = C.ink; c.fill(); });
-  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("SAME NEURONS · MONTH " + month, W - 10, 13);
+  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(out ? (R < 1.05 ? "RETRACTING" : W >= 280 ? "✓ RETRACTED INTACT" : "✓ INTACT") : (W >= 280 ? "SAME NEURONS · " : "") + "MONTH " + month, W - 10, 13);
   // fingerprints: for each neuron, its spike on the eight electrodes (laid out like the cluster).
   // Earlier months stay behind the current one, shifted down and faded.
   c.fillStyle = C.bg; c.fillRect(0, top, W, H - top); c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(0, top + .5); c.lineTo(W, top + .5); c.stroke();
@@ -997,7 +1000,7 @@ const drawLoop = now => LOOP.forEach(([cv, f]) => f(cv, now));
 readColors();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const still = () => drawLoop(6700); still(); addEventListener("resize", still);
+  const still = () => drawLoop(6000); still(); addEventListener("resize", still);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(still);
 } else { const tick = now => { drawLoop(now); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 
