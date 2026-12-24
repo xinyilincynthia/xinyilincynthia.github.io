@@ -94,6 +94,11 @@ h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-h
 .stage .lk { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--accent); display: flex; align-items: center; gap: 8px; }
 .stage h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 3px 0 2px; }
 .stage p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: none; line-height: 1.45; }
+.stage ul { margin: 4px 0 0; padding: 0 0 0 15px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.stage li { margin: 0 0 5px; }
+.stage li:last-child { margin-bottom: 0; }
+.stage li::marker { color: var(--accent); }
+.stage li b { color: var(--ink); font-weight: 600; }
 .futures { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .futures li { font-size: 13.5px; line-height: 1.4; color: var(--muted); padding-left: 14px; position: relative; }
 .futures li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--accent); }
@@ -212,7 +217,8 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .subhead { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 14px; }
 .subhead:first-of-type { margin-top: 0; }
 #mentoring { scroll-margin-top: 78px; }
-.seeking { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+.seeking { border-left: 3px solid var(--accent); padding: 1px 0 1px 10px; margin: 12px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.seeking b { font-weight: 600; }
 .yr .mo .nt { display: block; margin-top: 6px; font-style: normal; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
 .yr .mo .nt-award { color: #b3261e; }
 :root[data-theme="dark"] .yr .mo .nt-award { color: #ff8577; }
@@ -273,6 +279,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     <div>
       <h1>Xinyi Lin</h1>
       <p class="role">Ph.D. Candidate, Materials Science and Engineering<br>Harvard University</p>
+      <p class="seeking"><b>Applying for postdoctoral positions starting in 2027.</b> Ph.D. expected May 2027.</p>
     </div>
     <div class="mail mono"><span id="mail-text">xinyi_lin [at] g.harvard.edu</span><button id="copy" type="button">Copy</button></div>
     <ul class="links">
@@ -290,7 +297,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     <div class="bio" id="about">
       <p>I am a PhD candidate in Materials Science and Engineering at Harvard University, where I work with Prof. Jia Liu, Prof. Na Li and Prof. David Mooney. I also collaborate with Prof. Nanshu Lu and Prof. Jessica Whited. I received my M.S. in Material Physics and Chemistry (2022) and my B.S. in Material Physics (2019) from Fudan University, where I worked with Prof. Yongfeng Mei, Prof. Jizhai Cui and Dr. Denys Makarov.</p>
       <p>My research runs as a closed loop. <b>AI agents design the device</b>, AI and researchers <b>fabricate it in real time</b>, and the resulting devices <b>interface with the body</b>. <b>Flexible brain–computer interfaces</b>, together with AI, form the bridge between the brain and the physical world: they record neural signals and stimulate neurons. <b>Shape-morphing microrobots</b> are therapeutic tools inside the body, for targeted drug delivery and clearing blocked vessels. The step I am working toward closes the loop: <b>AI that decodes neural signals and acts on them</b>, in the physical world and inside the body.</p>
-      <p>Recently, I received the Graduate Student Award at the 2026 MRS Fall Meeting. <b>I am applying for postdoctoral positions starting in 2027.</b> I expect to receive my Ph.D. in May 2027, and I would be glad to hear from you by email.</p>
+      <p>Recently, I received the Graduate Student Award at the 2026 MRS Fall Meeting.</p>
 
       <figure class="figure">
         <div class="stages">
@@ -306,12 +313,19 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
             <canvas id="c-record" role="img" aria-label="Animation: a flexible probe curves through neurons, and two channels draw spike traces as the neurons next to the electrodes fire; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
-            <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>Flexible BCIs, together with AI, bridge the brain and the physical world, recording and stimulating. FlexiSoft is an order of magnitude more robust and flexible, centimetre-deep and retrievable after a year. Graphene origami microrobots are therapeutic tools inside the body, aimed at targeted drug delivery and clearing blocked vessels.</p></div>
+            <div class="cap"><span class="lk">03</span><h3>Interface</h3><ul>
+              <li><b>Flexible BCIs</b> are as soft as brain tissue, so they stay next to the same neurons and exchange electrical signals with them: recording out, stimulation in. FlexiSoft is an order of magnitude more robust and flexible, reaches centimetre depths and is retrievable after a year.</li>
+              <li><b>Graphene origami microrobots</b> are small enough to travel through vessels, and a magnetic field from outside the body steers and folds them. They are aimed at targeted drug delivery and clearing blocked vessels.</li>
+            </ul></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
             <canvas id="c-decode" role="img" aria-label="Animation: neural signals flow into an AI decoder; the output panel cycles through thought control of a cursor, a learning curve that rises faster with AI, a burst of activity that is detected and quieted, and a microrobot steered along a vessel to a target."></canvas>
-            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>AI decodes neural signals and acts on them: it guides machines in the real world, stimulates a diseased brain through the BCI in a closed loop, and steers microrobots to deliver drugs and clear blocked vessels.</p></div>
+            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><ul>
+              <li><b>AI</b> is the translator: it decodes neural signals into intent in real time and decides what to do next.</li>
+              <li><b>Flexible BCIs</b> give AI a two-way link to the brain. Decoded intent drives machines in the physical world, and stimulation treats a diseased brain in a closed loop.</li>
+              <li><b>Microrobots</b> give AI hands inside the body: it steers them to deliver drugs and clear blocked vessels.</li>
+            </ul></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
         </div>
