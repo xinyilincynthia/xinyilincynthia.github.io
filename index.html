@@ -118,15 +118,17 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
 /* news */
-.news { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
-.news li { position: relative; }
-.news li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.news .line { display: flex; gap: 10px; align-items: center; margin-bottom: 3px; }
-.news p { margin: 0; max-width: 64ch; }
+.news { display: flex; flex-direction: column; gap: 34px; }
+.yr-h { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0; padding-top: 14px; border-top: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
+.yr ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.yr li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.yr li:last-child { border-bottom: 0; padding-bottom: 0; }
+.yr .mo { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); padding-top: 5px; }
+.yr p { margin: 0; max-width: 64ch; }
 .news-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; max-width: 440px; margin-top: 12px; }
 .news-photo { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
-.news li.extra { display: none; }
-.news.open li.extra { display: block; }
+.news .yr.extra { display: none; }
+.news.open .yr.extra { display: block; }
 .more { margin-top: 20px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
 .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -289,60 +291,69 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
 <div class="wrap rest">
     <section id="news">
       <div class="sec-head"><span class="num">01</span><h2>News</h2></div>
-      <ul class="news" id="news-list">
-        <li>
-          <div class="line"><span class="mono">Dec 2026</span><span class="tag">Award</span></div>
-          <p>Received the <b>MRS Graduate Student Award</b> at the 2026 MRS Fall Meeting! 🎉</p>
-          <div class="news-photos">
-            <img class="news-photo" src="mrs-award-2026.jpg" alt="Xinyi Lin holding the Graduate Student Award certificate at the MRS Awards ceremony" width="1200" height="800" loading="lazy">
-          </div>
-        </li>
-        <li>
-          <div class="line"><span class="mono">Dec 2026</span><span class="tag">Talk</span></div>
-          <p>Gave an oral talk on human–AI co-embodied intelligence at the MRS Fall Meeting (Symposium MT01). 🎤</p>
-        </li>
-        <li>
-          <div class="line"><span class="mono">Dec 2026</span><span class="tag">Preprint</span></div>
-          <p><a href="https://arxiv.org/abs/2612.25217" target="_blank" rel="noopener">AIDE</a> is on arXiv! 🚀</p>
-        </li>
-        <li>
-          <div class="line"><span class="mono">2026</span><span class="tag">Paper</span></div>
-          <p>My first paper as a corresponding author was accepted at <b>Advanced Functional Materials</b>! 🎉</p>
-        </li>
-        <li>
-          <div class="line"><span class="mono">2026</span><span class="tag">Award</span></div>
-          <p>Received the <b>Simmons Award</b> from the Harvard Center for Biological Imaging! 🏅</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">2026</span><span class="tag">Paper</span></div>
-          <p>Our spike source localization benchmark is out in <b>PLOS Computational Biology</b>.</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">2026</span><span class="tag">Poster</span></div>
-          <p>Presented FlexiSoft at Harvard MRSEC.</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">Nov 2025</span><span class="tag">Preprint</span></div>
-          <p><a href="https://arxiv.org/abs/2511.02071" target="_blank" rel="noopener">APEX</a> is on arXiv! 🚀</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">2025</span><span class="tag">Award</span></div>
-          <p>Won the <b>Grand Prize</b> at the Harvard CNS poster competition, and the prize was an iPad! 🥇</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">2025</span><span class="tag">Paper</span></div>
-          <p>Two papers out, in <b>Advanced Materials</b> and <b>JMPS</b>! 📄</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">Apr 2025</span><span class="tag">Preprint</span></div>
-          <p><a href="https://doi.org/10.1101/2025.04.29.651325" target="_blank" rel="noopener">FlexiSoft</a> is on bioRxiv! 🧠</p>
-        </li>
-        <li class="extra">
-          <div class="line"><span class="mono">2025</span><span class="tag">Talk</span></div>
-          <p>Gave a guest lecture in the microfabrication course at Harvard SEAS.</p>
-        </li>
-      </ul>
-      <button class="more" id="news-more" type="button" aria-expanded="false">Show 7 more ↓</button>
+      <div class="news" id="news-list">
+        <section class="yr" aria-label="2026">
+          <h3 class="yr-h">2026</h3>
+          <ul>
+            <li><span class="mo">DEC</span><div><p>Received the <b>MRS Graduate Student Award</b> at the 2026 MRS Fall Meeting! 🎉</p>
+              <div class="news-photos">
+                <img class="news-photo" src="mrs-award-2026.jpg" alt="Xinyi Lin holding the Graduate Student Award certificate at the MRS Awards ceremony" width="1200" height="800" loading="lazy">
+              </div>
+            </div></li>
+            <li><span class="mo">DEC</span><div><p>Gave an oral talk on human–AI co-embodied intelligence at the MRS Fall Meeting in Boston (Symposium MT01). 🎤</p></div></li>
+            <li><span class="mo">DEC</span><div><p><a href="https://arxiv.org/abs/2612.25217" target="_blank" rel="noopener">AIDE</a> is on arXiv! 🚀</p></div></li>
+            <li><span class="mo">&nbsp;</span><div><p>My first paper as a corresponding author was accepted at <b>Advanced Functional Materials</b>! 🎉</p></div></li>
+            <li><span class="mo">JUN</span><div><p>Received the <b>Simmons Award</b> and presented a FlexiSoft poster at the Simmons Award Symposium, Harvard Center for Biological Imaging! 🏅</p></div></li>
+            <li><span class="mo">MAR</span><div><p>Our spike source localization benchmark is out in <b>PLOS Computational Biology</b>.</p></div></li>
+            <li><span class="mo">MAR</span><div><p>Presented FlexiSoft at Harvard MRSEC.</p></div></li>
+          </ul>
+        </section>
+        <section class="yr extra" aria-label="2025">
+          <h3 class="yr-h">2025</h3>
+          <ul>
+            <li><span class="mo">NOV</span><div><p><a href="https://arxiv.org/abs/2511.02071" target="_blank" rel="noopener">APEX</a> is on arXiv! 🚀</p></div></li>
+            <li><span class="mo">JUN</span><div><p>Won the <b>Grand Prize</b> at the Harvard CNS poster competition, and the prize was an iPad! 🥇</p></div></li>
+            <li><span class="mo">MAY</span><div><p>Our wrinkling model for laminated films is out in <b>JMPS</b>! 📄</p></div></li>
+            <li><span class="mo">APR</span><div><p><a href="https://doi.org/10.1101/2025.04.29.651325" target="_blank" rel="noopener">FlexiSoft</a> is on bioRxiv! 🧠</p></div></li>
+            <li><span class="mo">APR</span><div><p>Our review on materials and device design for flexible BCIs is out in <b>Advanced Materials</b>! 📄</p></div></li>
+            <li><span class="mo">APR</span><div><p>Gave a guest lecture on flexible, soft and FlexiSoft brain–computer interfaces in the Microfabrication Laboratory course (ES 177/277) at Harvard SEAS.</p></div></li>
+          </ul>
+        </section>
+        <section class="yr extra" aria-label="2024">
+          <h3 class="yr-h">2024</h3>
+          <ul>
+            <li><span class="mo">OCT</span><div><p>Passed my Ph.D. qualifying exam.</p></div></li>
+            <li><span class="mo">AUG</span><div><p>Our review on materials for flexible and soft BCIs is out in <b>MRS Communications</b>.</p></div></li>
+            <li><span class="mo">APR</span><div><p>Presented a poster on soft neural probes at Harvard MRSEC.</p></div></li>
+            <li><span class="mo">JAN</span><div><p>Gave a lightning talk at Harvard MRSEC on “Fully Scalable Flexible Brain–Computer Interface.”</p></div></li>
+          </ul>
+        </section>
+        <section class="yr extra" aria-label="2023">
+          <h3 class="yr-h">2023</h3>
+          <ul>
+            <li><span class="mo">OCT</span><div><p>Our shear-lag model for laminated beams is out in <b>Mechanics of Materials</b>.</p></div></li>
+          </ul>
+        </section>
+        <section class="yr extra" aria-label="2022">
+          <h3 class="yr-h">2022</h3>
+          <ul>
+            <li><span class="mo">MAY</span><div><p>Defended my M.S. thesis on shape-morphing graphene microrobots at Fudan University.</p></div></li>
+          </ul>
+        </section>
+        <section class="yr extra" aria-label="2021">
+          <h3 class="yr-h">2021</h3>
+          <ul>
+            <li><span class="mo">&nbsp;</span><div><p>Presented a poster at the Nature Conference “Microrobots and Nanorobots for Biotechnology.”</p></div></li>
+          </ul>
+        </section>
+        <section class="yr extra" aria-label="2019">
+          <h3 class="yr-h">2019</h3>
+          <ul>
+            <li><span class="mo">&nbsp;</span><div><p>Gave an oral talk on functional hydrogel-based Janus micromotors at the Young Talents Summit, Chinese Academy of Sciences.</p></div></li>
+          </ul>
+        </section>
+      </div>
+      <button class="more" id="news-more" type="button" aria-expanded="false">Earlier years ↓</button>
     </section>
 
     <section id="videos">
@@ -416,7 +427,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <dl class="rows">
         <dt>Dec 2026</dt><dd>Human–AI Co-Embodied Intelligence for Scientific Experimentation and Manufacturing<span>Oral, Symposium MT01 (MT01.03.10), MRS Fall Meeting, Boston</span></dd>
         <dt>Dec 2026</dt><dd>Graduate Student Award talk<span>MRS Fall Meeting, Boston</span></dd>
-        <dt>Spring 2025</dt><dd>Guest lecture, Microfabrication course<span>Harvard SEAS · Prof. Kiyoul Yang</span></dd>
+        <dt>Apr 2025</dt><dd>Flexible, Soft and FlexiSoft Brain–Computer Interfaces<span>Guest lecture, Microfabrication Laboratory (ES 177/277), Harvard SEAS · Prof. Kiyoul Yang</span></dd>
+        <dt>Jan 2024</dt><dd>Fully Scalable Flexible Brain–Computer Interface<span>Lightning talk, Harvard MRSEC</span></dd>
         <dt>2019</dt><dd>Functional Hydrogel-Based Janus Micromotors<span>Oral, Young Talents Summit, Chinese Academy of Sciences</span></dd>
       </dl>
     </section>
@@ -583,11 +595,9 @@ renderPubs("Featured");
 
 // ---- news expand ----
 const newsList = document.getElementById("news-list"), newsMore = document.getElementById("news-more");
-const extraCount = newsList.querySelectorAll(".extra").length;
-newsMore.textContent = `Show ${extraCount} more ↓`;
 newsMore.addEventListener("click", () => {
   const open = newsList.classList.toggle("open");
-  newsMore.textContent = open ? "Show fewer ↑" : `Show ${extraCount} more ↓`;
+  newsMore.textContent = open ? "Show fewer ↑" : "Earlier years ↓";
   newsMore.setAttribute("aria-expanded", String(open));
 });
 
