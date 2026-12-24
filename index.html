@@ -177,6 +177,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
 .pub .authors { margin: 0; font-size: 14.5px; color: var(--muted); }
 .pub .hl { margin: 6px 0 0; font-size: 14.5px; font-weight: 600; color: #c0271d; }
+.pub .hl a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 :root[data-theme="dark"] .pub .hl { color: #ff8577; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pub .hl { color: #ff8577; } }
 .pub .authors b { color: var(--ink); font-weight: 600; }
@@ -507,11 +508,13 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
 const PUBS = [
   { title: "Plastic–Elastomer Heterostructure for Robust Flexible Brain–Computer Interfaces",
     authors: "Xinyi Lin, Xinhe Zhang, Zheliang Wang, Hang Yang, Jaeyong Lee, Juntao Chen, Antoine Remy, Hao Shen, Yichun He, Hao Zhao, Xuyue Zhang, Lezhi Gu, Ariel J. Lee, Wenbo Wang, Almir Aljović, Joost J. Vlassak, Nanshu Lu, Jia Liu*",
+    pressLabel: "Highlighted by", press: [["Harvard MRSEC Research Highlights", "https://www.mrsec.harvard.edu/research/highlight_246.php"]],
     venue: "bioRxiv 2025", note: "Under review", tags: ["Flexible BCIs"], featured: true, img: "figs/flexisoft.jpg", alt: "Figure from the paper: comparison of flexible, soft and FlexiSoft heterostructure electronics and their implantation in the brain",
     links: { bioRxiv: "https://doi.org/10.1101/2025.04.29.651325" },
     tldr: "FlexiSoft, a plastic–elastomer heterostructure, overcomes the robustness–flexibility trade-off of tissue-level flexible BCIs (about 10× improvement). It allows safe retrieval after more than a year, centimetre-deep implantation and customized curved implantation paths." },
   { title: "Human–AI Co-Embodied Intelligence for MEMS Scientific Experimentation and Manufacturing",
     authors: "Xinyi Lin†, Yuyang Zhang†, Yuanhang Gan, Camilla Meneghetti, Lijun Li, Ze Yuan, Shuang Wang, Chaohao Wang, Rui Zhang, Ian Van Hulle, Na Li*, Jia Liu*",
+    press: [["36Kr", "https://eu.36kr.com/en/p/3558481213586562"], ["The Paper (澎湃新闻)", "https://m.thepaper.cn/newsDetail_forward_31996172"], ["Sina Finance", "https://finance.sina.cn/stock/jdts/2025-11-18/detail-infxviex4581590.d.html"]],
     venue: "arXiv 2025", note: "Under review", tags: ["Agentic AI"], featured: true, img: "figs/apex.jpg", alt: "Figure from the paper: a researcher with mixed-reality goggles guided by AI agents through cleanroom fabrication steps",
     links: { arXiv: "https://arxiv.org/abs/2511.02071" },
     tldr: "APEX links agentic AI, mixed-reality wearables and a human researcher in the cleanroom. It turns months of expert MEMS fabrication training into real-time AI-guided mentoring, and enables rapid fabrication of ultra-soft neural probes from materials that were previously incompatible with microfabrication." },
@@ -604,6 +607,7 @@ function renderPubs(filter) {
       <h3>${esc(p.title)}</h3>
       <p class="authors">${authors}</p>
       ${p.highlight ? `<p class="hl">${esc(p.highlight)}</p>` : ""}
+      ${p.press ? `<p class="hl press">${esc(p.pressLabel || "Featured in")} ${p.press.map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" · ")}</p>` : ""}
       ${links ? `<div class="foot">${links}</div>` : ""}
       ${p.tldr ? `<details><summary>More</summary><p>${esc(p.tldr)}</p></details>` : ""}
       ${p.img ? "</div>" : ""}
