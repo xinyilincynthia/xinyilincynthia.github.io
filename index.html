@@ -234,6 +234,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 @media (max-width: 560px) { .mentees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mentees li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; font-size: 14px; line-height: 1.35; }
 .mentees img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); margin-bottom: 8px; }
+.mentees .ini { width: 84px; height: 84px; border-radius: 50%; border: 1px solid var(--rule); margin-bottom: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 24px; font-weight: 600; letter-spacing: .04em; }
 .mentees span { color: var(--muted); font-size: 12.5px; }
 .mentees .now { color: var(--accent); }
 
@@ -518,7 +519,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
         <dt>Fall 2024</dt><dd>Teaching Fellow, Neuroengineering<span>Harvard University · Prof. Jia Liu</span></dd>
       </dl>
       <h3 class="subhead" id="mentoring">Mentoring</h3>
-      <p class="mentor-note">Since 2023 I have mentored seven undergraduate and master’s researchers. All of them are co-authors on our papers.</p>
+      <p class="mentor-note">Since 2023 I have mentored eight undergraduate and master’s researchers. All of them are co-authors on our papers.</p>
       <ul class="mentees">
         <li><img src="mentees/antoine-remy.jpg" alt="Portrait of Antoine Remy" width="240" height="240" loading="lazy"><b>Antoine Remy</b><span>M.S. thesis, EPFL</span><span class="now">→ Ph.D. student, MIT &amp; Harvard</span></li>
         <li><img src="mentees/xuyue-zhang.jpg" alt="Portrait of Xuyue Zhang" width="240" height="240" loading="lazy"><b>Xuyue Zhang</b><span>Undergraduate, Tsinghua</span><span class="now">→ Ph.D. student, Rice</span></li>
@@ -527,6 +528,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
         <li><img src="mentees/camilla-meneghetti.jpg" alt="Portrait of Camilla Meneghetti" width="240" height="240" loading="lazy"><b>Camilla Meneghetti</b><span>M.S. thesis, TUM</span><span class="now">→ Applying to Ph.D. programs</span></li>
         <li><img src="mentees/ian-van-hulle.jpg" alt="Portrait of Ian Van Hulle" width="240" height="240" loading="lazy"><b>Ian Van Hulle</b><span>Undergraduate, McGill</span><span class="now">→ Applying to Ph.D. programs</span></li>
         <li><img src="mentees/alex-papazov.jpg" alt="Portrait of Alex Papazov" width="240" height="240" loading="lazy"><b>Alex Papazov</b><span>Undergraduate, Harvard College</span></li>
+        <li><div class="ini" aria-hidden="true">HZ</div><b>Hao Zhao</b><span>M.B.A. student, Harvard Business School</span></li>
       </ul>
     </section>
 
