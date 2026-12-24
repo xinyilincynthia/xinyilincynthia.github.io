@@ -172,6 +172,9 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .thumb img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
 .pub h3 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; text-wrap: balance; }
 .pub .authors { margin: 0; font-size: 14.5px; color: var(--muted); }
+.pub .hl { margin: 6px 0 0; font-size: 14.5px; font-weight: 600; color: #c0271d; }
+:root[data-theme="dark"] .pub .hl { color: #ff8577; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pub .hl { color: #ff8577; } }
 .pub .authors b { color: var(--ink); font-weight: 600; }
 .pub .foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
 .chip { font-size: 12.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--rule); color: var(--ink); background: var(--bg); }
@@ -505,8 +508,8 @@ const PUBS = [
     links: { DOI: "https://doi.org/10.1016/j.apmt.2021.101237" } },
   { title: "Hydrogel-Based Janus Micromotors Capped with Functional Nanoparticles for Environmental Applications",
     authors: "X. Lin, H. Zhu, Z. Zhao, C. You, Y. Kong, Y. Zhao, J. Liu, H. Chen, X. Shi, D. Makarov*, Y. Mei*",
-    venue: "Adv. Mater. Technol. 2020", note: "Frontispiece · Best of 2020", tags: ["Microrobots"], img: "figs/janus.jpg", fit: "contain", alt: "Figure 1 of the paper: microfluidic fabrication of hydrogel microspheres of different sizes",
-    links: { DOI: "https://doi.org/10.1002/admt.202000279" } },
+    venue: "Adv. Mater. Technol. 2020", highlight: "Frontispiece · Best of Advanced Materials Technologies 2020 (top 20 of 400)", tags: ["Microrobots"], img: "figs/janus-frontispiece.jpg", fit: "contain", alt: "Frontispiece of Advanced Materials Technologies, issue 8/2020: Janus micromotors swimming and cleaning pollutants from water",
+    links: { DOI: "https://doi.org/10.1002/admt.202000279", Frontispiece: "https://doi.org/10.1002/admt.202070049" } },
   { title: "Versatile Rolling Origami to Fabricate Functional and Smart Materials",
     authors: "B. Xu†, X. Lin†, Y. Mei*",
     venue: "Cell Reports Physical Science 2020", tags: ["Microrobots", "Review"], img: "figs/origami.jpg", fit: "contain", alt: "Graphical abstract: rolled-up nanomembranes of 2D materials, semiconductors, metals and oxides",
@@ -550,6 +553,7 @@ function renderPubs(filter) {
       <div class="pills"><span class="pill">${esc(p.venue)}</span>${p.note ? `<span class="pill note">${esc(p.note)}</span>` : ""}</div>
       <h3>${esc(p.title)}</h3>
       <p class="authors">${authors}</p>
+      ${p.highlight ? `<p class="hl">${esc(p.highlight)}</p>` : ""}
       ${links ? `<div class="foot">${links}</div>` : ""}
       ${p.tldr ? `<details><summary>More</summary><p>${esc(p.tldr)}</p></details>` : ""}
       ${p.img ? "</div>" : ""}
