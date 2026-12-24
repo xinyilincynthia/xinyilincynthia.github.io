@@ -546,20 +546,12 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <p class="mono legend">Visitors</p>
       <div class="vmap">
         <script>
-        // Visitor map (MapMyVisitors). The site owner's own browsers are not counted:
-        // open the site once with ?owner=1 on each of your devices (and ?owner=0 to undo).
-        (function () {
-          var q = new URLSearchParams(location.search), own = false;
-          try {
-            if (q.has("owner")) q.get("owner") === "0" ? localStorage.removeItem("xl-owner") : localStorage.setItem("xl-owner", "1");
-            own = !!localStorage.getItem("xl-owner");
-          } catch (e) {}
-          if (own || /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") {
-            document.write('<p class="vmap-note">' + (own ? 'Your visits from this device are not counted. <a href="https://mapmyvisitors.com/web/1ca83" target="_blank" rel="noopener">Open the visitor map ↗</a>' : "Visitor map loads on the live site only.") + '</p>');
-          } else {
-            document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=yuJZGE5_r6-auONWJ648H592HBrkF28G2QgVwSgg9Os&w=a&t=tt&co=0b6b62&cl=dcebe8&cmo=f2b84b&cmn=ff8577&ct=ffffff"><\/script>');
-          }
-        })();
+        // Visitor map (MapMyVisitors). It is skipped on local previews so that testing does not add visits.
+        if (/^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") {
+          document.write('<p class="vmap-note">Visitor map loads on the live site only.</p>');
+        } else {
+          document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=yuJZGE5_r6-auONWJ648H592HBrkF28G2QgVwSgg9Os&w=a&t=tt&co=0b6b62&cl=dcebe8&cmo=f2b84b&cmn=ff8577&ct=ffffff"><\/script>');
+        }
         </script>
       </div>
     </section>
