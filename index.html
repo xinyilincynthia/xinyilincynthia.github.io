@@ -124,7 +124,7 @@ h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-h
 .loop .ld { font-family: var(--font-body); font-size: 13px; fill: var(--muted); }
 .loop .lk { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; fill: var(--accent); }
 .loop .lc { font-family: var(--font-display); font-weight: 600; font-size: 16px; fill: var(--accent); }
-.figure figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 66ch; }
+.figure figcaption { font-size: 14.5px; color: var(--muted); margin-top: 14px; max-width: none; line-height: 1.55; }
 .figure figcaption b { color: var(--ink); font-weight: 600; }
 
 /* sections */
@@ -299,39 +299,33 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
   <main>
     <div class="bio" id="about">
       <p>I am a PhD candidate in Materials Science and Engineering at Harvard University, where I work with Prof. Jia Liu, Prof. Na Li and Prof. David Mooney. I also collaborate with Prof. Nanshu Lu and Prof. Jessica Whited. I received my M.S. in Material Physics and Chemistry (2022) and my B.S. in Material Physics (2019) from Fudan University, where I worked with Prof. Yongfeng Mei, Prof. Jizhai Cui and Dr. Denys Makarov.</p>
-      <p>My research runs as a closed loop. <b>AI agents design the device</b>, AI and researchers <b>fabricate it in real time</b>, and the resulting devices <b>interface with the body</b>. <b>Flexible brain–computer interfaces</b>, together with AI, form the bridge between the brain and the physical world: they record neural signals and stimulate neurons. <b>Shape-morphing microrobots</b> are therapeutic tools inside the body, for targeted drug delivery and clearing blocked vessels. The step I am working toward closes the loop: <b>AI that decodes neural signals and acts on them</b>, in the physical world and inside the body.</p>
+      <p>I aim to move brain–machine interaction from passive recording toward <b>a closed loop in which the brain and the outside world act on each other</b>. The brain is soft, dynamic and hard to reach, so I develop three technologies that progressively extend how we interface with it: <b>flexible brain–computer interfaces</b> that read and write neural activity, <b>shape-morphing microrobots</b> that act inside the body, and <b>physical AI</b> that designs and builds these devices and turns neural signals into action in the real world.</p>
       <p>Recently, I received the Graduate Student Award at the 2026 MRS Fall Meeting.</p>
 
       <figure class="figure">
         <div class="stages">
           <div class="stage s1">
             <canvas id="c-design" role="img" aria-label="Animation: candidate horseshoe serpentine interconnects are stretched one after another; each new design stretches further, and the last one reaches the target."></canvas>
-            <div class="cap"><span class="lk">01</span><h3>Design</h3><p>AI agents turn a requirement into a device design.</p></div>
+            <div class="cap"><span class="lk">01</span><h3>Design</h3><p>devices from a requirement</p></div>
           </div>
           <div class="arr a12" aria-hidden="true"></div>
           <div class="stage s2">
             <canvas id="c-fab" role="img" aria-label="Animation: a wafer steps through spin-coating, exposure, development, deposition and lift-off, die by die, until nine neural probes are ready."></canvas>
-            <div class="cap"><span class="lk">02</span><h3>Fabricate</h3><p>Physical AI guides the build in real time.</p></div>
+            <div class="cap"><span class="lk">02</span><h3>Fabricate</h3><p>with real-time physical AI</p></div>
           </div>
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
-            <canvas id="c-record" role="img" aria-label="Animation: a flexible probe curves through neurons, and two channels draw spike traces as the neurons next to the electrodes fire; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
-            <div class="cap"><span class="lk">03</span><h3>Interface</h3><ul>
-              <li><b>Flexible BCIs</b> read and write neural activity</li>
-              <li><b>Graphene microrobots</b> fold and navigate inside the body</li>
-            </ul></div>
+            <canvas id="c-record" role="img" aria-label="Animation: a flexible neural probe with a single column of electrodes curves through neurons, and two channels draw spike traces as the neurons next to the electrodes fire; then a four-panel graphene origami microrobot folds along its creases to pass a narrowed section of a blood vessel and unfolds again."></canvas>
+            <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>with the brain and the body</p></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
             <canvas id="c-decode" role="img" aria-label="Animation: neural signals flow into an AI decoder; the output panel cycles through thought control of a cursor, a learning curve that rises faster with AI, a burst of activity that is detected and quieted, and a microrobot steered along a vessel to a target."></canvas>
-            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><ul>
-              <li><b>AI</b> decodes neural signals into intent</li>
-              <li><b>Flexible BCIs</b> drive machines and stimulate the brain</li>
-              <li><b>Microrobots</b> deliver drugs and clear vessels</li>
-            </ul></div>
+            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>in the physical world</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
         </div>
+        <figcaption><b>Flexible BCIs</b> read and write neural activity. <b>Shape-morphing microrobots</b> deliver drugs and clear vessels inside the body. <b>Physical AI</b> designs and builds both, decodes neural signals and acts on them, so the brain and the physical world can interact in a closed loop.</figcaption>
       </figure>
     </div>
   </main>
@@ -821,8 +815,8 @@ function drawFab(cv, now) {
 }
 
 // 03 · devices interface with the body: a flexible BCI records neural signals, a microrobot moves through narrow channels
-const CELLS = [[.1, .2, 7], [.22, .52, 9], [.33, .16, 6], [.4, .46, 8], [.52, .22, 9], [.6, .56, 7], [.7, .2, 8], [.8, .5, 9], [.9, .24, 6], [.14, .6, 6], [.47, .64, 6], [.92, .6, 7], [.28, .34, 5], [.66, .38, 5]];
-const TRACK = [[1, 2100, 0], [5, 2900, 700]];   // [cell index, firing period, offset]
+const CELLS = [[.1, .2, 7], [.22, .52, 9], [.33, .16, 6], [.4, .64, 8], [.52, .22, 9], [.6, .56, 7], [.7, .2, 8], [.8, .5, 9], [.9, .24, 6], [.14, .6, 6], [.47, .64, 6], [.92, .6, 7], [.28, .34, 5], [.66, .38, 5]];
+const TRACK = [[3, 2100, 0], [5, 2900, 700]];   // [cell index, firing period, offset]
 const REC_BCI = 7000, REC_BOT = 4500;   // the flexible BCI scene plays first and longer, then the microrobot scene
 function drawRecord(cv, now) {
   const [c, W, H] = fit(cv), top = H * .68, t = now % (REC_BCI + REC_BOT), bot = t >= REC_BCI;
@@ -886,12 +880,27 @@ function drawProbe(c, W, H, top, now) {
     c.beginPath(); c.arc(x * W, y * top, r, 0, 7); c.fillStyle = tr ? C["accent-soft"] : C.bg; c.fill();
     c.strokeStyle = tr ? C.accent : C.rule; c.lineWidth = 1; c.stroke();
   });
-  c.beginPath(); for (let t = 0; t <= 1.001; t += .02) { const [x, y] = curve(t); t ? c.lineTo(x, y) : c.moveTo(x, y); }
-  c.strokeStyle = C.ink; c.lineWidth = 6; c.stroke(); c.strokeStyle = C.surface; c.lineWidth = 3.8; c.stroke(); c.strokeStyle = C.ink; c.lineWidth = .7; c.stroke();
-  TRACK.forEach(([ci, period, off], i) => {
-    const [x, y, r] = CELLS[ci], dt = (now + off) % period, [px, py] = curve(i ? .6 : .22);
+  // one flexible shank with a pointed tip and a single column of electrodes, each wired back along the shank
+  const SITES = [.28, .39, .5, .61, .72, .83, .94], HW = 5.5;
+  const frame = t => { const [x, y] = curve(t), [x2, y2] = curve(t + .01), l = Math.hypot(x2 - x, y2 - y); return [x, y, -(y2 - y) / l, (x2 - x) / l]; };
+  const side = (t, o) => { const [x, y, nx, ny] = frame(t); return [x + nx * o, y + ny * o]; };
+  c.beginPath();
+  for (let t = -.06; t <= .97; t += .02) { const [x, y] = side(t, -HW); c.lineTo(x, y); }
+  c.lineTo(...curve(1.02));
+  for (let t = .97; t >= -.06; t -= .02) { const [x, y] = side(t, HW); c.lineTo(x, y); }
+  c.closePath(); c.fillStyle = C.surface; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.stroke();
+  SITES.forEach((ts, k) => {
+    const o = (k - (SITES.length - 1) / 2) * 1.25;
+    c.beginPath(); for (let t = -.06; t <= ts; t += .02) { const [x, y] = side(t, o); c.lineTo(x, y); } c.lineTo(...curve(ts));
+    c.strokeStyle = C.muted; c.lineWidth = .6; c.stroke();
+  });
+  SITES.forEach((ts, k) => {
+    const hit = TRACK.findIndex((q, i) => (i ? 3 : 1) === k), [x, y] = curve(ts);
+    c.fillStyle = hit >= 0 ? C.accent : C.ink; c.fillRect(x - 3, y - 3, 6, 6);
+  });
+  TRACK.forEach(([ci, period, off]) => {
+    const [x, y, r] = CELLS[ci], dt = (now + off) % period;
     if (dt < 800) { c.beginPath(); c.arc(x * W, y * top, r + dt / 800 * 14, 0, 7); c.globalAlpha = 1 - dt / 800; c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1; }
-    c.fillStyle = C.ink; c.fillRect(px - 4, py - 4, 8, 8); c.fillStyle = C.surface; c.fillRect(px - 1.5, py - 1.5, 3, 3);
   });
   c.fillStyle = C.bg; c.fillRect(0, top, W, H - top); c.strokeStyle = C.rule; c.beginPath(); c.moveTo(0, top + .5); c.lineTo(W, top + .5); c.stroke();
   TRACK.forEach(([, period, off], i) => {
