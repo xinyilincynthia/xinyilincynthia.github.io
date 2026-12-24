@@ -834,7 +834,8 @@ const BLOOD = "179,38,30";
 function drawBot(c, W, H, top, p) {
   const cy = top * .56, wide = top * .3, thin = top * .1, R0 = top * .2;
   const hw = x => { const u = Math.abs(x / W - .5), k = Math.max(0, Math.min(1, (u - .07) / .1)); return thin + (wide - thin) * ease(k); };
-  const half = x => Math.min(R0, hw(x) - 3);
+  // the body folds to fit the narrowest point anywhere along its length, so it is already folded before its nose reaches the narrowing
+  const half = x => { let m = R0; for (let u = x - R0 * 1.7; u <= x + R0 * 1.9; u += 3) m = Math.min(m, hw(u) - 4); return m; };
   // lumen, then the vessel wall as a soft band with a thin outline
   c.beginPath(); for (let x = 0; x <= W; x += 3) c.lineTo(x, cy - hw(x)); for (let x = W; x >= 0; x -= 3) c.lineTo(x, cy + hw(x)); c.closePath();
   c.fillStyle = "rgba(" + BLOOD + ",.07)"; c.fill();
