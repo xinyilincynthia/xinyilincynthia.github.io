@@ -75,6 +75,9 @@ img { max-width: 100%; }
 .side img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 12px; border: 1px solid var(--rule); display: block; }
 h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 4px 0 0; letter-spacing: -.01em; }
 .role { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+#visitors { margin-top: 40px; }
+.vmap { max-width: 360px; border-radius: 10px; overflow: hidden; }
+.vmap-note { margin: 0; font-size: 13.5px; color: var(--muted); }
 .contact { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px; }
 .contact-lead { margin: 0 0 18px; padding-left: 12px; border-left: 3px solid var(--accent); max-width: none; }
 .mail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -536,6 +539,28 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           <dt>Affiliation</dt><dd>Xinyi Lin<span>Ph.D. Candidate, Materials Science and Engineering</span><span>John A. Paulson School of Engineering and Applied Sciences, Harvard University</span><span>Science and Engineering Complex, 150 Western Avenue, Boston, MA 02134</span></dd>
           <dt>Elsewhere</dt><dd><a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/xinyi-lin-760a91259/" target="_blank" rel="noopener">LinkedIn ↗</a></dd>
         </dl>
+      </div>
+    </section>
+
+    <section id="visitors" aria-label="Visitor map">
+      <p class="mono legend">Visitors</p>
+      <div class="vmap">
+        <script>
+        // Visitor map (MapMyVisitors). The site owner's own browsers are not counted:
+        // open the site once with ?owner=1 on each of your devices (and ?owner=0 to undo).
+        (function () {
+          var q = new URLSearchParams(location.search), own = false;
+          try {
+            if (q.has("owner")) q.get("owner") === "0" ? localStorage.removeItem("xl-owner") : localStorage.setItem("xl-owner", "1");
+            own = !!localStorage.getItem("xl-owner");
+          } catch (e) {}
+          if (own || /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") {
+            document.write('<p class="vmap-note">' + (own ? "Visitor map is off on this device (site owner), so your visits are not counted." : "Visitor map loads on the live site only.") + '</p>');
+          } else {
+            document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=yuJZGE5_r6-auONWJ648H592HBrkF28G2QgVwSgg9Os&w=a&t=tt&co=0b6b62&cl=dcebe8&cmo=f2b84b&cmn=ff8577&ct=ffffff"><\/script>');
+          }
+        })();
+        </script>
       </div>
     </section>
 
