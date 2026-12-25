@@ -407,7 +407,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
             <li><span class="mo">&nbsp;<i class="nt nt-poster">Poster</i></span><div><p>Presented a poster at the Nature Conference “Microrobots and Nanorobots for Biotechnology.” 🤖</p></div></li>
           </ul>
         </section>
-        <section class="yr extra" aria-label="2020">
+        <section class="yr extra extra2" aria-label="2020">
           <h3 class="yr-h">2020</h3>
           <ul>
             <li><span class="mo">&nbsp;<i class="nt nt-award">Award</i></span><div><p>Placed in the <b>top 1%</b> of the Shanghai “Challenge Cup” competition! 🏆</p></div></li>
@@ -703,10 +703,10 @@ renderPubs("All");
 // ---- news expand ----
 const newsList = document.getElementById("news-list"), newsMore = document.getElementById("news-more");
 newsMore.addEventListener("click", () => {
-  // three states: recent only → back to 2020 → everything
+  // three states: recent only → back to 2021 → everything
   const step = newsList.classList.contains("open2") ? 0 : newsList.classList.contains("open") ? 2 : 1;
   newsList.classList.toggle("open", step > 0); newsList.classList.toggle("open2", step > 1);
-  newsMore.textContent = ["Earlier years ↓", "Before 2020 ↓", "Show fewer ↑"][step];
+  newsMore.textContent = ["Earlier years ↓", "2020 and earlier ↓", "Show fewer ↑"][step];
   newsMore.setAttribute("aria-expanded", String(step > 0));
 });
 
