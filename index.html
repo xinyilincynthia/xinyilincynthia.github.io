@@ -321,13 +321,13 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
-            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then the view opens on a human brain and zooms into one of its blood vessels, where a four-panel graphene origami microrobot about ten micrometres across is shown with two lenses zooming in on its two types of nanomagnet array, A (340 by 120 nanometres) and B (400 by 90 nanometres), and arrows marking the magnetization of each panel; AI tracking brackets follow the sheet and mark the clot; an out-of-plane magnetic field folds the sheet and it relaxes; it then folds along its creases, with its drug enclosed, to pass a narrowed section of a brain blood vessel, unfolds again, releases drug particles toward a clot and the clot dissolves."></canvas>
+            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, while the soft probe and the neurons move together with the pulsing tissue, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then the view opens on a human brain and zooms into one of its blood vessels, where a four-panel graphene origami microrobot about ten micrometres across is shown with two lenses zooming in on its two types of nanomagnet array, A (340 by 120 nanometres) and B (400 by 90 nanometres), and arrows marking the magnetization of each panel; AI tracking brackets follow the sheet and mark the clot; an out-of-plane magnetic field folds the sheet and it relaxes; it then folds along its creases, with its drug enclosed, to pass a narrowed section of a brain blood vessel, unfolds again, releases drug particles toward a clot and the clot dissolves."></canvas>
             <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>with robust flexible BCIs and microrobots</p></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: neural signals flow into an AI that acts on them, in six scenes. Inner speech is decoded into a voice and typed text. In the other direction, a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
-            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>in the physical world</p></div>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in six scenes. Inner speech is decoded into a voice and typed text. In the other direction, a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
         </div>
@@ -969,6 +969,7 @@ function drawRecord(cv, now) {
   const tt = bot ? t - REC_BCI : t, dur = bot ? REC_BOT : REC_BCI;
   if (bot) drawBot(c, W, H, top, tt / dur); else drawProbe(c, W, H, top, now);
   c.fillStyle = C.muted; c.textAlign = "left"; c.fillText(bot ? (W >= 280 ? "GRAPHENE MICROROBOT" : "MICROROBOT") : "ROBUST FLEXIBLE BCIs", 10, 13);
+  if (!bot && W >= 280 && tt < REC_MONTHS) { c.fillStyle = C.accent; c.fillText("SOFT · MOVES WITH THE BRAIN", 10, 25); }
   const fade = Math.min(1, tt / 350, (dur - tt) / 350);
   if (fade < 1) { c.globalAlpha = 1 - fade; c.fillStyle = C.surface; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 }
@@ -1135,7 +1136,8 @@ function drawProbe(c, W, H, top0, now) {
   const top = H * .56, tt = now % (REC_BCI + REC_BOT), MDUR = REC_MONTHS / 9, month = Math.min(9, 1 + Math.floor(tt / MDUR)), slide = ease(Math.min(1, (tt - (month - 1) * MDUR) / (MDUR * .45)));
   // after the last month the probe is pulled back out along its own path, in one piece
   const R = tt > REC_MONTHS ? 1.08 * ease(Math.min(1, (tt - REC_MONTHS - 250) / (REC_BCI - REC_MONTHS - 900))) : 0, out = tt > REC_MONTHS + 250;
-  const curve = t => [W * (.03 + .8 * t), top * (.46 + .14 * t + .09 * Math.sin(t * Math.PI * 1.7))];
+  const beat = u => 2.4 * Math.sin(now / 620 + u * 5) + 1.1 * Math.sin(now / 240 + u * 9);   // the tissue pulses and the soft probe moves with it
+  const curve = t => [W * (.03 + .8 * t), top * (.46 + .14 * t + .09 * Math.sin(t * Math.PI * 1.7)) + beat(.03 + .8 * t)];
   const frame = t => { const [x, y] = curve(t), [x2, y2] = curve(t + .01), l = Math.hypot(x2 - x, y2 - y); return [x, y, -(y2 - y) / l, (x2 - x) / l]; };
   const side = (t, o) => { const [x, y, nx, ny] = frame(t - R); return [x + nx * o, y + ny * o]; };
   const T0 = .64, T1 = .93, HEAD = 9, NECK = 2.6, sites = [];
@@ -1145,10 +1147,10 @@ function drawProbe(c, W, H, top0, now) {
     const [x, y, nx, ny] = frame(T0 + u * (T1 - T0)), pos = [x + nx * sd * d, y + ny * sd * d], dt = (now + off) % period;
     return { pos, col: col || C.accent, w, reb, fire: !out && dt < 650 ? 1 - dt / 650 : 0, amp: sites0.map(([ex, ey]) => 1 / (1 + ((Math.hypot(ex - pos[0], ey - pos[1]) - 14) / 13) ** 2)) };
   });
-  const [fx, fy] = curve((T0 + T1) / 2);
+  const [fx, fyb] = curve((T0 + T1) / 2), fx0 = fx, fy0 = fyb - beat(.03 + .8 * (T0 + T1) / 2);
   CELLS.forEach(([x, y, r]) => {   // untracked neurons in the background
-    const px = x * W, py = y * top / .64;
-    if (py > top - r - 2 || py < 20 || Math.hypot(px - fx, py - fy) < 46) return;
+    const px = x * W, ps = y * top / .64, py = ps + beat(x);
+    if (ps > top - r - 5 || ps < 30 || Math.hypot(px - fx0, ps - fy0) < 46) return;
     c.beginPath(); c.arc(px, py, r, 0, 7); c.fillStyle = C.bg; c.fill(); c.strokeStyle = C.rule; c.lineWidth = 1; c.stroke();
   });
   const hwAt = t => t < T0 - .05 ? NECK : t < T0 ? NECK + (HEAD - NECK) * ease((t - (T0 - .05)) / .05) : HEAD;
@@ -1194,7 +1196,7 @@ function drawProbe(c, W, H, top0, now) {
 // (1) a thought is decoded and a robot or a screen carries it out; (2) a disease signal is analysed and answered
 //     by stimulation, by alerting the doctor, or by sending a microrobot.
 const DECODE = [
-  ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT", "NEURAL SIGNALS"],
+  ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT"],
   ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION"],
   ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIMULATE"],
   ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "ALERT THE DOCTOR"],
@@ -1205,20 +1207,24 @@ const SICK = "#b3261e", PLAQUE = "#b0762a";
 function drawDecode(cv, now) {
   const [c, W, H] = fit(cv), cy = H * .46, MODE = 4300, mode = Math.floor(now / MODE) % DECODE.length, m = (now % MODE) / MODE, wide = W >= 280;
   const ill = mode >= 2 && mode <= 4, D = DECODE[mode], clamp = x => Math.max(0, Math.min(1, x));
-  // what the brain is saying
+  // what the brain is saying, and how long the same neurons have been followed
   c.fillStyle = ill ? SICK : C.ink; c.textAlign = "left"; c.fillText(wide ? D[0] : D[1], W * .05, 14);
-  if (mode === 2 || mode === 3) {   // seizure: the recorded traces break into a growing burst
-    for (const [dy, off] of [[-.12, 0], [.12, 1.7]]) {
-      c.beginPath();
-      for (let x = W * .05; x <= W * .33; x += 1.2) { const u = (x - W * .05) / (W * .28), t = now / 1000 * 6 + u * 9 + off, g = .25 + .75 * u; const y = cy + H * dy + Math.sin(t * 5.2) * H * .05 * g + Math.sin(t * 13) * H * .03 * g; x === W * .05 ? c.moveTo(x, y) : c.lineTo(x, y); }
-      c.strokeStyle = SICK; c.lineWidth = 1; c.stroke();
-    }
-  } else if (mode === 1) {   // the brain side of write-in: an electrode grid lights up in the shape the camera sees
+  if (mode !== 1) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("MONTH " + (1 + Math.floor(now / MODE) % 12), W * .97, 14); }
+  if (mode === 1) {   // the brain side of write-in: an electrode grid lights up in the shape the camera sees
     const A = ["..#..", ".#.#.", ".###.", "#...#", "#...#"], g = Math.min(W * .05, H * .09), gx = W * .19 - g * 2, gy = cy - g * 2, lit = clamp((m - .25) / .4) * 25;
     A.forEach((row, j) => [...row].forEach((ch, i) => { const on = ch === "#" && j * 5 + i < lit; c.beginPath(); c.arc(gx + i * g, gy + j * g, on ? 3 : 1.6, 0, 7); c.fillStyle = on ? C.accent : C.rule; c.fill(); }));
   } else {
-    trace(c, W * .05, W * .33, cy - H * .12, H * .09, now, mode === 4 ? 5200 : 2100, 0, mode === 4 ? PLAQUE : C.accent);
-    trace(c, W * .05, W * .33, cy + H * .12, H * .09, now, mode === 4 ? 6100 : 2900, 700, C.ink);
+    // single-neuron spikes from the flexible probe: six neurons followed over months; the AI keeps only the few it needs
+    const x0 = W * .05, x1 = W * .33, rows = 6, rh = H * .075, y0 = cy - rh * (rows - 1) / 2, KEEP = [0, 2, 5], COL = [C.accent, "#b0762a", "#6b5bb5"];
+    for (let r = 0; r < rows; r++) {
+      const ki = KEEP.indexOf(r), kept = ki >= 0 && m * 9 > ki + .6, y = y0 + r * rh;
+      const n = kept && (mode === 2 || mode === 3) ? 22 : kept && mode === 4 ? 3 : 5 + (r * 3) % 4;
+      c.strokeStyle = kept ? (mode === 2 || mode === 3 ? SICK : COL[ki]) : C.muted; c.globalAlpha = kept ? 1 : .4; c.lineWidth = kept ? 1.5 : 1;
+      c.beginPath();
+      for (let j = 0; j < n; j++) { const u = (((j * (.137 + r * .031) + r * .41 - now / 5200) % 1) + 1) % 1, x = x0 + u * (x1 - x0); c.moveTo(x, y - rh * .34); c.lineTo(x, y + rh * .34); }
+      c.stroke(); c.globalAlpha = 1;
+      if (kept) { c.beginPath(); c.arc(x1 + 5, y, 2, 0, 7); c.fillStyle = c.strokeStyle; c.fill(); }
+    }
   }
   // AI node
   const nx = W * .5, pulse = (now % 1600) / 1600;
@@ -1304,7 +1310,7 @@ function drawDecode(cv, now) {
   c.restore();
   if (done) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("✓", bx + bw - 5, by + 12); }
   c.fillStyle = C.muted; c.textAlign = "center";
-  if (wide) { c.fillText(D[4] || "NEURAL SIGNALS", W * .19, H * .91); c.fillText(D[2], nx, H * .91); } else c.fillText(mode === 1 ? "STIM" : "SIGNALS", W * .16, H * .91);
+  if (wide) { c.fillText(D[4] || "3 OF 6 NEURONS", W * .19, H * .91); c.fillText(D[2], nx, H * .91); } else c.fillText(mode === 1 ? "STIM" : "3 NEURONS", W * .16, H * .91);
   c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(D[3], W * .97, H * .91);
 }
 
