@@ -326,7 +326,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in six scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is quieted by stimulation through the probe while a microrobot travels along a vessel and delivers the drug found in screening. A remembered day by the sea is rebuilt as a volume in the room and plays through time. Data from every device in use go back to the AI, which draws the next MEMS devices: a neural probe, an origami microrobot and a stretchable sensor."></canvas>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in seven scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is quieted by stimulation through the probe while a microrobot travels along a vessel and delivers the drug found in screening. A remembered day by the sea is rebuilt as a volume in the room and plays through time. For aging, the AI tries interventions on the same aged neurons until their activity looks young again. Data from every device in use go back to the AI, which draws the next MEMS devices: a neural probe, an origami microrobot and a stretchable sensor."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>physical AI for devices, from neural probes to microrobots</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -1115,8 +1115,8 @@ function drawBot(c, W, H, top, p) {
       c.strokeStyle = col; c.lineWidth = 1; c.strokeRect(px - 4, py - 4, 8, 8);
       c.setLineDash([2, 2]); c.beginPath(); c.moveTo(px + 4, py - 4); c.lineTo(lx, ly - lr); c.moveTo(px + 4, py + 4); c.lineTo(lx, ly + lr); c.stroke(); c.setLineDash([]);
       c.save(); c.beginPath(); c.arc(lx, ly, lr, 0, 7); c.fillStyle = "#4a4f55"; c.fill(); c.clip();
-      c.fillStyle = "#efe6b8";   // elongated nanomagnets in a staggered lattice, as in the electron micrographs
-      for (let j = -7; j <= 7; j++) for (let i = -4; i <= 4; i++) c.fillRect(lx + (i + (j % 2 ? .5 : 0)) * pa - bl / 2, ly + j * pc - bt / 2, bl, bt);
+      c.fillStyle = "#efe6b8";   // stadium-shaped nanomagnets in a staggered lattice, as in the electron micrographs
+      c.beginPath(); for (let j = -7; j <= 7; j++) for (let i = -4; i <= 4; i++) c.roundRect(lx + (i + (j % 2 ? .5 : 0)) * pa - bl / 2, ly + j * pc - bt / 2, bl, bt, bt / 2); c.fill();   // each nanomagnet is a stadium: straight sides, semicircular ends
       c.restore(); c.beginPath(); c.arc(lx, ly, lr, 0, 7); c.strokeStyle = col; c.lineWidth = 2; c.stroke();
       c.beginPath(); c.arc(lx - lr * .72, ly - lr * .72, 6.5, 0, 7); c.fillStyle = col; c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(name, lx - lr * .72, ly - lr * .72 + 3.4);
     });
@@ -1232,6 +1232,7 @@ const DECODE = [   // [wide header, narrow header, what the AI does, what happen
   ["ALZHEIMER’S · DRUG SCREENING", "ALZHEIMER’S", "AI ANALYZES", "FINDS THE DRUG", "SAME NEURONS", "drug", "ad"],
   ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIM + MICROROBOT", "", "stim"],
   ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
+  ["AGING: CAN THE BRAIN GROW YOUNGER?", "AGING", "AI EXPERIMENTS", "YOUNGER ACTIVITY", "SAME NEURONS", "young"],
   ["DATA: EVERY DEVICE IN USE", "DEVICE DATA", "AI REDESIGNS", "NEXT DEVICES → 01", "", "redesign"],
 ];
 const SICK = "#b3261e", PLAQUE = "#b0762a";
@@ -1252,7 +1253,7 @@ function drawDecode(cv, now) {
     const x0 = W * .05, x1 = W * .33, rows = 6, rh = H * .075, y0 = cy - rh * (rows - 1) / 2, KEEP = [0, 2, 5], COL = [C.accent, "#b0762a", "#6b5bb5"];
     for (let r = 0; r < rows; r++) {
       const ki = KEEP.indexOf(r), kept = ki >= 0 && m * 9 > ki + .6, y = y0 + r * rh;
-      const n = kept && (SZ || (DR && !AD && m < .78)) ? 22 : kept && (K === "alz" || (DR && AD && m < .78)) ? 3 : 5 + (r * 3) % 4;
+      const n = kept && K === "young" ? (m < .62 ? 3 : 10) : kept && (SZ || (DR && !AD && m < .78)) ? 22 : kept && (K === "alz" || (DR && AD && m < .78)) ? 3 : 5 + (r * 3) % 4;
       c.strokeStyle = kept ? (DR && AD && m < .78 ? PLAQUE : SZ || (DR && m < .78) ? SICK : COL[ki]) : C.muted; c.globalAlpha = kept ? 1 : .4; c.lineWidth = kept ? 1.5 : 1;
       c.beginPath();
       for (let j = 0; j < n; j++) { const u = (((j * (.137 + r * .031) + r * .41 - now / 5200) % 1) + 1) % 1, x = x0 + u * (x1 - x0); c.moveTo(x, y - rh * .34); c.lineTo(x, y + rh * .34); }
@@ -1326,6 +1327,17 @@ function drawDecode(cv, now) {
     c.moveTo(fx + u * 1.5, fy + fh * .85); c.lineTo(fx + u * 3, fy + fh * .15); c.lineTo(fx + u * 4.5, fy + fh * .85); c.moveTo(fx + u * 2.1, fy + fh * .58); c.lineTo(fx + u * 3.9, fy + fh * .58); c.stroke();
     const sl = fy + fh * ((now / 1400) % 1); c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(fx, sl); c.lineTo(fx + fw, sl); c.stroke();
     done = m > .75;
+  } else if (K === "young") {  // rejuvenation: the AI tries interventions on aged neurons and keeps the one that restores young-like activity
+    const x0 = X(.08), x1 = X(.92), tr = (yy, f, a, e) => { c.beginPath(); for (let u = 0; u <= e; u += .005) { const y = yy + Math.sin(u * f) * a * (.6 + .4 * Math.sin(u * f * .23 + 1)); u ? c.lineTo(x0 + u * (x1 - x0), y) : c.moveTo(x0, y); } c.stroke(); };
+    c.font = "8px 'IBM Plex Mono', monospace"; c.textAlign = "left";
+    c.fillStyle = C.muted; c.fillText("AGED", x0, Y(.11)); c.strokeStyle = C.muted; c.lineWidth = 1; tr(Y(.24), 26, bh * .035, clamp(m / .25));
+    const pick = 2, cur = Math.min(3, Math.floor(clamp((m - .2) / .4) * 4)), cxd = X(.2), cyd = Y(.48), rd = Math.min(bw, bh) * .1;
+    // a clock running backwards while the AI goes through the candidates
+    c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.arc(cxd, cyd, rd, 0, 7); c.stroke();
+    const ha = -Math.PI / 2 - clamp((m - .2) / .6) * Math.PI * 1.5; c.beginPath(); c.moveTo(cxd, cyd); c.lineTo(cxd + Math.cos(ha) * rd * .75, cyd + Math.sin(ha) * rd * .75); c.stroke();
+    if (m > .2) for (let i = 0; i < 4; i++) { const px = X(.46 + i * .14), hit = m > .6 && i === pick; c.beginPath(); c.arc(px, cyd, hit ? 4 : 3, 0, 7); c.fillStyle = hit ? C.accent : i <= cur ? C.muted : C.rule; c.fill(); if (i === cur && m < .6) { c.strokeStyle = C.accent; c.beginPath(); c.arc(px, cyd, 6, 0, 7); c.stroke(); } }
+    if (m > .62) { c.fillStyle = C.accent; c.fillText("YOUNGER", x0, Y(.72)); c.strokeStyle = C.accent; c.lineWidth = 1.4; tr(Y(.86), 70, bh * .07, clamp((m - .62) / .25)); }
+    c.font = MONO; done = m > .87;
   } else if (K === "memory") { // 4D replay: the remembered scene is rebuilt as a volume in the room and plays through time
     const ox = X(.56), oy = Y(.52), sa = bw * .3, sb = bh * .13, sh = bh * .42, P = (x, y, z) => [ox + (x - z) * sa, oy + (x + z) * sb - y * sh];
     const line = (...pts) => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); };
