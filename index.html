@@ -151,6 +151,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .news-photo { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
 .news .yr.extra { display: none; }
 .news.open .yr.extra { display: block; }
+.news.open:not(.open2) .yr.extra2 { display: none; }
 .more { margin-top: 20px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
 .rows[hidden] { display: none; }
 .more:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -414,13 +415,13 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
             <li><span class="mo">&nbsp;<i class="nt nt-award">Award</i></span><div><p>Received the <b>Dr. Luk Chung Lam Award</b>, the <b>First Prize Fellowship for Outstanding Students</b> and the Excellent Student Award at Fudan! 🏅</p></div></li>
           </ul>
         </section>
-        <section class="yr extra" aria-label="2019">
+        <section class="yr extra extra2" aria-label="2019">
           <h3 class="yr-h">2019</h3>
           <ul>
             <li><span class="mo">&nbsp;<i class="nt nt-talk">Talk</i></span><div><p>Gave an oral talk on functional hydrogel-based Janus micromotors at the Young Talents Summit, Chinese Academy of Sciences. 🎤</p></div></li>
           </ul>
         </section>
-        <section class="yr extra" aria-label="2017">
+        <section class="yr extra extra2" aria-label="2017">
           <h3 class="yr-h">2017</h3>
           <ul>
             <li><span class="mo">&nbsp;<i class="nt nt-award">Award</i></span><div><p>Received the <b>First Prize Fellowship for Outstanding Students</b>, the <b>Overseas Exchange Fellowship</b> (funded by Santander Funds, top 5%) and the <b>Xinpu Gengdu Fellowship</b> (for students devoted to reading, 20 of 300) at Fudan! 🏅</p></div></li>
@@ -702,9 +703,11 @@ renderPubs("All");
 // ---- news expand ----
 const newsList = document.getElementById("news-list"), newsMore = document.getElementById("news-more");
 newsMore.addEventListener("click", () => {
-  const open = newsList.classList.toggle("open");
-  newsMore.textContent = open ? "Show fewer ↑" : "Earlier years ↓";
-  newsMore.setAttribute("aria-expanded", String(open));
+  // three states: recent only → back to 2020 → everything
+  const step = newsList.classList.contains("open2") ? 0 : newsList.classList.contains("open") ? 2 : 1;
+  newsList.classList.toggle("open", step > 0); newsList.classList.toggle("open2", step > 1);
+  newsMore.textContent = ["Earlier years ↓", "Before 2020 ↓", "Show fewer ↑"][step];
+  newsMore.setAttribute("aria-expanded", String(step > 0));
 });
 
 // ---- theme toggle (remembers the choice in this browser) ----
