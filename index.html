@@ -326,7 +326,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in eight scenes. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a volume standing in the room next to a person, with moving waves and the sun crossing over as a time bar advances: a 4D replay in the physical world. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in nine scenes. First the AI runs its own experiments on the same neurons: it tries one stimulation pattern after another, reads the response of each, and marks the best one while a curve of the best response so far climbs. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a volume standing in the room next to a person, with moving waves and the sun crossing over as a time bar advances: a 4D replay in the physical world. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -1196,6 +1196,7 @@ function drawProbe(c, W, H, top0, now) {
 // (1) a thought is decoded and a robot or a screen carries it out; (2) a disease signal is analysed and answered
 //     by stimulation, by alerting the doctor, or by sending a microrobot.
 const DECODE = [   // [wide header, narrow header, what the AI does, what happens, left label, key]
+  ["EXPERIMENT: WHICH STIMULUS WORKS?", "EXPERIMENT", "AI EXPERIMENTS", "FINDS WHAT WORKS", "SAME NEURONS", "lab"],
   ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT", "", "speech"],
   ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
   ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION", "sight"],
@@ -1236,14 +1237,32 @@ function drawDecode(cv, now) {
   c.beginPath(); c.arc(nx, cy, 17 + pulse * 12, 0, 7); c.globalAlpha = 1 - pulse; c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1;
   c.beginPath(); c.arc(nx, cy, 17, 0, 7); c.fillStyle = C.accent; c.fill();
   c.fillStyle = C.surface; c.textAlign = "center"; c.font = "500 11px 'IBM Plex Mono', monospace"; c.fillText("AI", nx, cy + 4); c.font = MONO;
-  c.strokeStyle = C.muted; c.lineWidth = 1; c.setLineDash([3, 4]); c.lineDashOffset = (WR ? 1 : -1) * now / 60;
+  c.strokeStyle = C.muted; c.lineWidth = 1; c.setLineDash([3, 4]); c.lineDashOffset = (WR || (K === "lab" && Math.floor(m * 12) % 2) ? 1 : -1) * now / 60;
   c.beginPath(); c.moveTo(W * .35, cy); c.lineTo(nx - 24, cy); c.moveTo(nx + 24, cy); c.lineTo(W * .66, cy); c.stroke(); c.setLineDash([]);
   // what happens in the world
   const bx = W * .68, by = H * .18, bw = W * .28, bh = H * .56, X = u => bx + bw * u, Y = v => by + bh * v;
   c.strokeStyle = C.rule; c.lineWidth = 1; c.strokeRect(bx, by, bw, bh);
   c.save(); c.beginPath(); c.rect(bx, by, bw, bh); c.clip();
   let done = false;
-  if (K === "speech") {        // inner speech is decoded into a voice and into text
+  if (K === "lab") {           // the AI runs its own closed-loop experiments on the same neurons: stimulate, read the response, try the next pattern
+    const nc = 6, nr = 4, gw = bw * .84 / nc, gh = bh * .5 / nr, gx = X(.08), gy = Y(.1), tried = clamp((m - .05) / .75) * nc * nr;
+    const resp = i => .15 + .85 * Math.abs(Math.sin(i * 12.9898 + 4.1)) ** 2;
+    let best = -1, bv = 0;
+    for (let i = 0; i < nc * nr; i++) {
+      const x = gx + (i % nc) * gw, y = gy + Math.floor(i / nc) * gh, on = i < Math.floor(tried), cur = i === Math.floor(tried) && tried < nc * nr;
+      c.strokeStyle = C.rule; c.lineWidth = 1; c.strokeRect(x + 1, y + 1, gw - 2, gh - 2);
+      if (on) { c.globalAlpha = resp(i); c.fillStyle = C.accent; c.fillRect(x + 1, y + 1, gw - 2, gh - 2); c.globalAlpha = 1; if (resp(i) > bv) { bv = resp(i); best = i; } }
+      if (cur) { c.strokeStyle = C.ink; c.lineWidth = 1.4; c.strokeRect(x + 1, y + 1, gw - 2, gh - 2); }
+    }
+    if (best >= 0) { c.strokeStyle = PLAQUE; c.lineWidth = 2; c.strokeRect(gx + (best % nc) * gw + 1, gy + Math.floor(best / nc) * gh + 1, gw - 2, gh - 2); }
+    // the best response found so far climbs as trials accumulate
+    const x0 = X(.08), x1 = X(.92), y0 = Y(.93), y1 = Y(.76); let run = 0;
+    c.strokeStyle = C.accent; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0);
+    for (let i = 0; i < Math.floor(tried); i++) { run = Math.max(run, resp(i)); c.lineTo(x0 + (i + 1) / (nc * nr) * (x1 - x0), y0 - run * (y0 - y1)); }
+    c.stroke();
+    c.fillStyle = C.muted; c.textAlign = "left"; c.font = "8px 'IBM Plex Mono', monospace"; c.fillText("TRIAL " + String(Math.floor(tried * 137)).padStart(4, "0"), x0, Y(.71)); c.font = MONO;
+    done = m > .82;
+  } else if (K === "speech") { // inner speech is decoded into a voice and into text
     const sx = X(.16), sy = Y(.34);
     c.fillStyle = C.ink; c.beginPath(); c.moveTo(sx - 7, sy - 4); c.lineTo(sx - 2, sy - 4); c.lineTo(sx + 4, sy - 10); c.lineTo(sx + 4, sy + 10); c.lineTo(sx - 2, sy + 4); c.lineTo(sx - 7, sy + 4); c.closePath(); c.fill();
     c.strokeStyle = C.accent; c.lineWidth = 1.5;
