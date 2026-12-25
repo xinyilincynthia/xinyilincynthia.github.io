@@ -326,7 +326,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in eight scenes. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a picture. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in eight scenes. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a volume standing in the room next to a person, with moving waves and the sun crossing over as a time bar advances: a 4D replay in the physical world. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -1197,7 +1197,7 @@ function drawProbe(c, W, H, top0, now) {
 //     by stimulation, by alerting the doctor, or by sending a microrobot.
 const DECODE = [   // [wide header, narrow header, what the AI does, what happens, left label, key]
   ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT", "", "speech"],
-  ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "MEMORY REPLAYED", "", "memory"],
+  ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
   ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION", "sight"],
   ["WRITE-IN: PRACTICE REINFORCED", "WRITE-IN", "AI TIMES IT", "LEARNS FASTER", "STIMULATION", "learn"],
   ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIMULATE", "", "stim"],
@@ -1262,16 +1262,29 @@ function drawDecode(cv, now) {
     c.moveTo(fx + u * 1.5, fy + fh * .85); c.lineTo(fx + u * 3, fy + fh * .15); c.lineTo(fx + u * 4.5, fy + fh * .85); c.moveTo(fx + u * 2.1, fy + fh * .58); c.lineTo(fx + u * 3.9, fy + fh * .58); c.stroke();
     const sl = fy + fh * ((now / 1400) % 1); c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(fx, sl); c.lineTo(fx + fw, sl); c.stroke();
     done = m > .75;
-  } else if (K === "memory") { // a remembered scene is rebuilt, block by block, where other people can see it
-    const fx = X(.08), fy = Y(.1), fw = bw * .84, fh = bh * .72, hz = fy + fh * .58;
-    c.fillStyle = C["accent-soft"]; c.fillRect(fx, fy, fw, hz - fy); c.fillStyle = C.bg; c.fillRect(fx, hz, fw, fy + fh - hz);
-    c.beginPath(); c.arc(fx + fw * .7, fy + fh * .3, fh * .13, 0, 7); c.fillStyle = PLAQUE; c.fill();
-    c.strokeStyle = C.accent; c.lineWidth = 1.2; for (let i = 0; i < 3; i++) { c.beginPath(); for (let u = 0; u <= 1; u += .05) { const y = hz + 6 + i * 7 + Math.sin(u * 14 + i * 2 + now / 500) * 1.6; u ? c.lineTo(fx + u * fw, y) : c.moveTo(fx, y); } c.stroke(); }
-    c.beginPath(); c.moveTo(fx, hz); c.lineTo(fx + fw * .2, hz - fh * .2); c.lineTo(fx + fw * .42, hz); c.closePath(); c.fillStyle = C.muted; c.fill();
-    const nxb = 8, nyb = 6, shown = clamp((m - .08) / .6) * nxb * nyb;
-    c.fillStyle = C.surface; for (let j = 0; j < nyb; j++) for (let i = 0; i < nxb; i++) if ((i * 7 + j * 13) % (nxb * nyb) >= shown) c.fillRect(fx + i * fw / nxb - .5, fy + j * fh / nyb - .5, fw / nxb + 1, fh / nyb + 1);
-    c.strokeStyle = C.ink; c.lineWidth = 1.3; c.strokeRect(fx, fy, fw, fh);
-    done = m > .72;
+  } else if (K === "memory") { // 4D replay: the remembered scene is rebuilt as a volume in the room and plays through time
+    const ox = X(.56), oy = Y(.52), sa = bw * .3, sb = bh * .13, sh = bh * .42, P = (x, y, z) => [ox + (x - z) * sa, oy + (x + z) * sb - y * sh];
+    const line = (...pts) => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); };
+    const build = clamp((m - .05) / .3), tt = clamp((m - .15) / .7);
+    // the volume it plays in
+    c.strokeStyle = C.rule; c.lineWidth = 1;
+    line(P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1), P(0, 0, 0)); line(P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1), P(0, 1, 0));
+    for (const [x, z] of [[0, 0], [1, 0], [1, 1], [0, 1]]) line(P(x, 0, z), P(x, 1, z));
+    // the sea, as rows of moving waves in depth
+    c.strokeStyle = C.accent; c.lineWidth = 1.1; c.globalAlpha = build;
+    for (let k = 0; k < 6; k++) { const z = k / 5; c.beginPath(); for (let x = 0; x <= 1.001; x += .1) { const q = P(x, .12 + .06 * Math.sin(x * 9 + z * 5 - tt * 12), z); x ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); }
+    // the sun crosses the volume as the memory plays
+    const sun = P(.15 + .7 * tt, .55 + .35 * Math.sin(tt * Math.PI), .75);
+    c.beginPath(); c.arc(sun[0], sun[1], 4.5, 0, 7); c.fillStyle = PLAQUE; c.fill();
+    c.strokeStyle = PLAQUE; c.lineWidth = .8; c.setLineDash([1.5, 2.5]); c.beginPath(); for (let u = 0; u <= tt; u += .05) { const q = P(.15 + .7 * u, .55 + .35 * Math.sin(u * Math.PI), .75); u ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); c.setLineDash([]);
+    c.globalAlpha = 1;
+    // a person standing next to it, for scale: this plays in the room, not on a screen
+    const hx = X(.1), hy = Y(.8); c.strokeStyle = C.ink; c.lineWidth = 1.4; c.beginPath(); c.arc(hx, hy - 19, 3, 0, 7); c.stroke();
+    line([hx, hy - 16], [hx, hy - 6]); line([hx - 4, hy], [hx, hy - 6], [hx + 4, hy]); line([hx - 4, hy - 11], [hx + 5, hy - 13]);
+    // time
+    const tx0 = X(.1), tx1 = X(.9), ty = Y(.93); c.strokeStyle = C.rule; c.lineWidth = 1.5; line([tx0, ty], [tx1, ty]);
+    c.strokeStyle = C.accent; line([tx0, ty], [tx0 + (tx1 - tx0) * tt, ty]); c.beginPath(); c.arc(tx0 + (tx1 - tx0) * tt, ty, 2.5, 0, 7); c.fillStyle = C.accent; c.fill();
+    done = m > .86;
   } else if (K === "learn") {  // a skill practised in the world: each attempt is paired with stimulation, and the curve rises faster
     const x0 = X(.14), x1 = X(.92), y0 = Y(.82), y1 = Y(.14), end = clamp(m / .75);
     c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
