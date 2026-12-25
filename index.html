@@ -235,6 +235,8 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .mentees li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; font-size: 14px; line-height: 1.35; }
 .mentees img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); margin-bottom: 8px; }
 .mentees .ini { width: 84px; height: 84px; border-radius: 50%; border: 1px solid var(--rule); margin-bottom: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 24px; font-weight: 600; letter-spacing: .04em; }
+.feature-why { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.6; max-width: 760px; }
+.feature-why b { color: var(--ink); }
 .mentees span { color: var(--muted); font-size: 12.5px; }
 .mentees .now { color: var(--accent); }
 
@@ -320,7 +322,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
-            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then the view opens on a human brain and zooms into one of its blood vessels, where a four-panel graphene origami microrobot about ten micrometres across is shown with two lenses zooming in on its two types of nanomagnet array, A (340 by 120 nanometres) and B (400 by 90 nanometres), and arrows marking the magnetization of each panel; an out-of-plane magnetic field folds the sheet and it relaxes; it then folds along its creases to pass a narrowed section of a blood vessel, unfolds again, releases drug particles toward a clot and the clot dissolves."></canvas>
+            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then the view opens on a human brain and zooms into one of its blood vessels, where a four-panel graphene origami microrobot about ten micrometres across is shown with two lenses zooming in on its two types of nanomagnet array, A (340 by 120 nanometres) and B (400 by 90 nanometres), and arrows marking the magnetization of each panel; an out-of-plane magnetic field folds the sheet and it relaxes; it then folds along its creases, with its drug enclosed, to pass a narrowed section of a brain blood vessel, unfolds again, releases drug particles toward a clot and the clot dissolves."></canvas>
             <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>with the brain and the body</p></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
@@ -457,6 +459,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <div class="feature-head">
         <div><span class="vtag">M.S. thesis · Fudan University</span><h3>Shape-morphing graphene microrobots</h3></div>
       </div>
+      <p class="feature-why"><b>Why origami, for the brain?</b> Brain vessels are narrow and winding. Folded, the sheet is small enough to pass and keeps its drug enclosed. Unfolded at the target, it exposes a large surface to release the drug or break up a clot. Its shapes are written into two nanomagnet arrays, so a magnetic field, which passes through the skull, controls it wirelessly and reversibly. This is where I want to take the work; it has not been tested in the brain.</p>
       <div class="deck" id="deck" tabindex="0">
         <figure class="slide on">
           <div class="frame"><a href="figs/graphene/graphene-1-concept.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-1-concept.jpg" loading="lazy" alt="Schematic: nanomagnet arrays are fabricated on graphene, the graphene is patterned, the substrate is etched and single microrobots are released"></a></div>
@@ -1036,6 +1039,13 @@ function drawBot(c, W, H, top, p) {
     }
   }
   miura(c, x - R0 * .25, cy, R0 * 1.05, R0, f);
+  if (p >= ZO && p < REL + .02) {
+    // the drug rides on the sheet and is enclosed between the panels while it is folded
+    const sp = 3 + (1 - f) * R0 * .55, al = Math.min(1, (p - ZO) / .02) * (1 - Math.max(0, (p - REL) / .02));
+    c.fillStyle = C.accent; c.globalAlpha = al;
+    for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(x - R0 * .1 + Math.cos(i * 2.4) * sp * 1.5, cy + Math.sin(i * 2.4) * sp * (.25 + .75 * (1 - f)), 1.6, 0, 7); c.fill(); }
+    c.globalAlpha = 1;
+  }
   if (zoom > .01 || demo > 0) {
     // the four panels carry two types of nanomagnet array (A and B), each magnetized in its own direction
     const a = Math.max(zoom, demo > 0 ? 1 : 0) * (1 - Math.min(1, f * 2.2)), mw = R0 * 1.05, mx0 = x - R0 * .25 + mw * .11;
@@ -1073,7 +1083,7 @@ function drawBot(c, W, H, top, p) {
     c.textAlign = "left"; c.fillText("B", fx + 11, fy + 3.5); c.globalAlpha = 1;
   }
   c.fillStyle = gone >= 1 ? C.accent : "rgba(" + BLOOD + ",.9)"; c.textAlign = "right";
-  c.fillText(gone >= 1 ? "✓ CLOT CLEARED" : p > REL ? "DRUG RELEASE" : zoom > .3 ? (W >= 280 ? "A 340×120 nm · B 400×90 nm" : "NANOMAGNETS A · B") : demo > 0 ? (W >= 280 ? "FIELD ON · SHEET FOLDS" : "FIELD ON") : W >= 280 ? "NARROWED VESSEL · CLOT" : "CLOT AHEAD", W - 10, 13);
+  c.fillText(gone >= 1 ? "✓ CLOT CLEARED" : p > REL ? (W >= 280 ? "UNFOLDED · DRUG RELEASE" : "DRUG RELEASE") : zoom > .3 ? (W >= 280 ? "A 340×120 nm · B 400×90 nm" : "NANOMAGNETS A · B") : demo > 0 ? (W >= 280 ? "FIELD ON · SHEET FOLDS" : "FIELD ON") : W >= 280 ? "NARROWED BRAIN VESSEL" : "BRAIN VESSEL", W - 10, 13);
   if (p < BR) {
     // opening shot: the human brain, then the view dives into one of its blood vessels
     const q = ease(Math.max(0, Math.min(1, (p - .085) / (BR - .085)))), sc = top * .4 * (1 + 16 * q * q), mx = .12, my = -.22, bx = W / 2 - mx * sc * q, by = top * .53 - my * sc * q;
@@ -1101,7 +1111,7 @@ function drawBot(c, W, H, top, p) {
   c.beginPath(); for (let u = W * .14; u <= x; u += 2) { const y = y0 - half(u) * sc; u > W * .14 ? c.lineTo(u, y) : c.moveTo(u, y); }
   c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke();
   c.beginPath(); c.arc(x, y0 - b * sc, 2.5, 0, 7); c.fillStyle = C.accent; c.fill();
-  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(p < BR ? "cm → μm → nm" : demo > 0 ? "SHAPE MORPHING" : f > .5 ? "FOLDED" : zoom > .3 ? "NANOMAGNET ARRAYS" : p < REL ? "FLAT" : gone < 1 ? "RELEASING DRUG" : "FLOW RESTORED", W - 10, top + (H - top) * .55);
+  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(p < BR ? "cm → μm → nm" : demo > 0 ? "SHAPE MORPHING" : f > .5 ? (W >= 280 ? "FOLDED · DRUG INSIDE" : "FOLDED") : zoom > .3 ? "NANOMAGNET ARRAYS" : p < REL ? "FLAT" : gone < 1 ? "RELEASING DRUG" : "FLOW RESTORED", W - 10, top + (H - top) * .55);
 }
 // three neurons around the electrode cluster: [position along the head, side, distance, colour, spike width, rebound, firing period, offset]
 const UNITS = [[.2, 1, 25, null, .07, .35, 1900, 0], [.62, -1, 23, "#b0762a", .11, .15, 2500, 600], [.95, 1, 24, "#6b5bb5", .05, .6, 3100, 1300]];
