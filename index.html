@@ -326,7 +326,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in nine scenes. First the AI runs its own experiments on the same neurons: it tries one stimulation pattern after another, reads the response of each, and marks the best one while a curve of the best response so far climbs. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a volume standing in the room next to a person, with moving waves and the sun crossing over as a time bar advances: a 4D replay in the physical world. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in ten scenes. First the AI runs its own experiments on the same neurons: it tries one stimulation pattern after another, reads the response of each, and marks the best one while a curve of the best response so far climbs. Then the same diseased neurons are watched while four candidate drugs are tried in turn, and the one that calms their activity is marked. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a volume standing in the room next to a person, with moving waves and the sun crossing over as a time bar advances: a 4D replay in the physical world. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -1197,6 +1197,7 @@ function drawProbe(c, W, H, top0, now) {
 //     by stimulation, by alerting the doctor, or by sending a microrobot.
 const DECODE = [   // [wide header, narrow header, what the AI does, what happens, left label, key]
   ["EXPERIMENT: WHICH STIMULUS WORKS?", "EXPERIMENT", "AI EXPERIMENTS", "FINDS WHAT WORKS", "SAME NEURONS", "lab"],
+  ["DISEASE: SAME NEURONS, DRUG BY DRUG", "DISEASE", "AI ANALYZES", "DRUG SCREENING", "SAME NEURONS", "drug"],
   ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT", "", "speech"],
   ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
   ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION", "sight"],
@@ -1209,7 +1210,7 @@ const DECODE = [   // [wide header, narrow header, what the AI does, what happen
 const SICK = "#b3261e", PLAQUE = "#b0762a";
 function drawDecode(cv, now) {
   const [c, W, H] = fit(cv), cy = H * .46, MODE = 4000, mode = Math.floor(now / MODE) % DECODE.length, m = (now % MODE) / MODE, wide = W >= 280;
-  const D = DECODE[mode], K = D[5], SZ = K === "stim" || K === "alert", ill = SZ || K === "alz", WR = K === "sight" || K === "learn", clamp = x => Math.max(0, Math.min(1, x));
+  const D = DECODE[mode], K = D[5], SZ = K === "stim" || K === "alert", DR = K === "drug", ill = SZ || DR || K === "alz", WR = K === "sight" || K === "learn", clamp = x => Math.max(0, Math.min(1, x));
   // what the brain is saying, and how long the same neurons have been followed
   c.fillStyle = ill ? SICK : C.ink; c.textAlign = "left"; c.fillText(wide ? D[0] : D[1], W * .05, 14);
   if (!WR) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("MONTH " + (1 + Math.floor(now / MODE) % 12), W * .97, 14); }
@@ -1224,8 +1225,8 @@ function drawDecode(cv, now) {
     const x0 = W * .05, x1 = W * .33, rows = 6, rh = H * .075, y0 = cy - rh * (rows - 1) / 2, KEEP = [0, 2, 5], COL = [C.accent, "#b0762a", "#6b5bb5"];
     for (let r = 0; r < rows; r++) {
       const ki = KEEP.indexOf(r), kept = ki >= 0 && m * 9 > ki + .6, y = y0 + r * rh;
-      const n = kept && SZ ? 22 : kept && K === "alz" ? 3 : 5 + (r * 3) % 4;
-      c.strokeStyle = kept ? (SZ ? SICK : COL[ki]) : C.muted; c.globalAlpha = kept ? 1 : .4; c.lineWidth = kept ? 1.5 : 1;
+      const n = kept && (SZ || (DR && m < .78)) ? 22 : kept && K === "alz" ? 3 : 5 + (r * 3) % 4;
+      c.strokeStyle = kept ? (SZ || (DR && m < .78) ? SICK : COL[ki]) : C.muted; c.globalAlpha = kept ? 1 : .4; c.lineWidth = kept ? 1.5 : 1;
       c.beginPath();
       for (let j = 0; j < n; j++) { const u = (((j * (.137 + r * .031) + r * .41 - now / 5200) % 1) + 1) % 1, x = x0 + u * (x1 - x0); c.moveTo(x, y - rh * .34); c.lineTo(x, y + rh * .34); }
       c.stroke(); c.globalAlpha = 1;
@@ -1262,6 +1263,18 @@ function drawDecode(cv, now) {
     c.stroke();
     c.fillStyle = C.muted; c.textAlign = "left"; c.font = "8px 'IBM Plex Mono', monospace"; c.fillText("TRIAL " + String(Math.floor(tried * 137)).padStart(4, "0"), x0, Y(.71)); c.font = MONO;
     done = m > .82;
+  } else if (K === "drug") {   // the same diseased neurons are watched while candidate drugs are tried one after another
+    const names = ["A", "B", "C", "D"], hit = 2, rhh = bh * .2, x0 = X(.2), x1 = X(.8), step = clamp((m - .04) / .74) * names.length;
+    names.forEach((nm, i) => {
+      const y = Y(.14 + i * .22), tested = step > i + .9, cur = step > i && !tested, good = i === hit && tested, calm = good ? 1 : i === hit && cur ? clamp(step - i - .3) : 0;
+      c.fillStyle = good ? C.accent : cur || tested ? C.ink : C.muted; c.textAlign = "left"; c.fillText(nm, X(.06), y + 3.5);
+      if (step <= i) { c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); return; }
+      c.beginPath();
+      for (let u = 0; u <= 1.001; u += .02) { const a = (1 - calm * clamp((u - .25) / .3)) * rhh * .42, yy = y + Math.sin(u * 46 + i * 2 + now / 130) * a * (.5 + .5 * Math.sin(u * 9 + i)) + Math.sin(u * 20 + now / 400) * .8; u ? c.lineTo(x0 + u * (x1 - x0), yy) : c.moveTo(x0, yy); }
+      c.strokeStyle = good ? C.accent : SICK; c.lineWidth = good ? 1.4 : 1; c.globalAlpha = tested && !good ? .45 : 1; c.stroke(); c.globalAlpha = 1;
+      if (tested) { c.fillStyle = good ? C.accent : C.muted; c.textAlign = "right"; c.fillText(good ? "✓" : "×", X(.95), y + 3.5); }
+    });
+    done = m > .8;
   } else if (K === "speech") { // inner speech is decoded into a voice and into text
     const sx = X(.16), sy = Y(.34);
     c.fillStyle = C.ink; c.beginPath(); c.moveTo(sx - 7, sy - 4); c.lineTo(sx - 2, sy - 4); c.lineTo(sx + 4, sy - 10); c.lineTo(sx + 4, sy + 10); c.lineTo(sx - 2, sy + 4); c.lineTo(sx - 7, sy + 4); c.closePath(); c.fill();
