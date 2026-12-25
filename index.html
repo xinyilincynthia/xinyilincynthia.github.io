@@ -326,8 +326,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in six scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is detected and quieted by stimulation. A remembered day by the sea is rebuilt as a volume in the room and plays through time. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
-            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in six scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is quieted by stimulation through the probe while a microrobot travels along a vessel and delivers the drug found in screening. A remembered day by the sea is rebuilt as a volume in the room and plays through time. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>agentic AI experiments on the brain through flexible BCIs</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
         </div>
@@ -1199,13 +1199,13 @@ const DECODE = [   // [wide header, narrow header, what the AI does, what happen
   ["EXPERIMENT: WHICH STIMULUS WORKS?", "EXPERIMENT", "AI EXPERIMENTS", "FINDS WHAT WORKS", "SAME NEURONS", "lab"],
   ["EPILEPSY · DRUG SCREENING", "EPILEPSY", "AI ANALYZES", "FINDS THE DRUG", "SAME NEURONS", "drug", "ep"],
   ["ALZHEIMER’S · DRUG SCREENING", "ALZHEIMER’S", "AI ANALYZES", "FINDS THE DRUG", "SAME NEURONS", "drug", "ad"],
-  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIMULATE", "", "stim"],
+  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIM + MICROROBOT", "", "stim"],
   ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
   ["DATA: MONTHS OF RECORDINGS", "RECORDINGS", "AI REDESIGNS", "NEXT PROBE → 01", "", "redesign"],
 ];
 const SICK = "#b3261e", PLAQUE = "#b0762a";
 function drawDecode(cv, now) {
-  const [c, W, H] = fit(cv), cy = H * .46, MODE = 4000, mode = Math.floor(now / MODE) % DECODE.length, m = (now % MODE) / MODE, wide = W >= 280;
+  const [c, W, H] = fit(cv), cy = H * .46, MODE = 4000, SLOTS = DECODE.length + 1, slot = Math.floor(now / MODE) % SLOTS, mode = Math.max(0, slot - 1), m = slot < 2 ? (now % (SLOTS * MODE)) / (2 * MODE) : (now % MODE) / MODE, wide = W >= 280;   // the first scene, the AI experimenting, plays twice as long
   const D = DECODE[mode], K = D[5], SZ = K === "stim" || K === "alert", DR = K === "drug", AD = D[6] === "ad", ill = SZ || DR || K === "alz", WR = K === "sight" || K === "learn", clamp = x => Math.max(0, Math.min(1, x));
   // what the brain is saying, and how long the same neurons have been followed
   c.fillStyle = ill ? SICK : C.ink; c.textAlign = "left"; c.fillText(wide ? D[0] : D[1], W * .05, 14);
@@ -1328,21 +1328,31 @@ function drawDecode(cv, now) {
     c.strokeStyle = C.accent; c.lineWidth = 1.4; for (let i = 0; i < 6; i++) { const u = (i + .3) / 6; if (u > end) break; c.beginPath(); c.moveTo(x0 + u * (x1 - x0), y0 + 2); c.lineTo(x0 + u * (x1 - x0), y0 + 7); c.stroke(); }
     c.fillStyle = C.accent; c.textAlign = "right"; c.font = "8px 'IBM Plex Mono', monospace"; if (end > .5) c.fillText("+ STIM", x1, Y(.6)); c.fillStyle = C.muted; if (end > .7) c.fillText("ALONE", x1, Y(.73)); c.font = MONO;
     done = m > .8;
-  } else if (K === "stim") {   // epilepsy: the burst is caught early and quieted by stimulation through the same probe
-    const x0 = X(.06), x1 = X(.94), ym = Y(.5), stim = .5, end = Math.min(1, m * 1.35);
+  } else if (K === "stim") {   // epilepsy, treated two ways at once: stimulation through the probe stops the burst now,
+                               // and a microrobot carries the drug found in screening to the same spot
+    const x0 = X(.06), x1 = X(.94), ym = Y(.3), stim = .42, end = Math.min(1, m * 1.5);
     c.beginPath();
     for (let u = 0; u <= end; u += .004) {
-      const grow = u < stim ? Math.max(0, (u - .1) / (stim - .1)) : Math.exp(-(u - stim) * 20);
-      const y = ym + Math.sin(u * 60) * 1.2 + Math.sin(u * 240) * grow * bh * .3;
+      const grow = u < stim ? Math.max(0, (u - .08) / (stim - .08)) : Math.exp(-(u - stim) * 20);
+      const y = ym + Math.sin(u * 60) * 1 + Math.sin(u * 240) * grow * bh * .17;
       u ? c.lineTo(x0 + u * (x1 - x0), y) : c.moveTo(x0, y);
     }
     c.strokeStyle = C.ink; c.lineWidth = 1; c.stroke();
+    c.font = "8px 'IBM Plex Mono', monospace";
     if (end > stim) {
       c.strokeStyle = C.accent; c.fillStyle = C.accent; c.lineWidth = 1.6;
-      for (let i = 0; i < 4; i++) { const xs = x0 + (stim + i * .035) * (x1 - x0); if (end < stim + i * .035) break; c.beginPath(); c.moveTo(xs, Y(.14)); c.lineTo(xs, Y(.3)); c.stroke(); }
-      c.textAlign = "left"; c.fillText("STIM", x0 + (stim + .16) * (x1 - x0), Y(.26));
+      for (let i = 0; i < 4; i++) { const xs = x0 + (stim + i * .035) * (x1 - x0); if (end < stim + i * .035) break; c.beginPath(); c.moveTo(xs, Y(.04)); c.lineTo(xs, Y(.15)); c.stroke(); }
+      c.textAlign = "left"; c.fillText("STIM", x0 + (stim + .17) * (x1 - x0), Y(.13));
     }
-    done = m > .8;
+    c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(X(.04), Y(.54)); c.lineTo(X(.96), Y(.54)); c.stroke();
+    const path = u => [X(.02 + .8 * u), Y(.78 + .06 * Math.sin(u * Math.PI * 2))];
+    for (const [lw, col] of [[13, C.rule], [11, C.bg]]) { c.beginPath(); for (let u = -.1; u <= 1.3; u += .04) { const [x, y] = path(u); c.lineTo(x, y); } c.strokeStyle = col; c.lineWidth = lw; c.stroke(); }
+    const go = ease(clamp((m - .3) / .4)), [rx, ry] = path(go * .8), [rx2, ry2] = path(go * .8 + .02), [gx, gy] = path(1), rel = m > .7;
+    c.beginPath(); c.arc(gx, gy, 6, 0, 7); c.strokeStyle = SICK; c.lineWidth = 1.2; c.globalAlpha = rel ? 1 - clamp((m - .7) / .25) : 1; c.stroke(); c.globalAlpha = 1;
+    if (rel) for (let i = 0; i < 7; i++) { const q = ((m - .7) / .12 + i / 7) % 1; c.beginPath(); c.arc(rx + (gx - rx) * q + 5, ry + (gy - ry) * q + Math.sin(i * 2.3) * 3, 1.4, 0, 7); c.fillStyle = C.accent; c.globalAlpha = Math.min(1, (1 - q) * 3); c.fill(); c.globalAlpha = 1; }
+    if (m > .3) miura(c, rx, ry, 5.5, 4.2, rel ? 0 : .5 + .5 * Math.sin(now / 260), Math.atan2(ry2 - ry, rx2 - rx));
+    c.fillStyle = rel ? C.accent : C.muted; c.textAlign = "left"; c.fillText(rel ? "DRUG C DELIVERED" : "MICROROBOT + DRUG C", X(.05), Y(.64));
+    c.font = MONO; done = m > .85;
   } else if (K === "alert") {  // the doctor is told in real time
     const pw = bw * .56, ph = bh * .84, px = X(.5) - pw / 2, py = Y(.08), r = 6;
     c.beginPath(); c.moveTo(px + r, py); c.arcTo(px + pw, py, px + pw, py + ph, r); c.arcTo(px + pw, py + ph, px, py + ph, r); c.arcTo(px, py + ph, px, py, r); c.arcTo(px, py, px + pw, py, r); c.closePath();
