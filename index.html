@@ -311,7 +311,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <figure class="figure">
         <div class="stages">
           <div class="stage s1">
-            <canvas id="c-design" role="img" aria-label="Animation: candidate horseshoe serpentine interconnects are stretched one after another; each new design stretches further, and the last one reaches the target."></canvas>
+            <canvas id="c-design" role="img" aria-label="Animation: candidate horseshoe serpentine interconnects are stretched one after another; each new design stretches further, and the last one reaches the target. The winning design is then assembled into a complete skin-like sensor patch, with two serpentine electrodes, a serpentine temperature sensor, a hydration sensor and serpentine leads, which is stretched and released."></canvas>
             <div class="cap"><span class="lk">01</span><h3>Design</h3><p>devices from a requirement</p></div>
           </div>
           <div class="arr a12" aria-hidden="true"></div>
@@ -768,8 +768,39 @@ function trace(c, x0, x1, y, amp, now, period, off, color) {
 
 // 01 · AI agents design the device: each candidate horseshoe serpentine is stretched in simulation until one meets the target
 const STRETCH = [15, 30, 50, 85, 120];   // illustrative stretchability (%) of successive candidates
+// the final device assembled from the winning serpentine: an epidermal sensor patch in the style of an e-tattoo,
+// with two filamentary-serpentine electrodes, a serpentine temperature sensor, a hydration ring and serpentine leads to pads
+function drawTattoo(c, W, H, u, now) {
+  const clamp = x => Math.max(0, Math.min(1, x)), cy = H * .46, ph = H * .64, pw = Math.min(W * .66, ph * 1.9);
+  const st = u > .62 ? .07 * Math.sin((u - .62) / .38 * Math.PI * 2) : 0;   // once drawn, the patch is stretched and released
+  const serp = (ax, ay, bx, by, amp, n) => { const o = [], L = Math.hypot(bx - ax, by - ay), px = -(by - ay) / L, py = (bx - ax) / L; for (let q = 0; q <= n * 16; q++) { const v = q / (n * 16), d = amp * Math.sin(v * n * Math.PI * 2); o.push([ax + (bx - ax) * v + px * d, ay + (by - ay) * v + py * d]); } return o; };
+  const elec = (x, y, w, h) => { let o = []; const R = 4; for (let j = 0; j < R; j++) { const yy = y + h * (j + .5) / R, row = serp(x, yy, x + w, yy, h / R * .3, 3); o = o.concat(j % 2 ? row.reverse() : row); } return o; };
+  const ring = (x, y, r) => { const o = []; for (let q = 0; q <= 24; q++) o.push([x + r * Math.cos(q / 24 * 6.283 + 1.571), y + r * Math.sin(q / 24 * 6.283 + 1.571)]); return o; };
+  const yp = ph * .39, PADS = [-.36, -.13, 0, .13, .36].map(v => v * pw);
+  const parts = [
+    [elec(-pw * .45, -ph * .38, pw * .24, ph * .46), 1], [elec(pw * .21, -ph * .38, pw * .24, ph * .46), 1],
+    [serp(-pw * .13, -ph * .24, pw * .13, -ph * .24, ph * .1, 5), 0], [ring(0, ph * .06, ph * .085), 0],
+    [serp(PADS[0], ph * .08, PADS[0], yp, 2.6, 2), 0], [serp(-pw * .13, -ph * .24, PADS[1], yp, 2.2, 3), 0], [serp(0, ph * .145, 0, yp, 2.2, 1.5), 0],
+    [serp(pw * .13, -ph * .24, PADS[3], yp, 2.2, 3), 0], [serp(PADS[4], ph * .08, PADS[4], yp, 2.6, 2), 0],
+  ];
+  c.save(); c.translate(W * .5, cy); c.scale(1 + st, 1 - st * .5);
+  c.beginPath(); c.roundRect(-pw / 2, -ph / 2, pw, ph, 12); c.fillStyle = C["accent-soft"]; c.globalAlpha = .55 * clamp(u / .08); c.fill(); c.globalAlpha = 1;
+  c.setLineDash([3, 3]); c.strokeStyle = C.rule; c.lineWidth = 1; c.stroke(); c.setLineDash([]);
+  const g = clamp((u - .05) / .5) * parts.length; c.lineJoin = "round";
+  parts.forEach(([pts, hot], i) => {
+    const f = clamp(g - i), m = Math.floor(f * (pts.length - 1)); if (m < 1) return;
+    c.beginPath(); for (let q = 0; q <= m; q++) q ? c.lineTo(pts[q][0], pts[q][1]) : c.moveTo(pts[q][0], pts[q][1]);
+    c.strokeStyle = hot ? C.accent : C.ink; c.lineWidth = hot ? 1.5 : 1.2; c.stroke();
+  });
+  if (g > 3.5) { c.beginPath(); c.arc(0, ph * .06, 1.8, 0, 7); c.fillStyle = C.ink; c.fill(); }
+  c.fillStyle = C.ink; c.globalAlpha = clamp((u - .5) / .08); PADS.forEach(x => c.fillRect(x - 3.5, yp, 7, 4.5)); c.globalAlpha = 1;
+  c.restore();
+  c.fillStyle = u > .58 ? C.accent : C.muted; c.textAlign = "right";
+  c.fillText(u > .58 ? (W >= 280 ? "✓ FINAL DEVICE · STRETCHABLE SENSOR PATCH" : "✓ FINAL DEVICE") : (W >= 280 ? "ASSEMBLING THE DEVICE FROM THE DESIGN" : "ASSEMBLING"), W * .94, H * .92 - 2);
+}
 function drawDesign(cv, now) {
-  const [c, W, H] = fit(cv), N = STRETCH.length, SLOT = 1300, t = now % (N * SLOT + 1900);
+  const [c, W, H] = fit(cv), N = STRETCH.length, SLOT = 1300, HOLD = 1100, FIN = 4200, t = now % (N * SLOT + HOLD + FIN);
+  if (t > N * SLOT + HOLD) return drawTattoo(c, W, H, (t - N * SLOT - HOLD) / FIN, now);
   const k = Math.min(N - 1, Math.floor(t / SLOT)), ph = Math.min(1, (t - k * SLOT) / SLOT);
   const s = ease(Math.max(0, Math.min(1, (ph - .22) / .6))), done = k === N - 1 && s >= 1, e = STRETCH[k] / 100 * s;
   const x0 = W * .08, L0 = W * .37, cy = H * .36, n = k + 3, P = L0 / n, r = P / 4, h = H * (.12 + .028 * k), leg = Math.max(0, h - r);
