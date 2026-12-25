@@ -321,7 +321,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a23" aria-hidden="true"></div>
           <div class="stage s3">
-            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then the view opens on a human brain and zooms into one of its blood vessels, where a four-panel graphene origami microrobot about ten micrometres across is shown with two lenses zooming in on its two types of nanomagnet array, A (340 by 120 nanometres) and B (400 by 90 nanometres), and arrows marking the magnetization of each panel; an out-of-plane magnetic field folds the sheet and it relaxes; it then folds along its creases, with its drug enclosed, to pass a narrowed section of a brain blood vessel, unfolds again, releases drug particles toward a clot and the clot dissolves."></canvas>
+            <canvas id="c-record" role="img" aria-label="Animation: a thin flexible probe ends in a tetrode-like cluster of eight electrodes among three neurons; three neurons fire in turn, each reaching the eight electrodes with its own pattern of amplitudes; below, each neuron’s eight-channel waveform fingerprint stays the same as a counter runs from month 1 to month 9, with earlier months kept behind for comparison; the probe, whose leading end tapers to a point, is then pulled out in one piece; then the view opens on a human brain and zooms into one of its blood vessels, where a four-panel graphene origami microrobot about ten micrometres across is shown with two lenses zooming in on its two types of nanomagnet array, A (340 by 120 nanometres) and B (400 by 90 nanometres), and arrows marking the magnetization of each panel; AI tracking brackets follow the sheet and mark the clot; an out-of-plane magnetic field folds the sheet and it relaxes; it then folds along its creases, with its drug enclosed, to pass a narrowed section of a brain blood vessel, unfolds again, releases drug particles toward a clot and the clot dissolves."></canvas>
             <div class="cap"><span class="lk">03</span><h3>Interface</h3><p>with the brain and the body</p></div>
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
@@ -458,7 +458,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <div class="feature-head">
         <div><span class="vtag">M.S. thesis · Fudan University</span><h3>Shape-morphing graphene microrobots</h3></div>
       </div>
-      <p class="feature-why"><b>Why origami, for the brain?</b> Brain vessels are narrow and winding. Folded, the sheet is small enough to pass and keeps its drug enclosed. Unfolded at the target, it exposes a large surface to release the drug or break up a clot. Its shapes are written into two nanomagnet arrays, so a magnetic field, which passes through the skull, controls it wirelessly and reversibly. This is where I want to take the work; it has not been tested in the brain.</p>
+      <p class="feature-why"><b>Why origami, for the brain?</b> Brain vessels are narrow and winding. Folded, the sheet is small enough to pass and keeps its drug enclosed. Unfolded at the target, it exposes a large surface to release the drug or break up a clot. Its shapes are written into two nanomagnet arrays, so a magnetic field, which passes through the skull, controls it wirelessly and reversibly. AI closes the loop: it analyses the images to track the sheet and to find the narrowing and the clot, then sets the field that steers it, folds it and releases the drug. This is where I want to take the work; it has not been tested in the brain.</p>
       <div class="deck" id="deck" tabindex="0">
         <figure class="slide on">
           <div class="frame"><a href="figs/graphene/graphene-1-concept.jpg" target="_blank" rel="noopener"><img src="figs/graphene/graphene-1-concept.jpg" loading="lazy" alt="Schematic: nanomagnet arrays are fabricated on graphene, the graphene is patterned, the substrate is etched and single microrobots are released"></a></div>
@@ -1038,6 +1038,21 @@ function drawBot(c, W, H, top, p) {
     }
   }
   miura(c, x - R0 * .25, cy, R0 * 1.05, R0, f);
+  if (p >= ZO && gone < 1) {
+    // AI analysis: the sheet is tracked along the vessel, and the clot is recognised before the sheet reaches it
+    const br = (ax, ay, hw2, hh2, col, al) => {
+      c.globalAlpha = al; c.strokeStyle = col; c.lineWidth = 1.2;
+      for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { c.beginPath(); c.moveTo(ax + dx * hw2, ay + dy * (hh2 - 5)); c.lineTo(ax + dx * hw2, ay + dy * hh2); c.lineTo(ax + dx * (hw2 - 5), ay + dy * hh2); c.stroke(); }
+      c.globalAlpha = 1;
+    };
+    const al = Math.min(1, (p - ZO) / .02);
+    if (p < REL) br(x - R0 * .1, cy, R0 * 1.55, Math.max(7, (1 - .72 * f) * R0 + 5), C.ink, al * .8);
+    const seen = Math.max(0, Math.min(1, (p - ZO - .06) / .03));
+    if (seen > 0) {
+      br(kx, cy, kr * .8 + 5, Math.min(kr + 5, wide - 1), C.ink, seen * (.6 + .4 * Math.sin(p * 400) ** 2));
+      c.globalAlpha = seen * Math.min(1, kr / 12); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(W >= 280 ? "AI: CLOT" : "CLOT", kx, cy + 3.5); c.globalAlpha = 1;
+    }
+  }
   if (p >= ZO && p < REL + .02) {
     // the drug rides on the sheet and is enclosed between the panels while it is folded
     const sp = 3 + (1 - f) * R0 * .55, al = Math.min(1, (p - ZO) / .02) * (1 - Math.max(0, (p - REL) / .02));
@@ -1107,10 +1122,10 @@ function drawBot(c, W, H, top, p) {
   c.fillStyle = C.bg; c.fillRect(0, top, W, H - top); c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(0, top + .5); c.lineTo(W, top + .5); c.stroke();
   const y0 = top + (H - top) * .8, sc = (H - top) * .55 / R0;
   c.fillStyle = C.muted; c.textAlign = "left"; c.fillText("WIDTH", 10, top + (H - top) * .55);
-  c.beginPath(); for (let u = W * .14; u <= x; u += 2) { const y = y0 - half(u) * sc; u > W * .14 ? c.lineTo(u, y) : c.moveTo(u, y); }
+  c.beginPath(); for (let u = W * .14; u <= x; u += 2) { const y = y0 - half(u) * sc, tx = W * .14 + (u - W * .14) * .6; u > W * .14 ? c.lineTo(tx, y) : c.moveTo(tx, y); }
   c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke();
-  c.beginPath(); c.arc(x, y0 - b * sc, 2.5, 0, 7); c.fillStyle = C.accent; c.fill();
-  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(p < BR ? "cm → μm → nm" : demo > 0 ? "SHAPE MORPHING" : f > .5 ? (W >= 280 ? "FOLDED · DRUG INSIDE" : "FOLDED") : zoom > .3 ? "NANOMAGNET ARRAYS" : p < REL ? "FLAT" : gone < 1 ? "RELEASING DRUG" : "FLOW RESTORED", W - 10, top + (H - top) * .55);
+  c.beginPath(); c.arc(W * .14 + (x - W * .14) * .6, y0 - b * sc, 2.5, 0, 7); c.fillStyle = C.accent; c.fill();
+  c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(p < BR ? "cm → μm → nm" : demo > 0 ? "SHAPE MORPHING" : zoom > .3 ? "NANOMAGNET ARRAYS" : p < ZO ? "FLAT" : (W >= 280 ? "AI ▸ " : "") + (f > .5 ? (W >= 280 ? "FOLD · DRUG INSIDE" : "AI ▸ FOLD") : p < REL ? (W >= 280 ? "TRACKING" : "AI TRACKING") : gone < 1 ? (W >= 280 ? "UNFOLD · RELEASE" : "AI ▸ RELEASE") : "FLOW RESTORED"), W - 10, top + (H - top) * .55);
 }
 // three neurons around the electrode cluster: [position along the head, side, distance, colour, spike width, rebound, firing period, offset]
 const UNITS = [[.2, 1, 25, null, .07, .35, 1900, 0], [.62, -1, 23, "#b0762a", .11, .15, 2500, 600], [.95, 1, 24, "#6b5bb5", .05, .6, 3100, 1300]];
