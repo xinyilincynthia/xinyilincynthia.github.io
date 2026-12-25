@@ -306,7 +306,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
   <main>
     <div class="bio" id="about">
       <p>I am a PhD candidate in Materials Science and Engineering at Harvard University, where I work with Prof. Jia Liu, Prof. Na Li and Prof. David Mooney. I also collaborate with Prof. Nanshu Lu and Prof. Jessica Whited. I received my M.S. in Material Physics and Chemistry (2022) and my B.S. in Material Physics (2019) from Fudan University, where I worked with Prof. Yongfeng Mei, Prof. Jizhai Cui and Dr. Denys Makarov.</p>
-      <p>I aim to move brain–machine interaction from passive recording toward <b>a closed loop in which the brain and the outside world act on each other</b>. The brain is soft, dynamic and hard to reach, so I develop three technologies that progressively extend how we interface with it: <b>flexible brain–computer interfaces</b> that read and write neural activity, <b>shape-morphing microrobots</b> that act inside the body, and <b>physical AI</b> that designs and builds these devices and turns neural signals into action in the real world.</p>
+      <p>My research is <b>physical AI for devices</b>: AI that designs, fabricates and operates MEMS devices, and learns from the data they return. I develop it together with the devices themselves, from <b>robust flexible brain–computer interfaces</b> that record and stimulate the same neurons for months to <b>shape-morphing microrobots</b> that act inside the body. The goal is <b>a closed loop in which the brain and the physical world act on each other</b>.</p>
 
       <figure class="figure">
         <div class="stages">
@@ -326,8 +326,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in six scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is quieted by stimulation through the probe while a microrobot travels along a vessel and delivers the drug found in screening. A remembered day by the sea is rebuilt as a volume in the room and plays through time. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
-            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>agentic AI experiments on the brain through flexible BCIs</p></div>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in six scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is quieted by stimulation through the probe while a microrobot travels along a vessel and delivers the drug found in screening. A remembered day by the sea is rebuilt as a volume in the room and plays through time. Data from every device in use go back to the AI, which draws the next MEMS devices: a neural probe, an origami microrobot and a stretchable sensor."></canvas>
+            <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>physical AI for devices, from neural probes to microrobots</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
         </div>
@@ -1201,7 +1201,7 @@ const DECODE = [   // [wide header, narrow header, what the AI does, what happen
   ["ALZHEIMER’S · DRUG SCREENING", "ALZHEIMER’S", "AI ANALYZES", "FINDS THE DRUG", "SAME NEURONS", "drug", "ad"],
   ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIM + MICROROBOT", "", "stim"],
   ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
-  ["DATA: MONTHS OF RECORDINGS", "RECORDINGS", "AI REDESIGNS", "NEXT PROBE → 01", "", "redesign"],
+  ["DATA: EVERY DEVICE IN USE", "DEVICE DATA", "AI REDESIGNS", "NEXT DEVICES → 01", "", "redesign"],
 ];
 const SICK = "#b3261e", PLAQUE = "#b0762a";
 function drawDecode(cv, now) {
@@ -1381,12 +1381,17 @@ function drawDecode(cv, now) {
       c.beginPath(); c.moveTo(U(.15), V(0)); c.lineTo(U(.85), V(0)); c.lineTo(U(.85), V(.2)); c.lineTo(U(.62), V(.32)); c.lineTo(U(.62), V(.84)); c.lineTo(U(.5), V(1)); c.lineTo(U(.38), V(.84)); c.lineTo(U(.38), V(.32)); c.lineTo(U(.15), V(.2)); c.closePath();
       c.strokeStyle = col; c.lineWidth = lw; c.stroke(); c.fillStyle = col; dots.forEach(v => { c.beginPath(); c.arc(U(.5), V(v), 1.7, 0, 7); c.fill(); });
     };
-    probe(X(.24), C.muted, 1, [.45, .62, .78]);
-    c.fillStyle = C.muted; c.textAlign = "center"; c.fillText("v1", X(.24), Y(.96));
-    c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(X(.42), Y(.45)); c.lineTo(X(.56), Y(.45)); c.lineTo(X(.52), Y(.41)); c.moveTo(X(.56), Y(.45)); c.lineTo(X(.52), Y(.49)); c.stroke();
-    const g = clamp((m - .2) / .45), nd = [.4, .5, .6, .7, .8, .9].slice(0, Math.round(g * 6));
-    c.globalAlpha = clamp(m / .2); probe(X(.74), C.accent, 1.6, nd); c.fillStyle = C.accent; c.fillText("v2", X(.74), Y(.96)); c.globalAlpha = 1;
-    done = m > .7;
+    // physical AI for devices: the same agents draw every kind of MEMS device, not only the probe
+    const A = i => clamp((m - .05 - i * .22) / .2), lab = bw > 120;
+    const g = clamp((m - .05) / .3), nd = [.4, .5, .6, .7, .8, .9].slice(0, Math.round(g * 6));
+    c.globalAlpha = A(0); probe(X(.18), C.accent, 1.5, nd);
+    c.globalAlpha = A(1); miura(c, X(.5), Y(.42), Math.min(bw * .13, 15), Math.min(bw * .1, 11), .5 + .5 * Math.sin(now / 320), 0);
+    c.globalAlpha = A(2); c.strokeStyle = C.accent; c.lineWidth = 1.5; c.beginPath();
+    for (let u = 0; u <= 1; u += .02) { const st = .5 + .5 * Math.sin(now / 420); c.lineTo(X(.82) + bw * .07 * Math.sin(u * Math.PI * 7) * (1 - .35 * st), Y(.12 + .62 * u)); } c.stroke();
+    c.fillStyle = C.accent; for (const v of [.12, .74]) c.fillRect(X(.82) - 4, Y(v) - 2, 8, 4);
+    if (lab) { c.fillStyle = C.muted; c.textAlign = "center"; ["PROBE", "ROBOT", "SENSOR"].forEach((t, i) => { c.globalAlpha = A(i); c.fillText(t, X([.18, .5, .82][i]), Y(.96)); }); }
+    c.globalAlpha = 1;
+    done = m > .75;
   }
   c.restore();
   if (done) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("✓", bx + bw - 5, by + 12); }
