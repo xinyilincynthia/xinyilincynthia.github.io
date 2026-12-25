@@ -326,7 +326,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in six scenes. Inner speech is decoded into a voice and typed text. In the other direction, a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in eight scenes. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a picture. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -1195,31 +1195,36 @@ function drawProbe(c, W, H, top0, now) {
 // 04 · future: AI reads the brain and acts. Two kinds of scene:
 // (1) a thought is decoded and a robot or a screen carries it out; (2) a disease signal is analysed and answered
 //     by stimulation, by alerting the doctor, or by sending a microrobot.
-const DECODE = [
-  ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT"],
-  ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION"],
-  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIMULATE"],
-  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "ALERT THE DOCTOR"],
-  ["SIGNAL: ALZHEIMER’S MARKERS", "ALZHEIMER’S", "AI ANALYZES", "SEND MICROROBOT"],
-  ["DATA: MONTHS OF RECORDINGS", "RECORDINGS", "AI REDESIGNS", "NEXT PROBE → 01"],
+const DECODE = [   // [wide header, narrow header, what the AI does, what happens, left label, key]
+  ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT", "", "speech"],
+  ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "MEMORY REPLAYED", "", "memory"],
+  ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION", "sight"],
+  ["WRITE-IN: PRACTICE REINFORCED", "WRITE-IN", "AI TIMES IT", "LEARNS FASTER", "STIMULATION", "learn"],
+  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIMULATE", "", "stim"],
+  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "ALERT THE DOCTOR", "", "alert"],
+  ["SIGNAL: ALZHEIMER’S MARKERS", "ALZHEIMER’S", "AI ANALYZES", "SEND MICROROBOT", "", "alz"],
+  ["DATA: MONTHS OF RECORDINGS", "RECORDINGS", "AI REDESIGNS", "NEXT PROBE → 01", "", "redesign"],
 ];
 const SICK = "#b3261e", PLAQUE = "#b0762a";
 function drawDecode(cv, now) {
-  const [c, W, H] = fit(cv), cy = H * .46, MODE = 4300, mode = Math.floor(now / MODE) % DECODE.length, m = (now % MODE) / MODE, wide = W >= 280;
-  const ill = mode >= 2 && mode <= 4, D = DECODE[mode], clamp = x => Math.max(0, Math.min(1, x));
+  const [c, W, H] = fit(cv), cy = H * .46, MODE = 4000, mode = Math.floor(now / MODE) % DECODE.length, m = (now % MODE) / MODE, wide = W >= 280;
+  const D = DECODE[mode], K = D[5], SZ = K === "stim" || K === "alert", ill = SZ || K === "alz", WR = K === "sight" || K === "learn", clamp = x => Math.max(0, Math.min(1, x));
   // what the brain is saying, and how long the same neurons have been followed
   c.fillStyle = ill ? SICK : C.ink; c.textAlign = "left"; c.fillText(wide ? D[0] : D[1], W * .05, 14);
-  if (mode !== 1) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("MONTH " + (1 + Math.floor(now / MODE) % 12), W * .97, 14); }
-  if (mode === 1) {   // the brain side of write-in: an electrode grid lights up in the shape the camera sees
+  if (!WR) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("MONTH " + (1 + Math.floor(now / MODE) % 12), W * .97, 14); }
+  if (K === "sight") {   // the brain side of write-in: an electrode grid lights up in the shape the camera sees
     const A = ["..#..", ".#.#.", ".###.", "#...#", "#...#"], g = Math.min(W * .05, H * .09), gx = W * .19 - g * 2, gy = cy - g * 2, lit = clamp((m - .25) / .4) * 25;
     A.forEach((row, j) => [...row].forEach((ch, i) => { const on = ch === "#" && j * 5 + i < lit; c.beginPath(); c.arc(gx + i * g, gy + j * g, on ? 3 : 1.6, 0, 7); c.fillStyle = on ? C.accent : C.rule; c.fill(); }));
+  } else if (K === "learn") {   // stimulation through the probe, timed by the AI to each practice attempt
+    const g = Math.min(W * .05, H * .09), gx = W * .19 - g * 2, gy = cy - g * 2, ph = (m * 6) % 1, on = m > .08 && ph < .35;
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) { const hit = on && (i + j) % 2 === Math.floor(m * 6) % 2; c.beginPath(); c.arc(gx + i * g, gy + j * g, hit ? 3 : 1.6, 0, 7); c.fillStyle = hit ? C.accent : C.rule; c.fill(); }
   } else {
     // single-neuron spikes from the flexible probe: six neurons followed over months; the AI keeps only the few it needs
     const x0 = W * .05, x1 = W * .33, rows = 6, rh = H * .075, y0 = cy - rh * (rows - 1) / 2, KEEP = [0, 2, 5], COL = [C.accent, "#b0762a", "#6b5bb5"];
     for (let r = 0; r < rows; r++) {
       const ki = KEEP.indexOf(r), kept = ki >= 0 && m * 9 > ki + .6, y = y0 + r * rh;
-      const n = kept && (mode === 2 || mode === 3) ? 22 : kept && mode === 4 ? 3 : 5 + (r * 3) % 4;
-      c.strokeStyle = kept ? (mode === 2 || mode === 3 ? SICK : COL[ki]) : C.muted; c.globalAlpha = kept ? 1 : .4; c.lineWidth = kept ? 1.5 : 1;
+      const n = kept && SZ ? 22 : kept && K === "alz" ? 3 : 5 + (r * 3) % 4;
+      c.strokeStyle = kept ? (SZ ? SICK : COL[ki]) : C.muted; c.globalAlpha = kept ? 1 : .4; c.lineWidth = kept ? 1.5 : 1;
       c.beginPath();
       for (let j = 0; j < n; j++) { const u = (((j * (.137 + r * .031) + r * .41 - now / 5200) % 1) + 1) % 1, x = x0 + u * (x1 - x0); c.moveTo(x, y - rh * .34); c.lineTo(x, y + rh * .34); }
       c.stroke(); c.globalAlpha = 1;
@@ -1231,14 +1236,14 @@ function drawDecode(cv, now) {
   c.beginPath(); c.arc(nx, cy, 17 + pulse * 12, 0, 7); c.globalAlpha = 1 - pulse; c.strokeStyle = C.accent; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1;
   c.beginPath(); c.arc(nx, cy, 17, 0, 7); c.fillStyle = C.accent; c.fill();
   c.fillStyle = C.surface; c.textAlign = "center"; c.font = "500 11px 'IBM Plex Mono', monospace"; c.fillText("AI", nx, cy + 4); c.font = MONO;
-  c.strokeStyle = C.muted; c.lineWidth = 1; c.setLineDash([3, 4]); c.lineDashOffset = (mode === 1 ? 1 : -1) * now / 60;
+  c.strokeStyle = C.muted; c.lineWidth = 1; c.setLineDash([3, 4]); c.lineDashOffset = (WR ? 1 : -1) * now / 60;
   c.beginPath(); c.moveTo(W * .35, cy); c.lineTo(nx - 24, cy); c.moveTo(nx + 24, cy); c.lineTo(W * .66, cy); c.stroke(); c.setLineDash([]);
   // what happens in the world
   const bx = W * .68, by = H * .18, bw = W * .28, bh = H * .56, X = u => bx + bw * u, Y = v => by + bh * v;
   c.strokeStyle = C.rule; c.lineWidth = 1; c.strokeRect(bx, by, bw, bh);
   c.save(); c.beginPath(); c.rect(bx, by, bw, bh); c.clip();
   let done = false;
-  if (mode === 0) {            // inner speech is decoded into a voice and into text
+  if (K === "speech") {        // inner speech is decoded into a voice and into text
     const sx = X(.16), sy = Y(.34);
     c.fillStyle = C.ink; c.beginPath(); c.moveTo(sx - 7, sy - 4); c.lineTo(sx - 2, sy - 4); c.lineTo(sx + 4, sy - 10); c.lineTo(sx + 4, sy + 10); c.lineTo(sx - 2, sy + 4); c.lineTo(sx - 7, sy + 4); c.closePath(); c.fill();
     c.strokeStyle = C.accent; c.lineWidth = 1.5;
@@ -1249,7 +1254,7 @@ function drawDecode(cv, now) {
     c.fillStyle = C.ink; c.textAlign = "left"; c.font = "9px 'IBM Plex Mono', monospace"; c.fillText(txt.slice(0, n), X(.13), ty + 1.5);
     if (n < txt.length && Math.floor(now / 250) % 2) { c.fillStyle = C.accent; c.fillRect(X(.13) + c.measureText(txt.slice(0, n)).width + 1, ty - 7, 1.5, 10); }
     c.font = MONO; done = m > .72;
-  } else if (mode === 1) {     // the other direction: a camera sees a shape, AI encodes it, and the brain receives it as a pattern of stimulation
+  } else if (K === "sight") {  // the other direction: a camera sees a shape, AI encodes it, and the brain receives it as a pattern of stimulation
     const fx = X(.14), fy = Y(.12), fw = bw * .72, fh = bh * .62;
     c.fillStyle = C.bg; c.fillRect(fx, fy, fw, fh); c.strokeStyle = C.ink; c.lineWidth = 1.3; c.strokeRect(fx, fy, fw, fh);
     c.beginPath(); c.arc(fx + fw / 2, fy + fh + 9, 5, 0, 7); c.stroke(); c.beginPath(); c.arc(fx + fw / 2, fy + fh + 9, 1.8, 0, 7); c.fillStyle = C.ink; c.fill();   // camera lens under the frame
@@ -1257,7 +1262,27 @@ function drawDecode(cv, now) {
     c.moveTo(fx + u * 1.5, fy + fh * .85); c.lineTo(fx + u * 3, fy + fh * .15); c.lineTo(fx + u * 4.5, fy + fh * .85); c.moveTo(fx + u * 2.1, fy + fh * .58); c.lineTo(fx + u * 3.9, fy + fh * .58); c.stroke();
     const sl = fy + fh * ((now / 1400) % 1); c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(fx, sl); c.lineTo(fx + fw, sl); c.stroke();
     done = m > .75;
-  } else if (mode === 2) {     // epilepsy: the burst is caught early and quieted by stimulation through the same probe
+  } else if (K === "memory") { // a remembered scene is rebuilt, block by block, where other people can see it
+    const fx = X(.08), fy = Y(.1), fw = bw * .84, fh = bh * .72, hz = fy + fh * .58;
+    c.fillStyle = C["accent-soft"]; c.fillRect(fx, fy, fw, hz - fy); c.fillStyle = C.bg; c.fillRect(fx, hz, fw, fy + fh - hz);
+    c.beginPath(); c.arc(fx + fw * .7, fy + fh * .3, fh * .13, 0, 7); c.fillStyle = PLAQUE; c.fill();
+    c.strokeStyle = C.accent; c.lineWidth = 1.2; for (let i = 0; i < 3; i++) { c.beginPath(); for (let u = 0; u <= 1; u += .05) { const y = hz + 6 + i * 7 + Math.sin(u * 14 + i * 2 + now / 500) * 1.6; u ? c.lineTo(fx + u * fw, y) : c.moveTo(fx, y); } c.stroke(); }
+    c.beginPath(); c.moveTo(fx, hz); c.lineTo(fx + fw * .2, hz - fh * .2); c.lineTo(fx + fw * .42, hz); c.closePath(); c.fillStyle = C.muted; c.fill();
+    const nxb = 8, nyb = 6, shown = clamp((m - .08) / .6) * nxb * nyb;
+    c.fillStyle = C.surface; for (let j = 0; j < nyb; j++) for (let i = 0; i < nxb; i++) if ((i * 7 + j * 13) % (nxb * nyb) >= shown) c.fillRect(fx + i * fw / nxb - .5, fy + j * fh / nyb - .5, fw / nxb + 1, fh / nyb + 1);
+    c.strokeStyle = C.ink; c.lineWidth = 1.3; c.strokeRect(fx, fy, fw, fh);
+    done = m > .72;
+  } else if (K === "learn") {  // a skill practised in the world: each attempt is paired with stimulation, and the curve rises faster
+    const x0 = X(.14), x1 = X(.92), y0 = Y(.82), y1 = Y(.14), end = clamp(m / .75);
+    c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+    [[2, C.muted, 1], [6.5, C.accent, 2]].forEach(([k, col, lw]) => {
+      c.beginPath(); for (let u = 0; u <= end; u += .02) { const y = y0 - (1 - Math.exp(-k * u)) * (y0 - y1) * .95; u ? c.lineTo(x0 + u * (x1 - x0), y) : c.moveTo(x0, y); }
+      c.strokeStyle = col; c.lineWidth = lw; c.stroke();
+    });
+    c.strokeStyle = C.accent; c.lineWidth = 1.4; for (let i = 0; i < 6; i++) { const u = (i + .3) / 6; if (u > end) break; c.beginPath(); c.moveTo(x0 + u * (x1 - x0), y0 + 2); c.lineTo(x0 + u * (x1 - x0), y0 + 7); c.stroke(); }
+    c.fillStyle = C.accent; c.textAlign = "right"; c.font = "8px 'IBM Plex Mono', monospace"; if (end > .5) c.fillText("+ STIM", x1, Y(.6)); c.fillStyle = C.muted; if (end > .7) c.fillText("ALONE", x1, Y(.73)); c.font = MONO;
+    done = m > .8;
+  } else if (K === "stim") {   // epilepsy: the burst is caught early and quieted by stimulation through the same probe
     const x0 = X(.06), x1 = X(.94), ym = Y(.5), stim = .5, end = Math.min(1, m * 1.35);
     c.beginPath();
     for (let u = 0; u <= end; u += .004) {
@@ -1272,7 +1297,7 @@ function drawDecode(cv, now) {
       c.textAlign = "left"; c.fillText("STIM", x0 + (stim + .16) * (x1 - x0), Y(.26));
     }
     done = m > .8;
-  } else if (mode === 3) {     // the doctor is told in real time
+  } else if (K === "alert") {  // the doctor is told in real time
     const pw = bw * .56, ph = bh * .84, px = X(.5) - pw / 2, py = Y(.08), r = 6;
     c.beginPath(); c.moveTo(px + r, py); c.arcTo(px + pw, py, px + pw, py + ph, r); c.arcTo(px + pw, py + ph, px, py + ph, r); c.arcTo(px, py + ph, px, py, r); c.arcTo(px, py, px + pw, py, r); c.closePath();
     c.fillStyle = C.bg; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.4; c.stroke();
@@ -1286,7 +1311,7 @@ function drawDecode(cv, now) {
       if (m < .5) for (let i = 0; i < 2; i++) { const q = ((m - .12) / .19 + i / 2) % 1; c.beginPath(); c.arc(px + pw / 2, py + ph / 2, pw * (.6 + q * .5), 0, 7); c.globalAlpha = (1 - q) * .5; c.strokeStyle = SICK; c.stroke(); c.globalAlpha = 1; }
     }
     done = m > .62;
-  } else if (mode === 4) {     // Alzheimer's: a microrobot is sent along a vessel to the deposit and releases its drug there
+  } else if (K === "alz") {    // Alzheimer's: a microrobot is sent along a vessel to the deposit and releases its drug there
     const path = u => [X(.08 + .72 * u), Y(.5 + .22 * Math.sin(u * Math.PI * 2.2))];
     for (const [lw, col] of [[13, C.rule], [11, C.bg]]) { c.beginPath(); for (let u = -.1; u <= 1.3; u += .03) { const [x, y] = path(u); c.lineTo(x, y); } c.strokeStyle = col; c.lineWidth = lw; c.stroke(); }
     const u = ease(clamp(m / .55)), [x, y] = path(u * .86), [gx, gy] = path(1), [x2, y2] = path(u * .86 + .02), clear = ease(clamp((m - .6) / .3));
@@ -1310,7 +1335,7 @@ function drawDecode(cv, now) {
   c.restore();
   if (done) { c.fillStyle = C.accent; c.textAlign = "right"; c.fillText("✓", bx + bw - 5, by + 12); }
   c.fillStyle = C.muted; c.textAlign = "center";
-  if (wide) { c.fillText(D[4] || "3 OF 6 NEURONS", W * .19, H * .91); c.fillText(D[2], nx, H * .91); } else c.fillText(mode === 1 ? "STIM" : "3 NEURONS", W * .16, H * .91);
+  if (wide) { c.fillText(D[4] || "3 OF 6 NEURONS", W * .19, H * .91); c.fillText(D[2], nx, H * .91); } else c.fillText(WR ? "STIM" : "3 NEURONS", W * .16, H * .91);
   c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(D[3], W * .97, H * .91);
 }
 
