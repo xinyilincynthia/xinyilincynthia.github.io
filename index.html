@@ -326,7 +326,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </div>
           <div class="arr a34 fut" aria-hidden="true"></div>
           <div class="stage s4">
-            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them and acts on what they say, in eleven scenes. First the AI runs its own experiments on the same neurons: it tries one stimulation pattern after another, reads the response of each, and marks the best one while a curve of the best response so far climbs. Then, for epilepsy and for Alzheimer’s disease in turn, the same diseased neurons are watched while four candidate drugs are tried one after another; the drug that calms the seizure bursts, or that brings the quiet neurons back, is marked. Inner speech is decoded into a voice and typed text. A remembered day by the sea is rebuilt as a volume standing in the room next to a person, with moving waves and the sun crossing over as a time bar advances: a 4D replay in the physical world. In the other direction, practice of a skill is paired with stimulation through the probe and the learning curve rises faster, and a camera sees a letter, the AI encodes it and an electrode grid in the brain lights up in the same shape. A seizure starting is detected and quieted by stimulation. The same signal sends a seizure alert to the doctor’s phone. Alzheimer’s markers lead the AI to send a microrobot along a vessel to release a drug at the deposit. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
+            <canvas id="c-decode" role="img" aria-label="Animation: spikes from six single neurons, followed month after month by the flexible probe, flow into an AI that keeps three of them, in six scenes. The AI runs its own experiments on the same neurons, trying one stimulation pattern after another and marking the best response. For epilepsy and then for Alzheimer’s disease, the same diseased neurons are watched while four candidate drugs are tried, and the one that works is marked. A seizure starting is detected and quieted by stimulation. A remembered day by the sea is rebuilt as a volume in the room and plays through time. Months of recordings go back to the AI, which draws the next version of the probe."></canvas>
             <div class="cap"><span class="lk">04 <span class="tag">Future</span></span><h3>Decode and act</h3><p>from a few neurons tracked for months</p></div>
           </div>
           <div class="arr a41 fut" aria-hidden="true"></div>
@@ -1199,13 +1199,8 @@ const DECODE = [   // [wide header, narrow header, what the AI does, what happen
   ["EXPERIMENT: WHICH STIMULUS WORKS?", "EXPERIMENT", "AI EXPERIMENTS", "FINDS WHAT WORKS", "SAME NEURONS", "lab"],
   ["EPILEPSY · DRUG SCREENING", "EPILEPSY", "AI ANALYZES", "FINDS THE DRUG", "SAME NEURONS", "drug", "ep"],
   ["ALZHEIMER’S · DRUG SCREENING", "ALZHEIMER’S", "AI ANALYZES", "FINDS THE DRUG", "SAME NEURONS", "drug", "ad"],
-  ["INNER SPEECH: “good morning”", "INNER SPEECH", "AI DECODES", "VOICE + TEXT", "", "speech"],
-  ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
-  ["WRITE-IN: SIGHT FOR THE BLIND", "WRITE-IN", "AI ENCODES", "CAMERA SEES", "STIMULATION", "sight"],
-  ["WRITE-IN: PRACTICE REINFORCED", "WRITE-IN", "AI TIMES IT", "LEARNS FASTER", "STIMULATION", "learn"],
   ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "STIMULATE", "", "stim"],
-  ["SIGNAL: SEIZURE STARTING", "EPILEPSY", "AI ANALYZES", "ALERT THE DOCTOR", "", "alert"],
-  ["SIGNAL: ALZHEIMER’S MARKERS", "ALZHEIMER’S", "AI ANALYZES", "SEND MICROROBOT", "", "alz"],
+  ["MEMORY: A DAY BY THE SEA", "MEMORY", "AI RECONSTRUCTS", "4D REPLAY IN THE ROOM", "", "memory"],
   ["DATA: MONTHS OF RECORDINGS", "RECORDINGS", "AI REDESIGNS", "NEXT PROBE → 01", "", "redesign"],
 ];
 const SICK = "#b3261e", PLAQUE = "#b0762a";
