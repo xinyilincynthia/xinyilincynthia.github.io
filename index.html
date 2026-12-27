@@ -1453,7 +1453,7 @@ function drawLearn(cv) {
   const [c, W, H] = fit(cv), SPAN = 4.6, left = T - SPAN * .84, x0 = 16, x1 = W - 16;
   const X = t => x0 + (x1 - x0) * (t - left) / SPAN, from = Math.max(0, left), xn = X(T);
   const s0 = 52, s1 = 92, p0 = 112, p1 = H - 26, cueOn = CUES.some(([a, b]) => T >= a && T < b);
-  c.fillStyle = C.muted; c.fillText("ONE HIPPOCAMPAL NEURON", x0, 16); c.fillText("IN STEP WITH THE VIDEO", x0, 30);
+  c.fillStyle = C.muted; c.fillText("ONE HIPPOCAMPAL NEURON", x0, 16);
   c.textAlign = "right"; c.fillStyle = cueOn ? C.accent : C.muted; c.fillText(cueOn ? "SOUND CUE ON" : "WAITING FOR THE CUE", x1, 16); c.textAlign = "left";
   for (const [a, b, onset] of CUES) {                                           // cue intervals, up to now
     const ca = Math.max(a, from), cb = Math.min(b, T); if (cb <= ca) continue;
