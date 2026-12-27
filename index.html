@@ -272,8 +272,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#news">News</a>
-      <a class="opt" href="#videos">Videos</a>
       <a href="#publications">Publications</a>
+      <a class="opt" href="#videos">Videos</a>
       <a class="opt" href="#education">Education</a>
       <a class="opt" href="#mentoring">Mentoring</a>
       <a class="opt" href="#contact">Contact</a>
@@ -434,8 +434,16 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <button class="more" id="news-more" type="button" aria-expanded="false">Earlier years ↓</button>
     </section>
 
+    <section id="publications">
+      <div class="sec-head"><span class="num">02</span><h2>Publications &amp; Preprints</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter publications by topic"></div>
+      <p class="filter-desc" id="filter-desc" aria-live="polite"></p>
+      <div class="pubs" id="pubs"></div>
+      <p class="mono legend">† equal contribution · * corresponding author · <a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar →</a></p>
+    </section>
+
     <section id="videos">
-      <div class="sec-head"><span class="num">02</span><h2>Videos</h2></div>
+      <div class="sec-head"><span class="num">03</span><h2>Videos</h2></div>
       <div class="vids">
         <figure class="vid">
           <video muted loop playsinline controls preload="none" poster="videos/flexisoft-behavior.jpg" aria-label="A head-fixed mouse licking a spout during a cued behavioural task, with trial information on the left">
@@ -491,14 +499,6 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
         <span class="mono" id="deck-count" aria-live="polite">1 / 4</span>
       </div>
     </section>
-    </section>
-
-    <section id="publications">
-      <div class="sec-head"><span class="num">03</span><h2>Publications &amp; Preprints</h2></div>
-      <div class="filters" id="filters" role="group" aria-label="Filter publications by topic"></div>
-      <p class="filter-desc" id="filter-desc" aria-live="polite"></p>
-      <div class="pubs" id="pubs"></div>
-      <p class="mono legend">† equal contribution · * corresponding author · <a href="https://scholar.google.com/citations?user=NUC1m34AAAAJ" target="_blank" rel="noopener">Google Scholar →</a></p>
     </section>
 
     <section id="education">
