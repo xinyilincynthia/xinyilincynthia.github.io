@@ -171,6 +171,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 560px) { .vids { grid-template-columns: 1fr; } }
 .vid { scroll-margin-top: 84px; margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.vid-plot { display: block; width: 100%; height: 210px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .vid figcaption b { color: var(--ink); margin-right: 4px; }
@@ -274,7 +275,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a class="opt" href="#videos">Videos</a>
-      <a class="opt" href="#education">Education</a>
+      <a class="opt" href="#teaching">Teaching</a>
       <a class="opt" href="#mentoring">Mentoring</a>
       <a class="opt" href="#contact">Contact</a>
       <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">◐</button>
@@ -449,7 +450,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           <video muted loop playsinline controls preload="none" poster="videos/flexisoft-behavior.jpg" aria-label="A head-fixed mouse licking a spout during a cued behavioural task, with trial information on the left">
             <source src="videos/flexisoft-behavior.mp4" type="video/mp4">
           </video>
-          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording.</figcaption>
+          <canvas id="c-learn" class="vid-plot" role="img" aria-label="Animated schematic: spike raster and firing rate of one hippocampal neuron aligned to the sound cue, session by session. The neuron fires strongly just after the cue in the first sessions, and the response shrinks through the 13 training sessions"></canvas>
+          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording. Below it, one hippocampal neuron is followed through all 13 training sessions: it fires strongly at the sound cue while the mouse is learning, and the response fades once the task is learned. Schematic after Extended Data Fig. 6e of the paper; spike times are illustrative.</figcaption>
         </figure>
         <figure class="vid" id="vid-aide">
           <video muted loop playsinline controls preload="none" poster="videos/aide-stretch.jpg" aria-label="A gold serpentine interconnect being stretched between two clamps, with force and resistance plotted live">
@@ -501,15 +503,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     </section>
     </section>
 
-    <section id="education">
-      <div class="sec-head"><span class="num">04</span><h2>Education, Teaching &amp; Mentoring</h2></div>
-      <h3 class="subhead">Education</h3>
-      <dl class="rows">
-        <dt>2022–2027</dt><dd>Ph.D., Materials Science and Engineering<span>Harvard University · expected May 2027</span></dd>
-        <dt>2022</dt><dd>M.S., Material Physics and Chemistry<span>Fudan University</span></dd>
-        <dt>2019</dt><dd>B.S., Material Physics<span>Fudan University · minor in English–Chinese Translation</span></dd>
-        <dt>2017</dt><dd>Exchange Student, Materials Science and Engineering<span>National University of Singapore</span></dd>
-      </dl>
+    <section id="teaching">
+      <div class="sec-head"><span class="num">04</span><h2>Teaching &amp; Mentoring</h2></div>
       <h3 class="subhead">Teaching</h3>
       <dl class="rows">
         <dt>Spring 2026</dt><dd>Teaching Fellow, Bioelectronics (ES 129)<span>Harvard University · Prof. Jia Liu</span></dd>
@@ -1440,7 +1435,48 @@ function drawDecode(cv, now) {
   c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(D[3], W * .97, H * .91);
 }
 
-const LOOP = [["c-design", drawDesign], ["c-fab", drawFab], ["c-record", drawRecord], ["c-decode", drawDecode]].map(([id, f]) => [document.getElementById(id), f]);
+// ---- FlexiSoft video card: one hippocampal neuron's response to the sound cue across the 13 training sessions.
+// A schematic after Extended Data Fig. 6e of the paper: the size of the cue response per learning stage follows the figure
+// (normalized peak about 0.8 in stage 1, 0.3 in stage 2, 0.1 in stage 3); the individual spike times are generated, not data.
+const CUE_GAIN = [1, .95, .9, .85, .42, .4, .36, .34, .32, .14, .12, .1, .1];
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function drawLearn(cv, now) {
+  if (!cv) return;
+  const [c, W, H] = fit(cv), N = 13, SLOT = 950, HOLD = 1600, ROWS = 22;
+  const t = now % (N * SLOT + HOLD), k = Math.min(N - 1, Math.floor(t / SLOT)), u = Math.min(1, (t - k * SLOT) / SLOT), g = CUE_GAIN[k];
+  const x0 = 16, x1 = W - 16, X = v => x0 + (x1 - x0) * (v + 1) / 2;                 // v: time from the cue, −1 … +1 s
+  const r0 = 54, r1 = H - 74, p0 = H - 66, p1 = H - 24, stage = k < 4 ? 1 : k < 9 ? 2 : 3;
+  c.fillStyle = C.muted; c.fillText("ONE HIPPOCAMPAL NEURON", x0, 16);
+  c.textAlign = "right"; c.fillText("SESSION " + String(k + 1).padStart(2, "0") + " / 13", x1, 16); c.textAlign = "left";
+  c.fillStyle = C.accent; c.fillText(["STAGE 1 · LEARNING", "STAGE 2 · CONSOLIDATING", "STAGE 3 · LEARNED"][stage - 1], x0, 30);
+  // the cue: a band where the neuron responds, and the line at t = 0
+  c.fillStyle = C["accent-soft"]; c.globalAlpha = .55; c.fillRect(X(0), r0 - 4, X(.3) - X(0), p1 - r0 + 4); c.globalAlpha = 1;
+  c.strokeStyle = C.accent; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(0), r0 - 4); c.lineTo(X(0), p1); c.stroke(); c.setLineDash([]);
+  // raster: one row per trial, drawn top to bottom as the session plays
+  const shown = Math.ceil(ROWS * Math.min(1, u / .55)); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath();
+  for (let r = 0; r < shown; r++) {
+    const y = r0 + (r1 - r0) * r / (ROWS - 1), seed = k * 1000 + r * 37;
+    const nb = 2 + Math.floor(rnd(seed) * 4), nc = Math.round(g * (2 + rnd(seed + 1) * 4));
+    for (let i = 0; i < nb; i++) { const x = X(rnd(seed + 10 + i) * 2 - 1); c.moveTo(x, y - 1.6); c.lineTo(x, y + 1.6); }
+    for (let i = 0; i < nc; i++) { const x = X(.03 + rnd(seed + 40 + i) * .24); c.moveTo(x, y - 1.6); c.lineTo(x, y + 1.6); }
+  }
+  c.stroke();
+  // firing rate around the cue: earlier stages stay as faint curves, the current session is drawn on top
+  const rate = (v, gg) => .1 + .8 * gg * Math.exp(-((v - .14) ** 2) / .012), Y = q => p1 - (p1 - p0) * q;
+  const curve = (gg, color, width, alpha) => {
+    c.strokeStyle = color; c.lineWidth = width; c.globalAlpha = alpha; c.beginPath();
+    for (let i = 0; i <= 80; i++) { const v = -1 + i / 40, x = X(v), y = Y(rate(v, gg)); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke(); c.globalAlpha = 1;
+  };
+  if (stage > 1) curve(.92, C.muted, 1, .45);
+  if (stage > 2) curve(.37, C.muted, 1, .45);
+  curve(g, C.accent, 2, 1);
+  c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, p1 + .5); c.lineTo(x1, p1 + .5); c.stroke();
+  c.fillStyle = C.muted; c.textAlign = "center"; c.fillText("−1 s", X(-1) + 12, p1 + 14); c.fillText("+1 s", X(1) - 12, p1 + 14);
+  c.fillStyle = C.accent; c.fillText("SOUND CUE", X(0), p1 + 14); c.textAlign = "left";
+  c.fillStyle = C.muted; if (W >= 300) { c.fillText("TRIALS", x0, r0 - 8); c.fillText("FIRING RATE", x0, p0 + 4); }
+}
+const LOOP = [["c-design", drawDesign], ["c-fab", drawFab], ["c-record", drawRecord], ["c-decode", drawDecode], ["c-learn", drawLearn]].map(([id, f]) => [document.getElementById(id), f]);
 const drawLoop = now => LOOP.forEach(([cv, f]) => f(cv, now));
 readColors();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
