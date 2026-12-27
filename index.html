@@ -172,7 +172,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 @media (max-width: 560px) { .vids { grid-template-columns: 1fr; } }
 .vid { scroll-margin-top: 84px; margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 .vwrap { position: relative; }
-.vid-plot { position: absolute; top: 0; left: 22%; right: 0; height: 40px; width: 78%; pointer-events: none; }
+.vid-plot { display: block; width: 100%; height: 38px; background: #000; }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .vid figcaption b { color: var(--ink); margin-right: 4px; }
@@ -454,7 +454,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           </video>
           <canvas id="c-learn" class="vid-plot" role="img" aria-label="Schematic spike train of one hippocampal neuron drawn over the video and running in step with it: sparse firing while the mouse waits, and a dense burst each time the sound cue starts"></canvas>
           </div>
-          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording. The ticks on top are a schematic spike train of a hippocampal neuron, bursting at each sound cue (after Extended Data Fig. 6e; spike times illustrative).</figcaption>
+          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording. The ticks below it are a schematic spike train of a hippocampal neuron, bursting at each sound cue (after Extended Data Fig. 6e).</figcaption>
         </figure>
         <figure class="vid" id="vid-aide">
           <video muted loop playsinline controls preload="none" poster="videos/aide-stretch.jpg" aria-label="A gold serpentine interconnect being stretched between two clamps, with force and resistance plotted live">
