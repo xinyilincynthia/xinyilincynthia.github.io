@@ -170,7 +170,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .pub.has-img { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
 .vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 560px) { .vids { grid-template-columns: 1fr; } }
-.vid { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.vid { scroll-margin-top: 84px; margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .vid figcaption b { color: var(--ink); margin-right: 4px; }
@@ -445,25 +445,25 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
     <section id="videos">
       <div class="sec-head"><span class="num">03</span><h2>Videos</h2></div>
       <div class="vids">
-        <figure class="vid">
+        <figure class="vid" id="vid-flexisoft">
           <video muted loop playsinline controls preload="none" poster="videos/flexisoft-behavior.jpg" aria-label="A head-fixed mouse licking a spout during a cued behavioural task, with trial information on the left">
             <source src="videos/flexisoft-behavior.mp4" type="video/mp4">
           </video>
           <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording.</figcaption>
         </figure>
-        <figure class="vid">
+        <figure class="vid" id="vid-aide">
           <video muted loop playsinline controls preload="none" poster="videos/aide-stretch.jpg" aria-label="A gold serpentine interconnect being stretched between two clamps, with force and resistance plotted live">
             <source src="videos/aide-stretch.mp4" type="video/mp4">
           </video>
           <figcaption><span class="vtag">Design</span><b>AIDE</b> A serpentine interconnect designed by AIDE keeps conducting as it is stretched (6× speed).</figcaption>
         </figure>
-        <figure class="vid">
+        <figure class="vid" id="vid-apex">
           <video muted loop playsinline controls preload="none" poster="videos/apex-cleanroom.jpg" aria-label="First-person cleanroom view through mixed-reality goggles with AI annotations over a microscope screen">
             <source src="videos/apex-cleanroom.mp4" type="video/mp4">
           </video>
           <figcaption><span class="vtag">Fabricate</span><b>APEX</b> Through mixed-reality goggles, APEX inspects a wafer in real time and traces defects to their cause.</figcaption>
         </figure>
-        <figure class="vid">
+        <figure class="vid" id="vid-graphene">
           <video muted loop playsinline controls preload="none" poster="videos/graphene-microrobot.jpg" aria-label="Microscope videos of a two-panel graphene microrobot and a micro Miura-ori folding under a magnetic field">
             <source src="videos/graphene-microrobot.mp4" type="video/mp4">
           </video>
@@ -566,18 +566,18 @@ const PUBS = [
     authors: "Xinyi Lin, Xinhe Zhang, Zheliang Wang, Hang Yang, Jaeyong Lee, Juntao Chen, Antoine Remy, Hao Shen, Yichun He, Hao Zhao, Xuyue Zhang, Lezhi Gu, Ariel J. Lee, Wenbo Wang, Almir Aljović, Joost J. Vlassak, Nanshu Lu, Jia Liu*",
     pressLabel: "Highlighted by", press: [["Harvard MRSEC Research Highlights", "https://www.mrsec.harvard.edu/research/highlight_246.php"]],
     venue: "bioRxiv 2025", note: "Under review", tags: ["Flexible BCIs"], featured: true, img: "figs/flexisoft.jpg", alt: "Figure from the paper: comparison of flexible, soft and FlexiSoft heterostructure electronics and their implantation in the brain",
-    links: { bioRxiv: "https://doi.org/10.1101/2025.04.29.651325" },
+    links: { bioRxiv: "https://doi.org/10.1101/2025.04.29.651325" }, video: "vid-flexisoft",
     tldr: "FlexiSoft, a plastic–elastomer heterostructure, overcomes the robustness–flexibility trade-off of tissue-level flexible BCIs (about 10× improvement). It allows safe retrieval after more than a year, centimetre-deep implantation and customized curved implantation paths." },
   { title: "Human–AI Co-Embodied Intelligence for MEMS Scientific Experimentation and Manufacturing",
     authors: "Xinyi Lin†, Yuyang Zhang†, Yuanhang Gan, Lijun Li, Camilla Meneghetti, Ze Yuan, Shuang Wang, Chaohao Wang, Rui Zhang, Sungjun Lee, Saehyuck Lee, Ian Van Hulle, Na Li*, Jia Liu*",
     press: [["36Kr", "https://eu.36kr.com/en/p/3558481213586562"], ["The Paper (澎湃新闻)", "https://m.thepaper.cn/newsDetail_forward_31996172"], ["Sina Finance", "https://finance.sina.cn/stock/jdts/2025-11-18/detail-infxviex4581590.d.html"]],
     venue: "arXiv 2025", note: "Under review", tags: ["Agentic AI"], featured: true, img: "figs/apex.jpg", alt: "Figure from the paper: a researcher with mixed-reality goggles guided by AI agents through cleanroom fabrication steps",
-    links: { arXiv: "https://arxiv.org/abs/2511.02071" },
+    links: { arXiv: "https://arxiv.org/abs/2511.02071" }, video: "vid-apex",
     tldr: "APEX links agentic AI, mixed-reality wearables and a human researcher in the cleanroom. It turns months of expert MEMS fabrication training into real-time AI-guided mentoring, and enables rapid fabrication of ultra-soft neural probes from materials that were previously incompatible with microfabrication." },
   { title: "AIDE: End-to-End Agentic AI for Inverse Structural Design of Stretchable Electronics",
     authors: "Xinyi Lin†, Zheliang Wang†, Lezhi Gu†, Yuyang Zhang, Hang Yang, Alexander V. Papazov, Xianke Feng, Yuhao Xu, Shicheng Qiu, Na Li, Jia Liu*, Nanshu Lu*",
     venue: "arXiv 2026", note: "Under review", tags: ["Agentic AI", "Mechanics"], featured: true, img: "figs/aide.jpg", alt: "Figure 1 of the paper: application scenarios, design and performance spaces, and the AIDE workflow from problem definition to post-processing",
-    links: { arXiv: "https://arxiv.org/abs/2612.25217" },
+    links: { arXiv: "https://arxiv.org/abs/2612.25217" }, video: "vid-aide",
     tldr: "A multi-agent LLM and VLM framework couples finite-element simulation with active learning to design stretchable electronics from an application requirement, shrinking days of effort into a few minutes." },
   { title: "An Automated Robotic System for Geometric Control of Flexible Neural Probe Implantation",
     authors: "Antoine Remy†, Xinyi Lin†*, Juntao Chen, Wenbo Wang, Jia Liu*",
@@ -633,7 +633,7 @@ const PUBS = [
     links: { DOI: "https://doi.org/10.1039/d0ta09211h" } },
   { title: "Graphene Micro-Robot Based on Nano Magnetic Editing",
     authors: "Jizhai Cui, Xinyi Lin, Yongfeng Mei",
-    venue: "Patent", note: "CN 116281828B · granted 2025", tags: ["Microrobots"], img: "figs/patent.jpg", fit: "contain", alt: "Patent drawing: two magnetic panels joined by a graphene hinge" },
+    venue: "Patent", note: "CN 116281828B · granted 2025", video: "vid-graphene", tags: ["Microrobots"], img: "figs/patent.jpg", fit: "contain", alt: "Patent drawing: two magnetic panels joined by a graphene hinge" },
   { title: "Fantastic World of Nano-/Micro-robots",
     authors: "Xinyi Lin, Ying Yu, Yongfeng Mei*",
     venue: "Book chapter 2019", note: "Approaching Frontiers of New Materials 1, Press of USTC · in Chinese", tags: ["Microrobots"] }
@@ -656,7 +656,7 @@ function renderPubs(filter) {
   const list = PUBS.filter(p => filter === "All" || (filter === "Featured" ? p.featured : p.tags.includes(filter)));
   pubsEl.innerHTML = list.map(p => {
     const authors = esc(p.authors).replace(/Xinyi Lin([†*]*)/g, "<b>Xinyi Lin$1</b>");
-    const links = Object.entries(p.links || {}).map(([k, v]) => `<a class="chip" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
+    const links = Object.entries(p.links || {}).map(([k, v]) => `<a class="chip" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("") + (p.video ? `<a class="chip" href="#${esc(p.video)}">Video ↓</a>` : "");
     return `<article class="pub${p.img ? " has-img" : ""}">
       ${p.img ? `<a class="thumb" href="${esc(p.img)}" target="_blank" rel="noopener"><img${p.fit ? ` class="fit"` : ""} src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></a><div>` : ""}
       <div class="pills"><span class="pill">${esc(p.venue)}</span>${p.note ? `<span class="pill note">${esc(p.note)}</span>` : ""}</div>
