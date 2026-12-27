@@ -176,6 +176,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .vid figcaption b { color: var(--ink); margin-right: 4px; }
+.vid figcaption .vp { display: block; margin-top: 6px; }
 .vid figcaption .vtag { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 .feature { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px 16px; margin-top: 18px; }
 .feature[hidden] { display: none; }
@@ -472,7 +473,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
           <video muted loop playsinline controls preload="none" poster="videos/graphene-microrobot.jpg" aria-label="Microscope videos of a two-panel graphene microrobot and a micro Miura-ori folding under a magnetic field">
             <source src="videos/graphene-microrobot.mp4" type="video/mp4">
           </video>
-          <figcaption><span class="vtag">Microrobots</span><b>Graphene microrobots</b> At the micrometre scale there is no room for motors, wires or batteries, and a hinge must be almost atomically thin to fold. Single-layer graphene is ultraflexible. I use it as the hinges and write the shape into nanomagnets on each panel, so a machine about ten micrometres across is <b>reconfigurable and reprogrammable in situ</b>, here folding as a micro Miura-ori. Next, AI will plan the fields that steer and reshape these robots inside the body.</figcaption>
+          <figcaption><span class="vtag">Microrobots</span><b>Graphene microrobots</b><span class="vp"><b>Ultraflexible folding.</b> Using single-layer graphene hinges just one atom thick, a microrobot about 10 µm across can fold completely flat in a Miura-ori pattern and then unfold again.</span><span class="vp"><b>Reconfigurable and reprogrammable in situ.</b> Nanomagnets on each panel encode how the robot folds. An external magnetic field drives the folding and unfolding, while a new sequence of fields rewrites the panels’ magnetization so the same robot can fold into a different configuration.</span><span class="vp">My next goal is to develop AI that plans the magnetic fields needed to steer and reshape these microrobots inside the body.</span></figcaption>
         </figure>
       </div>
     <section class="feature" id="feature-graphene" aria-label="Shape-morphing graphene microrobots">
