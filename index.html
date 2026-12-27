@@ -171,7 +171,8 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin
 .vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 560px) { .vids { grid-template-columns: 1fr; } }
 .vid { scroll-margin-top: 84px; margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
-.vid-plot { display: block; width: 100%; height: 210px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.vwrap { position: relative; }
+.vid-plot { position: absolute; top: 0; left: 22%; right: 0; height: 40px; width: 78%; pointer-events: none; }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .vid figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .vid figcaption b { color: var(--ink); margin-right: 4px; }
@@ -447,11 +448,13 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 22px 0 40
       <div class="sec-head"><span class="num">03</span><h2>Videos</h2></div>
       <div class="vids">
         <figure class="vid" id="vid-flexisoft">
+          <div class="vwrap">
           <video muted loop playsinline controls preload="none" poster="videos/flexisoft-behavior.jpg" aria-label="A head-fixed mouse licking a spout during a cued behavioural task, with trial information on the left">
             <source src="videos/flexisoft-behavior.mp4" type="video/mp4">
           </video>
-          <canvas id="c-learn" class="vid-plot" role="img" aria-label="Animated schematic that runs in step with the video: the spike train and firing rate of one hippocampal neuron. The neuron fires sparsely while the mouse waits and fires a dense burst when the sound cue starts"></canvas>
-          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording. The trace below runs in step with the video: when the sound cue starts, a hippocampal neuron fires a dense burst. Schematic after Extended Data Fig. 6e of the paper; spike times are illustrative.</figcaption>
+          <canvas id="c-learn" class="vid-plot" role="img" aria-label="Schematic spike train of one hippocampal neuron drawn over the video and running in step with it: sparse firing while the mouse waits, and a dense burst each time the sound cue starts"></canvas>
+          </div>
+          <figcaption><span class="vtag">Record</span><b>FlexiSoft</b> A head-fixed mouse performs a motor-learning task during FlexiSoft recording. The ticks on top are a schematic spike train of a hippocampal neuron, bursting at each sound cue (after Extended Data Fig. 6e; spike times illustrative).</figcaption>
         </figure>
         <figure class="vid" id="vid-aide">
           <video muted loop playsinline controls preload="none" poster="videos/aide-stretch.jpg" aria-label="A gold serpentine interconnect being stretched between two clamps, with force and resistance plotted live">
@@ -1435,49 +1438,36 @@ function drawDecode(cv, now) {
   c.fillStyle = C.accent; c.textAlign = "right"; c.fillText(D[3], W * .97, H * .91);
 }
 
-// ---- FlexiSoft video card: a spike train that runs in step with the video above it.
+// ---- FlexiSoft video card: a thin spike train drawn over the video, in step with it.
 // Schematic after Extended Data Fig. 6e of the paper (a hippocampal neuron that fires densely just after the sound cue).
-// The cue times are read from the video itself (speaker icon on at 0 s and 12.83 s, off at 4.71 s and 13.88 s; the first
-// cue starts before the clip does); the spike times are generated, not recorded data.
-const CUES = [[0, 4.71, false], [12.83, 13.88, true]];                      // start, end, is the onset inside the clip
+// The cue times are read from the video itself (speaker icon on at 0 s and 12.83 s, off at 4.71 s and 13.88 s);
+// the spike times are generated, not recorded data.
+const CUES = [[0, 4.71], [12.83, 13.88]];
 const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const SPIKES = (() => {
   const a = []; let t = 0, i = 0;
-  while (t < 16) { t += -Math.log(1 - rnd(i++) * .999) / 3.5; if (t < 16 && (t < 12.83 || t > 13.2)) a.push(t); }   // sparse background firing
-  for (let j = 0; j < 26; j++) a.push(12.86 + rnd(500 + j) * .3);                                                  // dense burst after the cue onset
+  while (t < 16) { t += -Math.log(1 - rnd(i++) * .999) / 3.5; if (t < 16 && !CUES.some(([c0]) => t > c0 && t < c0 + .4)) a.push(t); }   // sparse background firing
+  CUES.forEach(([c0], k) => { for (let j = 0; j < 26; j++) a.push(c0 + .03 + rnd(500 + k * 60 + j) * .3); });                          // dense burst after each cue onset
   return a.sort((p, q) => p - q);
 })();
 function drawLearn(cv) {
   if (!cv) return;
-  const vid = cv.parentElement.querySelector("video"), T = vid && vid.currentTime > 0 ? vid.currentTime : 13.6;     // before the video starts, show the moment after the cue
-  const [c, W, H] = fit(cv), SPAN = 4.6, left = T - SPAN * .84, x0 = 16, x1 = W - 16;
-  const X = t => x0 + (x1 - x0) * (t - left) / SPAN, from = Math.max(0, left), xn = X(T);
-  const s0 = 52, s1 = 92, p0 = 112, p1 = H - 26, cueOn = CUES.some(([a, b]) => T >= a && T < b);
-  c.fillStyle = C.muted; c.fillText("ONE HIPPOCAMPAL NEURON", x0, 16);
-  c.textAlign = "right"; c.fillStyle = cueOn ? C.accent : C.muted; c.fillText(cueOn ? "SOUND CUE ON" : "WAITING FOR THE CUE", x1, 16); c.textAlign = "left";
-  for (const [a, b, onset] of CUES) {                                           // cue intervals, up to now
+  const vid = cv.parentElement.querySelector("video"), T = vid && vid.currentTime > 0 ? vid.currentTime : 13.6;     // before the video starts, show the moment after a cue
+  const [c, W, H] = fit(cv), SPAN = 4.6, left = T - SPAN * .86, x0 = 8, x1 = W - 8;
+  c.clearRect(0, 0, W, H); c.fillStyle = "rgba(0, 0, 0, .62)"; c.fillRect(0, 0, W, H);
+  const X = t => x0 + (x1 - x0) * (t - left) / SPAN, from = Math.max(0, left), xn = X(T), s0 = 17, s1 = H - 5;
+  const cueOn = CUES.some(([a, b]) => T >= a && T < b);
+  c.fillStyle = "rgba(255, 255, 255, .78)"; c.fillText(W >= 230 ? "HIPPOCAMPAL NEURON · SCHEMATIC" : "HPC NEURON", x0, 11);
+  if (cueOn) { c.textAlign = "right"; c.fillStyle = "#7fe3cf"; c.fillText("SOUND CUE", x1, 11); c.textAlign = "left"; }
+  for (const [a, b] of CUES) {                                                  // cue intervals, up to now
     const ca = Math.max(a, from), cb = Math.min(b, T); if (cb <= ca) continue;
-    c.fillStyle = C["accent-soft"]; c.globalAlpha = .6; c.fillRect(X(ca), s0 - 8, X(cb) - X(ca), p1 - s0 + 8); c.globalAlpha = 1;
-    if (onset && a >= from) {
-      c.strokeStyle = C.accent; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(a), s0 - 8); c.lineTo(X(a), p1); c.stroke(); c.setLineDash([]);
-      c.fillStyle = C.accent; c.textAlign = "center"; c.fillText("CUE STARTS", Math.min(x1 - 32, Math.max(x0 + 32, X(a))), s0 - 14); c.textAlign = "left";
-    }
+    c.fillStyle = "rgba(127, 227, 207, .3)"; c.fillRect(X(ca), s0 - 2, X(cb) - X(ca), s1 - s0 + 4);
+    if (a >= from) { c.strokeStyle = "#7fe3cf"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(a), s0 - 2); c.lineTo(X(a), s1 + 2); c.stroke(); }
   }
-  c.strokeStyle = C.ink; c.lineWidth = 1.1; c.beginPath();                      // spikes
+  c.strokeStyle = "#fff"; c.lineWidth = 1.1; c.beginPath();
   for (const t of SPIKES) { if (t < from || t > T) continue; const x = X(t); c.moveTo(x, s0); c.lineTo(x, s1); }
   c.stroke();
-  c.strokeStyle = C.accent; c.lineWidth = 2; c.beginPath();                     // firing rate: spikes smoothed with a 90 ms kernel
-  let first = true;
-  for (let x = X(from); x <= xn; x += 2) {
-    const t = left + (x - x0) / (x1 - x0) * SPAN; let r = 0;
-    for (const sp of SPIKES) { if (sp > T) break; const d = t - sp; if (d > -.4 && d < .4) r += Math.exp(-d * d / .016); }
-    const y = p1 - (p1 - p0) * Math.min(1, r / 9); first ? c.moveTo(x, y) : c.lineTo(x, y); first = false;
-  }
-  c.stroke();
-  c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, p1 + .5); c.lineTo(x1, p1 + .5); c.stroke();
-  c.strokeStyle = C.muted; c.beginPath(); c.moveTo(xn, s0 - 8); c.lineTo(xn, p1); c.stroke();                       // now
-  c.fillStyle = C.muted; c.textAlign = "center"; c.fillText("NOW", xn, p1 + 14); c.textAlign = "left";
-  if (W >= 300) { c.fillText("SPIKES", x0, s0 - 14); c.fillText("FIRING RATE", x0, p0 - 6); }
+  c.strokeStyle = "rgba(255, 255, 255, .5)"; c.lineWidth = 1; c.beginPath(); c.moveTo(xn, s0 - 2); c.lineTo(xn, s1 + 2); c.stroke();   // now
 }
 const LOOP = [["c-design", drawDesign], ["c-fab", drawFab], ["c-record", drawRecord], ["c-decode", drawDecode], ["c-learn", drawLearn]].map(([id, f]) => [document.getElementById(id), f]);
 const drawLoop = now => LOOP.forEach(([cv, f]) => f(cv, now));
